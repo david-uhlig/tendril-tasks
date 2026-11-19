@@ -22,6 +22,17 @@ module Gustwave
       end
     end
 
+    # Links side by side from the +sm+ breakpoint up, stacked below it. The first and last items round the list's outer corners.
+    # http://localhost:3030/rails/view_components/gustwave/list_group/horizontal
+    def horizontal
+      render Gustwave::ListGroup.new(orientation: :horizontal, class: "w-full") do |list_group|
+        list_group.with_item_link("Profile", href: "#", active: true)
+        list_group.with_item_link("Settings", href: "#")
+        list_group.with_item_link("Messages", href: "#")
+        list_group.with_item_link("Download", href: "#")
+      end
+    end
+
     # Buttons, with the first one active and the last one disabled.
     # http://localhost:3030/rails/view_components/gustwave/list_group/buttons
     def buttons

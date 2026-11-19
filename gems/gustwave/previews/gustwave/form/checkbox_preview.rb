@@ -43,6 +43,12 @@ module Gustwave
         render_with_template
       end
 
+      # Checkboxes in a horizontal Gustwave::ListGroup: stacked on small screens, in a row from the +sm+ breakpoint up.
+      # The checkboxes take darker dark mode classes for the list's background.
+      def horizontal_list_group
+        render_with_template
+      end
+
       # Checkboxes next to each other in a flex row.
       def inline
         render_with_template

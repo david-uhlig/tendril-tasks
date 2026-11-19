@@ -50,6 +50,12 @@ module Gustwave
         render_with_template
       end
 
+      # Radios in a horizontal Gustwave::ListGroup: stacked on small screens, in a row from the +sm+ breakpoint up.
+      # The radios take darker dark mode classes for the list's background.
+      def horizontal_list_group
+        render_with_template
+      end
+
       # Radios next to each other in a flex row.
       def inline
         render_with_template
