@@ -41,11 +41,26 @@ module Gustwave
   #
   # An item takes its content from its block when it has no text.
   #
+  # === Horizontal
+  #
+  # Items sit side by side from the +sm+ breakpoint up, and stack below it:
+  #
+  #   <%= render Gustwave::ListGroup.new(orientation: :horizontal, class: "w-full") do |list_group| %>
+  #     <% list_group.with_item_text("Profile") %>
+  #     <% list_group.with_item_text("Settings") %>
+  #     <% list_group.with_item_text("Download") %>
+  #   <% end %>
+  #
   # @see Gustwave::ListGroup::Item
   #
   # @status alpha
   class ListGroup < Gustwave::Component
     part :root, "text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+
+    variant :orientation, default: :vertical, allow_none: false, values: {
+      vertical: "",
+      horizontal: "items-center sm:flex"
+    }
 
     # @param text [String, nil] The item text. Takes precedence over block content.
     # @param options [Hash] the arguments of Gustwave::ListGroup::Item, e.g. +icon:+.
@@ -59,8 +74,10 @@ module Gustwave
       }
     }, renderable: true
 
+    # @param orientation [Symbol] Defaults to +:vertical+. Valid values are +:vertical+ and +:horizontal+, which stacks the items below the +sm+ breakpoint.
     # @param options [Hash] HTML attributes for the list element, e.g. +class: "w-48"+.
-    def initialize(**options)
+    def initialize(orientation: DEFAULT, **options)
+      select_options(orientation:)
       @options = options
     end
 
@@ -72,7 +89,8 @@ module Gustwave
       items.each_with_index do |item, index|
         next unless item.respond_to?(:apply_slot_context)
 
-        item.apply_slot_context(list_position: list_position(index), container: @root_tag == :ul ? :list : :group)
+        item.apply_slot_context(list_position: list_position(index), container: @root_tag == :ul ? :list : :group,
+                                orientation: option_value(:orientation))
       end
     end
 
