@@ -94,14 +94,15 @@ module Gustwave
     # @param solid [Boolean] whether the navbar has a solid grey background. Defaults to +false+.
     # @param container_options [Hash] additional HTML attributes passed to the container element, which holds the brand, actions and menu.
     # @param menu_options [Hash] additional HTML attributes passed to the menu element, which holds the menu header and the list of items. Its +id+ is always +menu_id+.
+    # @param list_options [Hash] additional HTML attributes passed to the list element, which holds the items, e.g. +class+ to drop its box.
     # @param options [Hash] additional HTML attributes passed to the +nav+ element.
-    def initialize(menu_id: nil, sticky: false, solid: false, container_options: {}, menu_options: {}, **options)
+    def initialize(menu_id: nil, sticky: false, solid: false, container_options: {}, menu_options: {}, list_options: {}, **options)
       @menu_id = menu_id || generate_random_id(prefix: "navbar")
       select_options(sticky:, solid:)
       @config = attributes_for(options)
       @container_config = attributes_for(:container, container_options)
       @menu_config = attributes_for(:menu, menu_options).merge(id: @menu_id)
-      @list_config = attributes_for(:list, {})
+      @list_config = attributes_for(:list, list_options)
     end
 
     def before_render

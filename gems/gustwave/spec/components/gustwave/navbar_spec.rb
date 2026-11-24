@@ -238,4 +238,16 @@ RSpec.describe Gustwave::Navbar, type: :component do
       expect(rendered_content).not_to have_selector("div[id='other']")
     end
   end
+
+  describe "list_options" do
+    it "lets its classes win conflicts with the defaults" do
+      render_inline(described_class.new(list_options: { class: "p-0 border-0 bg-transparent" })) do |navbar|
+        navbar.with_item_link("Home", href: "/")
+      end
+      expect(rendered_content).to have_selector("ul.p-0.border-0.bg-transparent")
+      expect(rendered_content).not_to have_selector("ul.p-4")
+      expect(rendered_content).not_to have_selector("ul.border")
+      expect(rendered_content).not_to have_selector("ul.bg-gray-50")
+    end
+  end
 end

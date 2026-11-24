@@ -6,6 +6,7 @@ constructor:
 - 'solid: (optional)'
 - 'container_options: (optional)'
 - 'menu_options: (optional)'
+- 'list_options: (optional)'
 - "**options"
 options:
   solid:
