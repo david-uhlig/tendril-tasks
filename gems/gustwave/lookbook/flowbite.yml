@@ -1049,28 +1049,29 @@ pages:
   components/pagination:
   - id: default-pagination-example
     title: Default pagination
-    status: blocked
-    needs: pagination
+    status: previewed
+    preview: gustwave/pagination/default
   - id: pagination-icons-example
     title: Pagination with icons
-    status: blocked
-    needs: pagination
+    status: previewed
+    preview: gustwave/pagination/icons
+    note: Flowbite gives the current page a blue border and z-10 here, but a gray border in its default example. Gustwave has one current-page look, the default example's.
   - id: pagination-prev-next-example
     title: Previous and next
-    status: blocked
-    needs: pagination
+    status: previewed
+    preview: gustwave/pagination/previous_next
   - id: pagination-prev-next-icons-example
     title: Previous and next with icons
-    status: blocked
-    needs: pagination
+    status: previewed
+    preview: gustwave/pagination/previous_next_icons
   - id: pagination-table-example
     title: Table data pagination
-    status: blocked
-    needs: pagination
+    status: previewed
+    preview: gustwave/pagination/table_data
   - id: pagination-table-icons-example
     title: Table data pagination with icons
-    status: blocked
-    needs: pagination
+    status: previewed
+    preview: gustwave/pagination/table_data_icons
   components/popover:
   - id: default-popover-example
     title: Default popover
