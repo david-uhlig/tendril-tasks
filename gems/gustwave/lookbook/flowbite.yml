@@ -861,7 +861,8 @@ pages:
     preview: gustwave/indicator/badge
   - id: stepper-indicator-example
     title: Stepper indicator
-    status: composable
+    status: previewed
+    preview: gustwave/indicator/stepper
   - id: loading-indicator-example
     title: Loading indicator
     status: previewed

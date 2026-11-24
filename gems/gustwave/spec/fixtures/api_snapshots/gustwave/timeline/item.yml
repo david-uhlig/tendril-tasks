@@ -3,6 +3,7 @@ status: alpha
 constructor:
 - 'orientation: (optional)'
 - 'marker_options: (optional)'
+- 'connector_options: (optional)'
 - "**options"
 options:
   orientation:
