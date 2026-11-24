@@ -39,7 +39,7 @@ module Gustwave
       # Selected by Gustwave::Pagination
       variant :list_position, default: :only, allow_none: false, internal: true, values: {
         only: "rounded-lg",
-        first: "rounded-s-lg",
+        first: "rounded-s-lg border-e-0",
         middle: "",
         last: "rounded-e-lg"
       }
