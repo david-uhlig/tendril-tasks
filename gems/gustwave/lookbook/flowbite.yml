@@ -1007,7 +1007,9 @@ pages:
     preview: gustwave/modal/with_timeline
   - id: modal-progress-example
     title: Modal with progress bar
-    status: composable
+    status: previewed
+    preview: gustwave/modal/with_progress
+    note: The track's lighter dark mode fill (dark:bg-gray-600) and the fill's orange in both modes (bg-orange-500 dark:bg-orange-500) are passed as classes, since the track's default dark fill is the modal's own background and Progress has no orange color.
   - id: modal-crypto-example
     title: Crypto wallet
     status: previewed

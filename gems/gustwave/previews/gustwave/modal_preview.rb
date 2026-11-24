@@ -42,6 +42,11 @@ module Gustwave
       render_with_template
     end
 
+    # A storage warning with a progress bar and a close button in the corner instead of a header.
+    def with_progress
+      render_with_template
+    end
+
     def crypto_wallet
       render_with_template
     end
