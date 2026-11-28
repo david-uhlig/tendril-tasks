@@ -2007,52 +2007,54 @@ pages:
   typography/blockquote:
   - id: default-blockquote-example
     title: Default blockquote
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/default
   - id: blockquote-background-example
     title: Solid background
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/solid
   - id: blockquote-icon-example
     title: Blockquote icon
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/icon
   - id: blockquote-paragraph-example
     title: Paragraph context
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/paragraph_context
   - id: blockquote-testimonial-example
     title: User testimonial
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/testimonial
+    note: The figure, its icon and the caption are composition, and the name and role are spans, since cite is for the titles of works.
   - id: blockquote-review-example
     title: User Review
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/review
+    note: The figure, the rating and the caption are composition, and the name and role are spans, since cite is for the titles of works.
   - id: default-blockquote-left-example
     title: Alignment > Left
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/align_left
   - id: default-blockquote-center-example
     title: Alignment > Center
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/align_center
   - id: default-blockquote-right-example
     title: Alignment > Right
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/align_right
   - id: default-blockquote-small-example
     title: Sizes > Small
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/size_small
   - id: default-blockquote-medium-example
     title: Sizes > Medium
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/size_medium
   - id: default-blockquote-large-example
     title: Sizes > Large
-    status: blocked
-    needs: blockquote
+    status: previewed
+    preview: gustwave/blockquote/size_large
   typography/headings:
   - id: default-heading-example
     title: Default heading
