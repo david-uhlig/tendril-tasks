@@ -65,6 +65,19 @@ module Gustwave
   #     <% end %>
   #   <% end %>
   #
+  # Pass +spacing: :none+ to space the items with your own classes, e.g. a
+  # gap in a row of badges. The list then adds no +space-y-1+, and the items of
+  # a horizontal list no margin:
+  #
+  #   <%= render Gustwave::List.new(orientation: :horizontal, marker: :none, spacing: :none, class: "gap-2") do |list| %>
+  #     <% list.with_item do %>
+  #       <%= render Gustwave::Badge.new("Acme") %>
+  #     <% end %>
+  #     <% list.with_item do %>
+  #       <%= render Gustwave::Badge.new("Acme Icons") %>
+  #     <% end %>
+  #   <% end %>
+  #
   # +marker: :none+ renders no marker classes and adds <tt>role="list"</tt>,
   # which keeps the list announced as a list in screen readers, unless you pass
   # a +role+ yourself.
@@ -93,8 +106,17 @@ module Gustwave
     variant :color, default: :default, values: { default: "text-gray-500 dark:text-gray-400" }
 
     variant :orientation, default: :vertical, allow_none: false, values: {
-      vertical: "space-y-1",
+      vertical: "",
       horizontal: "flex flex-wrap items-center"
+    }
+
+    # The space between the items. +:none+ leaves it to the caller's classes.
+    option :spacing, default: :default, values: %i[default none]
+
+    # Selected unless spacing is +:none+. A horizontal list's items space themselves with a margin.
+    toggle :spaced, per: :orientation, internal: true, values: {
+      vertical: "space-y-1",
+      horizontal: ""
     }
 
     toggle :nested, "ps-5 mt-2"
@@ -107,14 +129,16 @@ module Gustwave
     # @param marker [Symbol] the marker of each item. Defaults to +:disc+ for a +:ul+ and +:decimal+ for an +:ol+. Valid values are +:disc+, +:decimal+ and +:none+, which shows no marker.
     # @param color [Symbol] the text color. Defaults to +:default+, gray. +:none+ adds no color classes.
     # @param orientation [Symbol] +:vertical+ (default) stacks the items, +:horizontal+ lays them out in a row. Valid values are +:vertical+ and +:horizontal+.
+    # @param spacing [Symbol] the space between the items. +:default+ (default) spaces stacked items +space-y-1+ apart and gives each item in a row a +me-4 md:me-6+ margin. +:none+ adds neither, for a spacing set with +class:+, e.g. +gap-2+. Valid values are +:default+ and +:none+.
     # @param nested [Boolean] whether the list is indented inside an item. Defaults to +false+.
     # @param divided [Boolean] whether the items are separated by lines. Defaults to +false+.
     # @param options [Hash] the HTML attributes of the list element. A list without markers gets <tt>role="list"</tt>, unless a +role+ is given.
-    def initialize(tag: DEFAULT, marker: DEFAULT, color: DEFAULT, orientation: DEFAULT, nested: false, divided: false, **options)
+    def initialize(tag: DEFAULT, marker: DEFAULT, color: DEFAULT, orientation: DEFAULT, spacing: DEFAULT, nested: false, divided: false, **options)
       select_options(tag:)
 
       marker = derived_value(:default_marker) if marker.nil? || marker.equal?(DEFAULT)
-      select_options(marker:, color:, orientation:, nested:, divided:)
+      select_options(marker:, color:, orientation:, spacing:, nested:, divided:)
+      select_options(spaced: spaced?)
 
       # Safari drops the list role of a list without markers
       options = { role: "list", **options } if option_value(:marker) == :none
@@ -125,7 +149,7 @@ module Gustwave
       items.each_with_index do |item, index|
         next unless item.respond_to?(:apply_slot_context)
 
-        item.apply_slot_context(orientation: option_value(:orientation), list_position: option_value(:divided) ? list_position(index) : nil)
+        item.apply_slot_context(orientation: option_value(:orientation), spaced: spaced?, list_position: option_value(:divided) ? list_position(index) : nil)
       end
     end
 
@@ -134,6 +158,10 @@ module Gustwave
     end
 
     private
+
+    def spaced?
+      option_value(:spacing) != :none
+    end
 
     # :only for a single item, otherwise :first, :middle or :last
     def list_position(index)

@@ -20,7 +20,11 @@ module Gustwave
       part :visual, "size-4.5 -m-0.5 shrink-0"
 
       # Set by Gustwave::List
-      variant :orientation, default: :vertical, allow_none: false, internal: true, values: {
+      option :orientation, default: :vertical, values: %i[vertical horizontal], internal: true
+
+      # Set by Gustwave::List unless its spacing is +:none+. Items in a row keep a
+      # margin instead of a gap, so a centered row lines up as in Flowbite's examples.
+      toggle :spaced, per: :orientation, default: true, internal: true, values: {
         vertical: "",
         horizontal: "me-4 md:me-6"
       }
@@ -48,10 +52,12 @@ module Gustwave
       # Called by Gustwave::List. Each keyword is optional.
       #
       # @param orientation [Symbol, nil] +:vertical+ or +:horizontal+.
+      # @param spaced [Boolean, nil] whether the item adds its own space to the next one, +false+ in a list with +spacing: :none+.
       # @param list_position [Symbol, nil] +:only+, +:first+, +:middle+ or +:last+ in a divided list, or +nil+ in a list that isn't divided.
       # @return [void]
-      def apply_slot_context(orientation: nil, list_position: nil, **)
+      def apply_slot_context(orientation: nil, spaced: nil, list_position: nil, **)
         select_options(orientation:) if orientation
+        select_options(spaced:) unless spaced.nil?
         select_options(list_position:) if list_position
       end
 

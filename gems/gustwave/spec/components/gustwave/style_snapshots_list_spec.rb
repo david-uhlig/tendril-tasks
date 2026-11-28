@@ -29,5 +29,9 @@ RSpec.describe "Gustwave::List style snapshot", type: :component do
     group :layout, orientation: %i[vertical horizontal], divided: [ false, true ], slots: items do |**args|
       Gustwave::List.new(**args)
     end
+
+    group :spacing, orientation: %i[vertical horizontal], spacing: %i[default none], slots: items do |**args|
+      Gustwave::List.new(**args)
+    end
   end
 end

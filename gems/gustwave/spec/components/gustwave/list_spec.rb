@@ -132,6 +132,34 @@ RSpec.describe Gustwave::List, type: :component do
     end
   end
 
+  context "with spacing: :none" do
+    it "adds no vertical spacing to a stacked list" do
+      render_inline(described_class.new(spacing: :none)) { |list| list.with_item "Acme" }
+
+      expect(page.find("ul")[:class].split).not_to include("space-y-1")
+    end
+
+    it "adds no margin to the items of a horizontal list, so a gap class spaces them" do
+      render_inline(described_class.new(orientation: :horizontal, spacing: :none, class: "gap-2")) do |list|
+        list.with_item "Acme"
+        list.with_item "Icons"
+      end
+
+      expect(rendered_content).to have_selector("ul.flex.flex-wrap.gap-2")
+      page.all("li").each { |item| expect(item[:class].to_s.split).not_to include("me-4", "md:me-6") }
+    end
+
+    it "keeps the padding of a divided list's items" do
+      render_inline(described_class.new(spacing: :none, divided: true)) do |list|
+        list.with_item "Acme"
+        list.with_item "Icons"
+      end
+
+      expect(rendered_content).to have_selector("li.pb-3", text: "Acme")
+      expect(rendered_content).to have_selector("li.pt-3", text: "Icons")
+    end
+  end
+
   context "with an item icon" do
     it "renders the icon beside the text in a flex row" do
       render_inline(described_class.new) { |list| list.with_item "Acme", icon: :check }

@@ -1,0 +1,17 @@
+<%= render Gustwave::List.new(orientation: :horizontal, marker: :none, color: :none, spacing: :none, class: "gap-2") do |list| %>
+  <% list.with_item do %>
+    <%= render Gustwave::Badge.new("Acme Design System") %>
+  <% end %>
+
+  <% list.with_item do %>
+    <%= render Gustwave::Badge.new("Acme Icons", color: :indigo) %>
+  <% end %>
+
+  <% list.with_item do %>
+    <%= render Gustwave::Badge.new("Acme Fonts", color: :green) %>
+  <% end %>
+
+  <% list.with_item do %>
+    <%= render Gustwave::Badge.new("Acme Illustrations", color: :purple) %>
+  <% end %>
+<% end %>

@@ -5,6 +5,7 @@ constructor:
 - 'marker: (optional)'
 - 'color: (optional)'
 - 'orientation: (optional)'
+- 'spacing: (optional)'
 - 'nested: (optional)'
 - 'divided: (optional)'
 - "**options"
@@ -29,6 +30,11 @@ options:
     values:
     - vertical
     - horizontal
+  spacing:
+    default: default
+    values:
+    - default
+    - none
   tag:
     default: ul
     values:
