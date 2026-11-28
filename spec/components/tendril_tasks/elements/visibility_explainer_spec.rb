@@ -32,6 +32,22 @@ RSpec.describe TendrilTasks::Elements::VisibilityExplainer, type: :component do
     expect(first_id).not_to eq(second_id)
   end
 
+  it "lists the conditions with a check before each met one" do
+    render_inline(described_class.new(task))
+
+    expect(page).to have_selector("ul[role='list'] > li", count: 2)
+    expect(page).to have_selector("ul[role='list'] > li svg.text-green-400", count: 2)
+  end
+
+  it "shows a cross before an unmet condition" do
+    project = create(:project, :published, coordinators: [ user ])
+
+    render_inline(described_class.new(project))
+
+    expect(page).to have_selector("ul[role='list'] > li", count: 2)
+    expect(page).to have_selector("ul[role='list'] > li svg.text-gray-400", count: 1)
+  end
+
   it "renders nothing when the user cannot coordinate the element" do
     other_task = create(:task, :published, :with_published_project)
 

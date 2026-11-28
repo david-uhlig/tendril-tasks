@@ -49,16 +49,10 @@ module TendrilTasks
         tag.div class: classes(:quick_info_line, met: condition)
       end
 
-      def checkmark_icon
-        render Gustwave::Icon.new(:check,
-                                  size: :sm,
-                                  class: classes(:icon, met: true))
-      end
-
-      def cross_icon
-        render Gustwave::Icon.new(:close,
-                                  size: :sm,
-                                  class: classes(:icon, met: false))
+      # Shows a check before a met condition, a cross before an unmet one
+      def condition_icon(item, condition)
+        item.with_leading_visual_icon(condition ? :check : :close,
+                                      class: classes(:icon, met: condition))
       end
     end
   end
