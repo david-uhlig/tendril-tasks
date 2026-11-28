@@ -36,6 +36,16 @@ module Gustwave
   #     <% end %>
   #   <% end %>
   #
+  # Pass any other component as the marker with +with_marker_renderable+, e.g.
+  # an avatar that falls back to a placeholder:
+  #
+  #   <%= render Gustwave::Timeline.new do |timeline| %>
+  #     <% timeline.with_item do |item| %>
+  #       <% item.with_marker_renderable Gustwave::AvatarPlaceholder.new(size: :xs) %>
+  #       Acme joined the project
+  #     <% end %>
+  #   <% end %>
+  #
   # Restyle a marker or dot with +marker_options+, e.g. to match a darker
   # background:
   #
@@ -118,7 +128,7 @@ module Gustwave
         image: ->(src, alt:, **options) {
           Gustwave::Avatar.new(src:, alt:, size: :xs, **configure_html_attributes(options, class: "shadow-lg"))
         }
-      }
+      }, renderable: true
 
       # @param orientation [Symbol] +:vertical+ (default) or +:horizontal+. Set by Gustwave::Timeline.
       # @param marker_options [Hash] HTML attributes for the element around the marker, or for the dot. Its +class+ merges with the default classes.

@@ -22,6 +22,7 @@ slots:
     types:
     - icon
     - image
+    - renderable
 methods:
 - marker
 - marker?
@@ -31,6 +32,9 @@ methods:
 - with_marker_icon_content
 - with_marker_image
 - with_marker_image_content
+- with_marker_renderable
+- with_marker_renderable_content
 slot_builders:
 - build_slot_marker_icon
 - build_slot_marker_image
+- build_slot_marker_renderable

@@ -96,6 +96,18 @@ RSpec.describe Gustwave::Timeline, type: :component do
       expect(page).to have_selector("li.ms-6")
     end
 
+    it "renders any component as a marker" do
+      render_inline(described_class.new) do |timeline|
+        timeline.with_item do |item|
+          item.with_marker_renderable Gustwave::AvatarPlaceholder.new(size: :xs)
+          "Event"
+        end
+      end
+
+      expect(page).to have_selector("li.ms-6 > span.bg-blue-100.-start-3 > div.w-6.rounded-full")
+      expect(page).not_to have_selector("li > div[aria-hidden='true']")
+    end
+
     it "merges marker_options into a marker" do
       render_inline(described_class.new) do |timeline|
         timeline.with_item(marker_options: { class: "bg-gray-100 -start-3.5", data: { kind: "release" } }) do |item|
