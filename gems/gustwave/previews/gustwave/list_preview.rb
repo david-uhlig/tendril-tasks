@@ -51,15 +51,24 @@ module Gustwave
       render_with_template
     end
 
-    # Tune the list's tag, marker, color, orientation, nesting and dividers with the controls.
+    # Badges in a row, spaced with a gap instead of the items' margin.
+    def horizontal_with_gap
+      render_with_template
+    end
+
+    # Tune the list's tag, marker, color, orientation, spacing, nesting and dividers with the controls.
+    # With spacing +none+, the +gap+ field sets the list's classes.
     # @param tag select { choices: [ul, ol] }
     # @param marker select { choices: [default, disc, decimal, none] }
     # @param color select { choices: [default, none] }
     # @param orientation select { choices: [vertical, horizontal] }
+    # @param spacing select { choices: [default, none] }
+    # @param gap text
     # @param nested toggle
     # @param divided toggle
-    def playground(tag: :ul, marker: :default, color: :default, orientation: :vertical, nested: false, divided: false)
-      render_with_template(locals: { tag: tag.to_sym, marker: marker.to_sym, color: color.to_sym, orientation: orientation.to_sym, nested:, divided: })
+    def playground(tag: :ul, marker: :default, color: :default, orientation: :vertical, spacing: :default, gap: "gap-2", nested: false, divided: false)
+      render_with_template(locals: { tag: tag.to_sym, marker: marker.to_sym, color: color.to_sym, orientation: orientation.to_sym,
+                                     spacing: spacing.to_sym, gap:, nested:, divided: })
     end
   end
 end
