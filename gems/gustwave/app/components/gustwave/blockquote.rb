@@ -8,8 +8,13 @@ module Gustwave
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”") %>
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”", size: :lg, align: :center) %>
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”", solid: true, class: "my-4") %>
+  # A quote icon goes in the block. The quote mark fills two thirds of the
+  # icon's width, so a 48px icon draws a 32px mark. A negative start margin
+  # lines it up with the text, and a translate moves it up, since a negative
+  # top margin would move the whole blockquote:
+  #
   #   <%= render Gustwave::Blockquote.new do %>
-  #     <%= render Gustwave::Icon.new(:quote, theme: :solid, size: :"2xl", class: "mb-4 text-gray-400 dark:text-gray-600") %>
+  #     <%= render Gustwave::Icon.new(:quote, theme: :solid, size: :"5xl", class: "-ms-2 -translate-y-2 text-gray-400 dark:text-gray-600") %>
   #     <p>“Acme saved our team weeks of work.”</p>
   #   <% end %>
   #
