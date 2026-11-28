@@ -19,6 +19,25 @@ RSpec.describe TendrilTasks::Tasks::Application, type: :component do
                                      date: I18n.l(application.created_at, format: :long)))
   end
 
+  it "renders a timeline item that Turbo streams can target by the applicant" do
+    render_inline(described_class.new(application))
+
+    expect(page).to have_css("li#task-application-#{applicant.id}.ms-8")
+  end
+
+  it "shows the applicant's avatar as the 40px timeline marker" do
+    render_inline(described_class.new(application))
+
+    expect(page).to have_css("li > span.w-10.h-10.-start-5.rounded-full.dark\\:ring-gray-700 > .w-10.rounded-full")
+    expect(page).to have_no_css("li > span.dark\\:ring-gray-900")
+  end
+
+  it "renders in a turbo stream, which replaces or prepends it" do
+    with_format(:turbo_stream) { render_inline(described_class.new(application)) }
+
+    expect(page).to have_css("li#task-application-#{applicant.id}", text: "Erika Musterfrau")
+  end
+
   it "shows the applicant's comment" do
     render_inline(described_class.new(application))
 
