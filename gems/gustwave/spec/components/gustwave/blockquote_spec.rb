@@ -107,8 +107,14 @@ RSpec.describe Gustwave::Blockquote, type: :component do
       render_inline(described_class.new("Some text", solid: true))
 
       expect(page).to have_selector(
-        "blockquote.p-4.border-s-4.border-gray-300.bg-gray-50.dark\\:border-gray-500.dark\\:bg-gray-800.font-medium.leading-relaxed"
+        "blockquote.p-4.border-s-4.border-gray-300.bg-gray-50.dark\\:border-gray-500.dark\\:bg-gray-800"
       )
+    end
+
+    it "keeps the font weight, which the caller's classes override" do
+      render_inline(described_class.new("Some text", solid: true, class: "font-medium leading-relaxed"))
+
+      expect(page).to have_selector("blockquote.font-medium.leading-relaxed")
       expect(page).to have_no_selector("blockquote[class*='font-semibold']")
     end
   end

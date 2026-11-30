@@ -23,7 +23,7 @@ module Gustwave
   #
   # @status alpha
   class Blockquote < Gustwave::Component
-    part :root, "italic text-gray-900 dark:text-white"
+    part :root, "italic font-semibold text-gray-900 dark:text-white"
 
     variant :size, default: :md, values: {
       sm: "text-lg",
@@ -39,9 +39,7 @@ module Gustwave
     }
 
     # A gray box with a border on the start side
-    toggle :solid,
-           on: "p-4 border-s-4 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800 font-medium leading-relaxed",
-           off: "font-semibold"
+    toggle :solid, "p-4 border-s-4 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800"
 
     # @param text [String, nil] the quoted text, rendered in a +<p>+. Without it the block is the content, e.g. several paragraphs or an icon above the text.
     # @param size [Symbol] the font size. Defaults to +:md+. Valid values are +:sm+, +:md+, +:lg+ and +:none+, which adds no size classes.
