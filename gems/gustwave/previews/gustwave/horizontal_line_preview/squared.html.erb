@@ -5,6 +5,4 @@
 
 <%= render Gustwave::HorizontalLine.new(shape: :squared) %>
 
-<blockquote class="text-xl italic font-semibold text-center text-gray-900 dark:text-white">
-  <p>"Tendril Tasks shows me what needs doing and who to ask, so I can pitch in whenever I have an hour to spare."</p>
-</blockquote>
+<%= render Gustwave::Blockquote.new('"Tendril Tasks shows me what needs doing and who to ask, so I can pitch in whenever I have an hour to spare."', align: :center) %>

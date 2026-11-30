@@ -1,0 +1,43 @@
+---
+look size=:sm solid=false:
+- 'blockquote: dark:text-white font-semibold italic text-gray-900 text-lg'
+- p
+look size=:sm solid=true:
+- 'blockquote: bg-gray-50 border-gray-300 border-s-4 dark:bg-gray-800 dark:border-gray-500
+  dark:text-white font-semibold italic p-4 text-gray-900 text-lg'
+- p
+look size=:md solid=false:
+- 'blockquote: dark:text-white font-semibold italic text-gray-900 text-xl'
+- p
+look size=:md solid=true:
+- 'blockquote: bg-gray-50 border-gray-300 border-s-4 dark:bg-gray-800 dark:border-gray-500
+  dark:text-white font-semibold italic p-4 text-gray-900 text-xl'
+- p
+look size=:lg solid=false:
+- 'blockquote: dark:text-white font-semibold italic text-2xl text-gray-900'
+- p
+look size=:lg solid=true:
+- 'blockquote: bg-gray-50 border-gray-300 border-s-4 dark:bg-gray-800 dark:border-gray-500
+  dark:text-white font-semibold italic p-4 text-2xl text-gray-900'
+- p
+look size=:none solid=false:
+- 'blockquote: dark:text-white font-semibold italic text-gray-900'
+- p
+look size=:none solid=true:
+- 'blockquote: bg-gray-50 border-gray-300 border-s-4 dark:bg-gray-800 dark:border-gray-500
+  dark:text-white font-semibold italic p-4 text-gray-900'
+- p
+align align=:none:
+- 'blockquote: dark:text-white font-semibold italic text-gray-900 text-xl'
+- p
+align align=:left:
+- 'blockquote: dark:text-white font-semibold italic rtl:text-right text-gray-900 text-left
+  text-xl'
+- p
+align align=:center:
+- 'blockquote: dark:text-white font-semibold italic text-center text-gray-900 text-xl'
+- p
+align align=:right:
+- 'blockquote: dark:text-white font-semibold italic rtl:text-left text-gray-900 text-right
+  text-xl'
+- p
