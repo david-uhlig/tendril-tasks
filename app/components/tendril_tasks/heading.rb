@@ -10,7 +10,8 @@ module TendrilTasks
       lg: "mb-4",
       md: "mb-4",
       sm: "mb-2",
-      xs: "mb-2"
+      xs: "mb-2",
+      "2xs": "mb-2"
     }
 
     # Line heights of the responsive font sizes in Gustwave::Heading. With
@@ -22,19 +23,11 @@ module TendrilTasks
       lg: "md:leading-9 lg:leading-10",
       md: "md:leading-8 lg:leading-9",
       sm: "md:leading-7 lg:leading-8",
-      xs: "md:leading-7 lg:leading-7"
+      xs: "md:leading-7 lg:leading-7",
+      "2xs": "md:leading-6 lg:leading-7"
     }
 
     toggle :hyphenated, "hyphens-auto"
-
-    TAG_SIZE_MAPPINGS = {
-      h1: :xl,
-      h2: :lg,
-      h3: :md,
-      h4: :sm,
-      h5: :xs,
-      h6: :xs
-    }
 
     def initialize(
       text = nil,
@@ -46,10 +39,10 @@ module TendrilTasks
     )
       @text = text
 
-      tag = fetch_or_fallback(TAG_SIZE_MAPPINGS.keys, tag, Gustwave::Heading.option_default(:tag))
+      tag = fetch_or_fallback(Gustwave::Heading.option_values(:tag), tag, Gustwave::Heading.option_default(:tag))
 
-      # Derive size from the tag if not provided
-      size ||= TAG_SIZE_MAPPINGS[tag]
+      # Without a size, use Gustwave::Heading's size for the tag
+      size ||= Gustwave::Heading.option_definition.derived(:default_size).values[tag]
 
       select_options(size:, responsive:, hyphenated:)
       @config = { tag:, size:, responsive:, lang: (I18n.locale if hyphenated) }
