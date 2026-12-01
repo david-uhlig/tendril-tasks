@@ -8,7 +8,7 @@ module Gustwave
   # application. Never shipped with the gem.
   class FlowbiteCoverage
     MANIFEST = File.expand_path("flowbite.yml", __dir__)
-    DOCS_URL = "https://flowbite.com/docs"
+    DOCS_URL = "https://v3.flowbite.com/docs"
     SOURCE_URL = "https://github.com/themesberg/flowbite/blob"
     STATUSES = {
       "previewed" => "Has a preview",
@@ -34,7 +34,7 @@ module Gustwave
         STATUSES.fetch(status)
       end
 
-      # Flowbite's docs always show its latest release, unlike #source_url.
+      # Flowbite's v3 docs, the release lookbook/flowbite.yml pins, like #source_url.
       def docs_url
         anchor = title.split(" > ").last.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
         "#{DOCS_URL}/#{page}/##{anchor}"
