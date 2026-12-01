@@ -89,6 +89,48 @@ RSpec.describe Gustwave::Heading, type: :component do
 
       expect(page).to have_selector("h2#custom")
     end
+
+    describe "on a page with repeated headings" do
+      def render_page(*headings)
+        render_inline(TestPage.new(headings))
+      end
+
+      before do
+        stub_const("TestPage", Class.new(ViewComponent::Base) do
+          def initialize(headings)
+            @headings = headings
+          end
+
+          def call
+            safe_join(@headings.map { render _1 })
+          end
+        end)
+      end
+
+      it "numbers a repeated text's id" do
+        render_page(*3.times.map { described_class.new("Details") })
+
+        expect(page.all("h2").map { _1[:id] }).to eq(%w[details details-1 details-2])
+      end
+
+      it "doesn't take an explicit id" do
+        render_page(described_class.new("Custom", id: "details"), described_class.new("Details"))
+
+        expect(page.all("h2").map { _1[:id] }).to eq(%w[details details-1])
+      end
+
+      it "skips a number an explicit id took" do
+        render_page(described_class.new("Details"), described_class.new("Custom", id: "details-1"), described_class.new("Details"))
+
+        expect(page.all("h2").map { _1[:id] }).to eq(%w[details details-1 details-2])
+      end
+
+      it "starts over on another page" do
+        2.times { render_inline(described_class.new("Details")) }
+
+        expect(page).to have_selector("h2#details")
+      end
+    end
   end
 
   describe "responsive" do
