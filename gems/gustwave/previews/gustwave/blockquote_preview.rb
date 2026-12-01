@@ -63,10 +63,9 @@ module Gustwave
     # Try the options together.
     #
     # @param size select { choices: [sm, md, lg, none] }
-    # @param align select { choices: [none, left, center, right] }
     # @param solid toggle
-    def playground(size: :md, align: :none, solid: false)
-      render_with_template(locals: { size: size.to_sym, align: align.to_sym, solid: })
+    def playground(size: :md, solid: false)
+      render_with_template(locals: { size: size.to_sym, solid: })
     end
   end
 end

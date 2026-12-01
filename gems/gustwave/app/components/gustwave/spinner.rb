@@ -20,25 +20,18 @@ module Gustwave
       purple: { icon: "text-gray-200 dark:text-gray-600 fill-purple-600" }
     }
 
-    variant :align, default: :none, values: {
-      left: "text-left rtl:text-right",
-      center: "text-center",
-      right: "text-right rtl:text-left"
-    }
-
     # @param text [String, nil] the text to display to screen readers. Takes precedence over block content. If neither is provided, a i18n version of "Loading..." is used. Block content must render sr-only markup itself, e.g. "<span class='sr-only'>Loading...</span>".
     # @param color [Symbol] the color for the spinner. Defaults to +:blue+. Valid values are +:blue+, +:dark+, +:green+, +:red+, +:yellow+, +:pink+, +:purple+ and +:base+. To further customize use `fill-{*}` to change the main colors, use `text-{*}` to change the background by passing these CSS classes through the options hash.
     # @param size [Symbol] the size of the spinner, as Gustwave::Icon's +size+. Defaults to +:md+. Valid values are +:xs+ to +:"9xl"+.
-    # @param align [Symbol] the text alignment of the spinner. Defaults to +:none+. Valid values are +:none+, +:left+, +:center+ and +:right+.
     # @param position [Symbol] the position of the spinner relative to its enclosing element. Make sure the enclosing element has the Tailwind class +relative+. See Gustwave::Positionable for options.
     # @param icon_options [Hash] additional HTML attributes and component options for the Gustwave::Icon component, e.g. its +class+.
     # @param options [Hash] additional HTML attributes for the wrapping div tag.
     #
     # @see Gustwave::Icon
     # @see Gustwave::Positionable for positioning options
-    def initialize(text = nil, color: DEFAULT, size: DEFAULT, align: DEFAULT, position: DEFAULT, icon_options: {}, **options)
+    def initialize(text = nil, color: DEFAULT, size: DEFAULT, position: DEFAULT, icon_options: {}, **options)
       @text = sr_only_text(text)
-      select_options(color:, align:, position:)
+      select_options(color:, position:)
       @config = { role: "status" }.merge(attributes_for(options))
       @icon_config = { size:, aria_hidden: true }.merge(attributes_for(:icon, icon_options))
     end

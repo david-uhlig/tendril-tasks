@@ -6,7 +6,7 @@ module Gustwave
   # A blockquote has no margin, so spacing is up to the caller.
   #
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”") %>
-  #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”", size: :lg, align: :center) %>
+  #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”", size: :lg, class: "text-center") %>
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”", solid: true, class: "my-4") %>
   # A quote icon goes in the block. The quote mark fills two thirds of the
   # icon's width, so a 48px icon draws a 32px mark. A negative start margin
@@ -31,24 +31,16 @@ module Gustwave
       lg: "text-2xl"
     }
 
-    # Which side the text lines up with, mirrored for right-to-left text
-    variant :align, default: :none, values: {
-      left: "text-left rtl:text-right",
-      center: "text-center",
-      right: "text-right rtl:text-left"
-    }
-
     # A gray box with a border on the start side
     toggle :solid, "p-4 border-s-4 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800"
 
     # @param text [String, nil] the quoted text, rendered in a +<p>+. Without it the block is the content, e.g. several paragraphs or an icon above the text.
     # @param size [Symbol] the font size. Defaults to +:md+. Valid values are +:sm+, +:md+, +:lg+ and +:none+, which adds no size classes.
-    # @param align [Symbol] the side the text lines up with, mirrored for right-to-left text. Defaults to +:none+. Valid values are +:none+, +:left+, +:center+ and +:right+.
     # @param solid [Boolean] whether the quote sits in a gray box with a border on the start side. Defaults to +false+.
     # @param options [Hash] the HTML attributes of the +<blockquote>+, e.g. +cite+.
-    def initialize(text = nil, size: DEFAULT, align: DEFAULT, solid: false, **options)
+    def initialize(text = nil, size: DEFAULT, solid: false, **options)
       @text = text
-      select_options(size:, align:, solid:)
+      select_options(size:, solid:)
       @options = attributes_for(options)
     end
 

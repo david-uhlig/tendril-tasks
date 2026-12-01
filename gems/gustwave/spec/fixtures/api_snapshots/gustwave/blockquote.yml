@@ -3,17 +3,9 @@ status: alpha
 constructor:
 - text (optional)
 - 'size: (optional)'
-- 'align: (optional)'
 - 'solid: (optional)'
 - "**options"
 options:
-  align:
-    default: none
-    values:
-    - left
-    - center
-    - right
-    - none
   size:
     default: md
     values:
