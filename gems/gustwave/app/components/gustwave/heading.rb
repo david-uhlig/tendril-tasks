@@ -27,10 +27,12 @@ module Gustwave
     # The id prefix of a heading whose text yields no id, e.g. one made of symbols
     FALLBACK_ID_PREFIX = "heading"
 
-    part :root, "text-gray-900 dark:text-white", unless: { size: :none }
-
     # The HTML tag, i.e. the heading level in the document outline
     option :tag, default: :h2, values: %i[h1 h2 h3 h4 h5 h6]
+
+    variant :color, default: :default, values: {
+      default: "text-gray-900 dark:text-white"
+    }
 
     variant :size, default: :"2xl", values: {
       "2xl": "text-6xl font-extrabold",
@@ -65,12 +67,14 @@ module Gustwave
 
     # @param text [String, nil] the text. Without it the block is the content.
     # @param tag [Symbol] the heading level. Defaults to +:h2+. Valid values are +:h1+ to +:h6+.
+    # @param color [Symbol] Defaults to +:default+, near-black, white in dark mode. +:none+ adds no color classes.
     # @param size [Symbol] Defaults to the size of the +tag+: +:xl+ for +:h1+, +:lg+ for +:h2+, +:md+ for +:h3+, +:sm+ for +:h4+, +:xs+ for +:h5+ and +:"2xs"+ for +:h6+. Valid values are +:"2xl"+, +:xl+, +:lg+, +:md+, +:sm+, +:xs+, +:"2xs"+ and +:none+, which adds no size classes.
     # @param responsive [Boolean] whether the font size grows with the screen. Defaults to +false+.
     # @param options [Hash] the HTML attributes of the heading. Without an +id+, the id is the parameterized text, numbered when an earlier heading on the page has it: +details+, +details-1+.
     def initialize(
       text = nil,
       tag: DEFAULT,
+      color: DEFAULT,
       size: DEFAULT,
       responsive: false,
       **options
@@ -81,7 +85,7 @@ module Gustwave
       @tag = option_value(:tag)
 
       size = derived_value(:default_size) if size.nil? || size.equal?(DEFAULT)
-      select_options(size:, responsive:)
+      select_options(color:, size:, responsive:)
       @config = attributes_for(options)
     end
 

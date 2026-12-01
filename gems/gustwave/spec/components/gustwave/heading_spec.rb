@@ -56,6 +56,32 @@ RSpec.describe Gustwave::Heading, type: :component do
 
       expect(page).to have_selector("h2.text-xl.font-bold")
     end
+
+    it "keeps the color without size classes" do
+      render_inline(described_class.new("Title", size: :none, class: "text-lg"))
+
+      expect(page.find("h2")[:class].split).to contain_exactly("text-gray-900", "dark:text-white", "text-lg")
+    end
+  end
+
+  describe "color" do
+    it "defaults to near-black, white in dark mode" do
+      render_inline(described_class.new("Title"))
+
+      expect(page).to have_selector("h2.text-gray-900.dark\\:text-white")
+    end
+
+    it "keeps the size without color classes" do
+      render_inline(described_class.new("Title", color: :none, size: :sm, class: "text-blue-600"))
+
+      expect(page.find("h2")[:class].split).to contain_exactly("text-2xl", "font-bold", "text-blue-600")
+    end
+
+    it "renders no classes with neither color nor size" do
+      render_inline(described_class.new("Title", color: :none, size: :none))
+
+      expect(page.find("h2")[:class]).to be_blank
+    end
   end
 
   describe "id" do
