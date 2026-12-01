@@ -1,6 +1,25 @@
 # frozen_string_literal: true
 
 module Gustwave
+  # Use Heading to title a page or a section with an +<h1>+ to +<h6>+ element.
+  #
+  # The +tag+ sets the level in the document outline and the +size+ sets the
+  # look, so an +h2+ can look like an +h4+. Without a size, each tag has its
+  # own. A heading has no margin, so spacing is up to the caller.
+  #
+  #   <%= render Gustwave::Heading.new("Team management") %>
+  #   <%= render Gustwave::Heading.new("Acme for teams", tag: :h1, size: :"2xl", responsive: true) %>
+  #   <%= render Gustwave::Heading.new("Open tasks", tag: :h2, size: :md, class: "mb-4") %>
+  #
+  # Pass a block to style part of the heading:
+  #
+  #   <%= render Gustwave::Heading.new(tag: :h1) do %>
+  #     Find tasks with <span class="text-blue-600 dark:text-blue-500">the people you know</span>
+  #   <% end %>
+  #
+  # Each heading gets an id from its text, so it can be linked to with an
+  # anchor. A repeated id is numbered: +details+, +details-1+.
+  #
   # @status alpha
   class Heading < Gustwave::Component
     include ActionView::Helpers::SanitizeHelper
