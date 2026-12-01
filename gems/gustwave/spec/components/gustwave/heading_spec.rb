@@ -28,6 +28,13 @@ RSpec.describe Gustwave::Heading, type: :component do
       expect(page).to have_selector("h4.text-2xl")
     end
 
+    it "sizes an h6 a step below an h5" do
+      render_inline(described_class.new("Title", tag: :h6))
+
+      expect(page).to have_selector("h6.text-lg.font-bold")
+      expect(page).not_to have_selector("h6.text-xl")
+    end
+
     it "derives the size from the fallback tag" do
       render_inline(described_class.new("Title", tag: nil))
 

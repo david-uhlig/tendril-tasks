@@ -79,9 +79,8 @@ module Gustwave
       render Gustwave::Heading.new("Heading 5", tag: :h5)
     end
 
-    # Heading has no size this small, so the class sets the font size.
     def heading_six
-      render Gustwave::Heading.new("Heading 6", tag: :h6, class: "text-lg")
+      render Gustwave::Heading.new("Heading 6", tag: :h6)
     end
   end
 end

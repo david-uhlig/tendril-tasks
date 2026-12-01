@@ -18,6 +18,7 @@ options:
     - md
     - sm
     - xs
+    - 2xs
     - none
   tag:
     default: h2
