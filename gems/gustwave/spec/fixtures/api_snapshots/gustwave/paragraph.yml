@@ -3,10 +3,18 @@ status: alpha
 constructor:
 - text (optional)
 - 'color: (optional)'
+- 'size: (optional)'
 - "**options"
 options:
   color:
     default: default
     values:
     - default
+    - none
+  size:
+    default: none
+    values:
+    - sm
+    - md
+    - lg
     - none
