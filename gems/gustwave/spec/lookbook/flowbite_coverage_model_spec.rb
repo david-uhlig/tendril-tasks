@@ -79,7 +79,7 @@ RSpec.describe Gustwave::FlowbiteCoverage do
   end
 
   it "links a page to Flowbite's docs and its pinned source" do
-    expect(coverage.docs_url("components/tabs")).to eq("https://flowbite.com/docs/components/tabs/")
+    expect(coverage.docs_url("components/tabs")).to eq("https://v3.flowbite.com/docs/components/tabs/")
     expect(coverage.source_url("components/tabs")).to eq(
       "https://github.com/themesberg/flowbite/blob/v3.1.2/content/components/tabs.md"
     )
@@ -104,7 +104,7 @@ RSpec.describe Gustwave::FlowbiteCoverage do
     end
 
     it "anchors its docs link on its deepest heading" do
-      expect(example_with_preview.docs_url).to eq("https://flowbite.com/docs/components/drawer/#left-drawer")
+      expect(example_with_preview.docs_url).to eq("https://v3.flowbite.com/docs/components/drawer/#left-drawer")
     end
   end
 
