@@ -38,7 +38,8 @@ module Gustwave
       lg: "text-4xl font-bold",
       md: "text-3xl font-bold",
       sm: "text-2xl font-bold",
-      xs: "text-xl font-bold"
+      xs: "text-xl font-bold",
+      "2xs": "text-lg font-bold"
     }
 
     # The size per tag, when no size is given
@@ -48,7 +49,7 @@ module Gustwave
       h3: :md,
       h4: :sm,
       h5: :xs,
-      h6: :xs
+      h6: :"2xs"
     }
 
     # Font sizes that grow with the screen
@@ -58,12 +59,13 @@ module Gustwave
       lg: "text-2xl md:text-3xl lg:text-4xl",
       md: "text-xl md:text-2xl lg:text-3xl",
       sm: "text-lg md:text-xl lg:text-2xl",
-      xs: "text-base md:text-lg lg:text-xl"
+      xs: "text-base md:text-lg lg:text-xl",
+      "2xs": "text-sm md:text-base lg:text-lg"
     }
 
     # @param text [String, nil] the text. Without it the block is the content.
     # @param tag [Symbol] the heading level. Defaults to +:h2+. Valid values are +:h1+ to +:h6+.
-    # @param size [Symbol] Defaults to the size of the +tag+: +:xl+ for +:h1+, +:lg+ for +:h2+, +:md+ for +:h3+, +:sm+ for +:h4+ and +:xs+ for +:h5+ and +:h6+. Valid values are +:"2xl"+, +:xl+, +:lg+, +:md+, +:sm+, +:xs+ and +:none+, which adds no size classes.
+    # @param size [Symbol] Defaults to the size of the +tag+: +:xl+ for +:h1+, +:lg+ for +:h2+, +:md+ for +:h3+, +:sm+ for +:h4+, +:xs+ for +:h5+ and +:"2xs"+ for +:h6+. Valid values are +:"2xl"+, +:xl+, +:lg+, +:md+, +:sm+, +:xs+, +:"2xs"+ and +:none+, which adds no size classes.
     # @param responsive [Boolean] whether the font size grows with the screen. Defaults to +false+.
     # @param options [Hash] the HTML attributes of the heading. Without an +id+, the id is the parameterized text, numbered when an earlier heading on the page has it: +details+, +details-1+.
     def initialize(
