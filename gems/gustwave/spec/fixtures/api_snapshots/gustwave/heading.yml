@@ -3,10 +3,16 @@ status: alpha
 constructor:
 - text (optional)
 - 'tag: (optional)'
+- 'color: (optional)'
 - 'size: (optional)'
 - 'responsive: (optional)'
 - "**options"
 options:
+  color:
+    default: default
+    values:
+    - default
+    - none
   responsive:
     default: 'false'
   size:
