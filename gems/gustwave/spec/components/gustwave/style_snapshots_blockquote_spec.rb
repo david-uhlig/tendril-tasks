@@ -11,9 +11,5 @@ RSpec.describe "Gustwave::Blockquote style snapshot", type: :component do
     group :look, size: %i[sm md lg none], solid: [ false, true ] do |**args|
       Gustwave::Blockquote.new(quote, **args)
     end
-
-    group :align, align: %i[none left center right] do |**args|
-      Gustwave::Blockquote.new(quote, **args)
-    end
   end
 end

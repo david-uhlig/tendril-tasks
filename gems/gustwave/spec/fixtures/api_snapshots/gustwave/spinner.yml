@@ -4,18 +4,10 @@ constructor:
 - text (optional)
 - 'color: (optional)'
 - 'size: (optional)'
-- 'align: (optional)'
 - 'position: (optional)'
 - 'icon_options: (optional)'
 - "**options"
 options:
-  align:
-    default: none
-    values:
-    - left
-    - center
-    - right
-    - none
   color:
     default: blue
     values:

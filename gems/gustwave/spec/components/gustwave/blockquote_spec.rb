@@ -68,34 +68,6 @@ RSpec.describe Gustwave::Blockquote, type: :component do
     end
   end
 
-  describe "align" do
-    it "isn't aligned by default" do
-      render_inline(described_class.new("Some text"))
-
-      expect(page).to have_no_selector("blockquote[class*='text-left']")
-      expect(page).to have_no_selector("blockquote[class*='text-center']")
-      expect(page).to have_no_selector("blockquote[class*='text-right']")
-    end
-
-    it "aligns left, mirrored for right-to-left text" do
-      render_inline(described_class.new("Some text", align: :left))
-
-      expect(page).to have_selector("blockquote.text-left.rtl\\:text-right")
-    end
-
-    it "centers" do
-      render_inline(described_class.new("Some text", align: :center))
-
-      expect(page).to have_selector("blockquote.text-center")
-    end
-
-    it "aligns right, mirrored for right-to-left text" do
-      render_inline(described_class.new("Some text", align: :right))
-
-      expect(page).to have_selector("blockquote.text-right.rtl\\:text-left")
-    end
-  end
-
   describe "solid" do
     it "is not solid by default" do
       render_inline(described_class.new("Some text"))

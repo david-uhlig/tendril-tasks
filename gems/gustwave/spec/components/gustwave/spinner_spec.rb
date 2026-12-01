@@ -109,11 +109,4 @@ RSpec.describe Gustwave::Spinner, type: :component do
       expect(rendered_content).to have_selector("div.absolute.top-0.left-0")
     end
   end
-
-  context "with align argument" do
-    it "renders the align styling" do
-      render_inline(described_class.new(align: :right))
-      expect(rendered_content).to have_selector("div.text-right")
-    end
-  end
 end
