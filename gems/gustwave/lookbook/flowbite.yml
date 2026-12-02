@@ -1497,7 +1497,8 @@ pages:
     preview: gustwave/timeline/activity_log
   - id: timeline-grouped-example
     title: Grouped timeline
-    status: composable
+    status: previewed
+    preview: gustwave/timeline/grouped
   components/toast:
   - id: default-toast-example
     title: Default toast
