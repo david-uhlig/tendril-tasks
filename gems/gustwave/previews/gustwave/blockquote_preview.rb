@@ -62,10 +62,11 @@ module Gustwave
 
     # Try the options together.
     #
+    # @param color select { choices: [default, none] }
     # @param size select { choices: [sm, md, lg, none] }
     # @param solid toggle
-    def playground(size: :md, solid: false)
-      render_with_template(locals: { size: size.to_sym, solid: })
+    def playground(color: :default, size: :md, solid: false)
+      render_with_template(locals: { color: color.to_sym, size: size.to_sym, solid: })
     end
   end
 end

@@ -8,6 +8,7 @@ module Gustwave
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”") %>
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”", size: :lg, class: "text-center") %>
   #   <%= render Gustwave::Blockquote.new("“Acme saved our team weeks of work.”", solid: true, class: "my-4") %>
+  #
   # A quote icon goes in the block. The quote mark fills two thirds of the
   # icon's width, so a 48px icon draws a 32px mark. A negative start margin
   # lines it up with the text, and a translate moves it up, since a negative
@@ -23,7 +24,11 @@ module Gustwave
   #
   # @status alpha
   class Blockquote < Gustwave::Component
-    part :root, "italic font-semibold text-gray-900 dark:text-white"
+    part :root, "italic font-semibold"
+
+    variant :color, default: :default, values: {
+      default: "text-gray-900 dark:text-white"
+    }
 
     variant :size, default: :md, values: {
       sm: "text-lg",
@@ -35,12 +40,13 @@ module Gustwave
     toggle :solid, "p-4 border-s-4 border-gray-300 bg-gray-50 dark:border-gray-500 dark:bg-gray-800"
 
     # @param text [String, nil] the quoted text, rendered in a +<p>+. Without it the block is the content, e.g. several paragraphs or an icon above the text.
+    # @param color [Symbol] Defaults to +:default+, near-black, white in dark mode. +:none+ adds no color classes.
     # @param size [Symbol] the font size. Defaults to +:md+. Valid values are +:sm+, +:md+, +:lg+ and +:none+, which adds no size classes.
     # @param solid [Boolean] whether the quote sits in a gray box with a border on the start side. Defaults to +false+.
     # @param options [Hash] the HTML attributes of the +<blockquote>+, e.g. +cite+.
-    def initialize(text = nil, size: DEFAULT, solid: false, **options)
+    def initialize(text = nil, color: DEFAULT, size: DEFAULT, solid: false, **options)
       @text = text
-      select_options(size:, solid:)
+      select_options(color:, size:, solid:)
       @options = attributes_for(options)
     end
 
