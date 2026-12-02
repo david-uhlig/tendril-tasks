@@ -77,7 +77,7 @@ RSpec.describe Gustwave::Timeline, type: :component do
         end
       end
 
-      expect(page).to have_selector("li > span > svg[aria-hidden='true'].w-2\\.5")
+      expect(page).to have_selector("li > span > svg[aria-hidden='true'].w-3\\.5")
       expect(page).not_to have_selector("li > span > svg.h-6")
       expect(page).not_to have_selector("li > div[aria-hidden='true']")
       expect(page).to have_selector("li.ms-6")

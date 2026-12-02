@@ -123,7 +123,7 @@ module Gustwave
 
       renders_one_extensible :marker, types: {
         icon: ->(name, theme: :solid, **options) {
-          Gustwave::Icon.new(name, theme:, **configure_html_attributes(options, class: "w-2.5 h-2.5 text-blue-800 dark:text-blue-300"))
+          Gustwave::Icon.new(name, theme:, **configure_html_attributes(options, class: "w-3.5 h-3.5 text-blue-800 dark:text-blue-300"))
         },
         image: ->(src, alt:, **options) {
           Gustwave::Avatar.new(src:, alt:, size: :xs, **configure_html_attributes(options, class: "shadow-lg"))
