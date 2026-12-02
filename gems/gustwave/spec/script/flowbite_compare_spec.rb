@@ -182,6 +182,10 @@ RSpec.describe Gustwave::FlowbiteCompare do
       expect(strategy_for("components/popover")).to eq(:popover)
     end
 
+    it "opens the tooltips of the tooltips page" do
+      expect(strategy_for("components/tooltips")).to eq(:tooltip)
+    end
+
     it "opens the dropdowns of the navbar page" do
       expect(strategy_for("components/navbar")).to eq(:navbar)
     end

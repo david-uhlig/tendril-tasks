@@ -21,7 +21,13 @@ module Gustwave
     MANIFEST = File.expand_path("../lookbook/flowbite.yml", __dir__)
     BASE_URL = "http://127.0.0.1:3021"
     THEMES = %w[light dark].freeze
-    STRATEGIES = { "components/dropdowns" => :dropdown, "components/modal" => :modal, "components/navbar" => :navbar, "components/popover" => :popover }.freeze
+    STRATEGIES = {
+      "components/dropdowns" => :dropdown,
+      "components/modal" => :modal,
+      "components/navbar" => :navbar,
+      "components/popover" => :popover,
+      "components/tooltips" => :tooltip
+    }.freeze
     # Examples whose own interaction differs from their page's, keyed by example id.
     EXAMPLE_STRATEGIES = {
       "avatar-user-dropdown-example" => :dropdown,
@@ -30,7 +36,7 @@ module Gustwave
       "search-bar-location-example" => :dropdown
     }.freeze
     # Pages whose interactions no strategy covers yet. Each needs one before it runs.
-    NOT_YET = %w[speed-dial drawer tabs tooltips].map { "components/#{_1}" }.freeze
+    NOT_YET = %w[speed-dial drawer tabs].map { "components/#{_1}" }.freeze
     SIZE_TOLERANCE = 2
     # Icon sets leave different margins, so a drawing's size varies with the artwork
     # while its centre should not. The size uses SIZE_TOLERANCE.
@@ -54,8 +60,6 @@ module Gustwave
     DIVIDER = "hr, [role=separator]"
     NESTED = "[data-dropdown-toggle]"
     MODAL_TRIGGER = "[data-modal-target]"
-    POPOVER_TRIGGER = "[data-popover-target]"
-    POPOVER_KEY = "popover-"
     # The arrow's visible part is its ::before, so its own computed style says nothing.
     ARROW_STYLES = "const cs = getComputedStyle(arguments[0], '::before'); return Object.fromEntries(arguments[1].map(k => [k, cs[k]]));"
 
@@ -338,7 +342,7 @@ module Gustwave
       when :dropdown then dropdown_captures(driver, url, dark, reference:)
       when :modal then modal_captures(driver, url, dark, reference:)
       when :navbar then navbar_captures(driver, url, dark, reference:)
-      when :popover then popover_captures(driver, url, dark, reference:)
+      when :popover, :tooltip then popper_captures(driver, url, dark, strategy.to_s, reference:)
       end
     end
 
@@ -526,14 +530,15 @@ module Gustwave
       }.merge(parts.each_with_index.to_h { |part, index| [ "part-#{index + 1}", capture(driver, part).merge(shared) ] })
     end
 
-    # The page around the popovers compares as on a static page, then each trigger opens
-    # its popover on a fresh page.
-    def popover_captures(driver, url, dark, reference: nil)
-      page = reference&.reject { |key, _| key.start_with?(POPOVER_KEY) }
+    # The page around the popovers or tooltips compares as on a static page, then each
+    # trigger opens its popper on a fresh page. Flowbite names the data attributes of both
+    # alike, so kind is "popover" or "tooltip".
+    def popper_captures(driver, url, dark, kind, reference: nil)
+      page = reference&.reject { |key, _| key.start_with?("#{kind}-") }
       regions = static_captures(driver, url, dark, reference: page)
-      popover_triggers(driver).each_index do |index|
-        key = "#{POPOVER_KEY}#{index}"
-        regions[key] = popover_regions(driver, url, dark, index, page, reference&.dig(key))
+      popper_triggers(driver, kind).each_index do |index|
+        key = "#{kind}-#{index}"
+        regions[key] = popper_regions(driver, url, dark, kind, index, page, reference&.dig(key))
       end
       regions
     end
@@ -547,25 +552,25 @@ module Gustwave
       end
     end
 
-    def popover_triggers(driver)
-      driver.find_elements(css: POPOVER_TRIGGER).select(&:displayed?)
+    def popper_triggers(driver, kind)
+      driver.find_elements(css: "[data-#{kind}-target]").select(&:displayed?)
     end
 
     # The trigger is captured before the pointer reaches it, so it shows no hover colours.
     # The text is swapped before opening, so the positioning library measures the final sizes.
-    def popover_regions(driver, url, dark, index, page, reference)
+    def popper_regions(driver, url, dark, kind, index, page, reference)
       load(driver, url, dark)
       swap_page_text(driver, page)
-      trigger = popover_triggers(driver)[index]
+      trigger = popper_triggers(driver, kind)[index]
       return { "trigger" => { "error" => "trigger not found after reload" } } unless trigger
 
-      popover = driver.execute_script("return document.getElementById(arguments[0].dataset.popoverTarget)", trigger)
+      popper = driver.execute_script("return document.getElementById(arguments[0])", trigger.attribute("data-#{kind}-target"))
       trigger_swap = swap_text(driver, trigger, reference&.dig("trigger"))
       regions = { "trigger" => capture(driver, trigger).merge(trigger_swap) }
-      popover_swap = swap_text(driver, popover, reference&.dig("popover"))
-      open_popover(driver, trigger)
-      if popover.displayed?
-        regions.merge!(open_popover_regions(driver, trigger, popover, popover_swap))
+      popper_swap = swap_text(driver, popper, reference&.dig(kind))
+      open_popper(driver, trigger, kind)
+      if popper.displayed?
+        regions.merge!(open_popper_regions(driver, trigger, popper, kind, popper_swap))
       else
         regions["trigger"]["menu_open"] = false
       end
@@ -577,8 +582,8 @@ module Gustwave
     end
 
     # A missing attribute means hover, Flowbite's default trigger.
-    def open_popover(driver, trigger)
-      if trigger.attribute("data-popover-trigger") == "click"
+    def open_popper(driver, trigger, kind)
+      if trigger.attribute("data-#{kind}-trigger") == "click"
         trigger.click
       else
         driver.action.move_to(trigger).perform
@@ -586,26 +591,26 @@ module Gustwave
       sleep 0.5
     end
 
-    # A pointer left over a trigger would open the next page's popover.
+    # A pointer left over a trigger would open the next page's popper.
     def rest_pointer(driver)
       driver.action.move_to_location(0, 0).perform
     end
 
-    # The popover's offset from its trigger shows the placement and the distance.
-    def open_popover_regions(driver, trigger, popover, popover_swap)
-      shared = popover_swap.slice("swapped")
-      parts = popover.find_elements(xpath: "./*[not(@data-popper-arrow)]").select(&:displayed?)
-      arrow = popover.find_elements(xpath: "./*[@data-popper-arrow]").first
-      regions = { "popover" => capture(driver, popover).merge(popover_swap).merge("offset" => offset(driver, popover, trigger)) }
+    # The popper's offset from its trigger shows the placement and the distance.
+    def open_popper_regions(driver, trigger, popper, kind, popper_swap)
+      shared = popper_swap.slice("swapped")
+      parts = popper.find_elements(xpath: "./*[not(@data-popper-arrow)]").select(&:displayed?)
+      arrow = popper.find_elements(xpath: "./*[@data-popper-arrow]").first
+      regions = { kind => capture(driver, popper).merge(popper_swap).merge("offset" => offset(driver, popper, trigger)) }
       parts.each_with_index { |part, index| regions["part-#{index + 1}"] = capture(driver, part).merge(shared) }
-      regions["arrow"] = arrow_capture(driver, arrow, popover) if arrow
+      regions["arrow"] = arrow_capture(driver, arrow, popper) if arrow
       regions
     end
 
     # No screenshot: the element itself is invisible and only its ::before draws.
-    def arrow_capture(driver, arrow, popover)
+    def arrow_capture(driver, arrow, popper)
       driver.execute_script(CAPTURE, arrow, STYLES)
-            .merge("styles" => driver.execute_script(ARROW_STYLES, arrow, STYLES), "offset" => offset(driver, arrow, popover))
+            .merge("styles" => driver.execute_script(ARROW_STYLES, arrow, STYLES), "offset" => offset(driver, arrow, popper))
     end
 
     # Sets the element's own text to the reference text. Returns {} without a reference.

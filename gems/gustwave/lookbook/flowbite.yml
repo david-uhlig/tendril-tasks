@@ -1539,22 +1539,24 @@ pages:
   - id: tooltip-styles-example
     title: Tooltip styles
     status: previewed
-    preview: gustwave/tooltip/default
+    preview: gustwave/tooltip/styles
+    note: The light tooltip's arrow keeps its border, in the tooltip's own border color in light and dark mode. Flowbite's covers it with the arrow's ::after.
   - id: tooltip-placement-example
     title: Placement
     status: previewed
-    preview: gustwave/tooltip/default
+    preview: gustwave/tooltip/placement
   - id: tooltip-triggering-example
     title: Triggering
     status: previewed
-    preview: gustwave/tooltip/default
+    preview: gustwave/tooltip/triggering
   - id: tooltip-animation-example
     title: Animation
-    status: composable
+    status: previewed
+    preview: gustwave/tooltip/animation
   - id: tooltip-disable-arrow-example
     title: Disable arrow
     status: previewed
-    preview: gustwave/tooltip/default
+    preview: gustwave/tooltip/no_arrow
   components/video:
   - id: default-video-example
     title: Video player
