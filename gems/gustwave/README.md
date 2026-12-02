@@ -417,4 +417,4 @@ To upgrade Flowbite, bump the tag in `DEFAULT_SOURCE` in `script/flowbite_invent
 
 ## License
 
-Gustwave is released under the [MIT License](LICENSE.txt). It implements [Flowbite](https://flowbite.com/docs/getting-started/license/)'s open source components and ships Flowbite's icons, both also under the MIT License.
+Gustwave is released under the [MIT License](LICENSE.md).
