@@ -1,0 +1,31 @@
+---
+skeleton:
+- 'div role="status": animate-pulse max-w-sm'
+- 'div: h-2 w-48'
+- 'span: sr-only'
+line size=:sm color=:light:
+- 'div: bg-gray-200 dark:bg-gray-700 h-2 rounded-full'
+line size=:sm color=:dark:
+- 'div: bg-gray-300 dark:bg-gray-600 h-2 rounded-full'
+line size=:sm color=:none:
+- 'div: h-2'
+line size=:md color=:light:
+- 'div: bg-gray-200 dark:bg-gray-700 h-2.5 rounded-full'
+line size=:md color=:dark:
+- 'div: bg-gray-300 dark:bg-gray-600 h-2.5 rounded-full'
+line size=:md color=:none:
+- 'div: h-2.5'
+line size=:none color=:light:
+- 'div: bg-gray-200 dark:bg-gray-700 rounded-full'
+line size=:none color=:dark:
+- 'div: bg-gray-300 dark:bg-gray-600 rounded-full'
+line size=:none color=:none:
+- div
+media:
+- 'div: bg-gray-300 dark:bg-gray-700 flex h-48 items-center justify-center rounded-sm'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": dark:text-gray-600 h-10 text-gray-200 w-10'
+- path clip-rule="evenodd" fill-rule="evenodd"
+- path clip-rule="evenodd" fill-rule="evenodd"
+media_without_icon:
+- 'div: bg-gray-300 dark:bg-gray-700 flex h-48 items-center justify-center rounded-sm'

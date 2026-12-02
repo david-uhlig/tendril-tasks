@@ -1,0 +1,19 @@
+---
+status: alpha
+constructor:
+- 'size: (optional)'
+- 'color: (optional)'
+- "**options"
+options:
+  color:
+    default: light
+    values:
+    - light
+    - dark
+    - none
+  size:
+    default: sm
+    values:
+    - sm
+    - md
+    - none
