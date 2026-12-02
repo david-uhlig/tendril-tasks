@@ -1,8 +1,6 @@
 [Flowbite]: https://github.com/themesberg/flowbite
 [Flowbite's MIT License]: https://github.com/themesberg/flowbite/blob/v3.1.2/LICENSE.md
 [CC BY 3.0]: https://creativecommons.org/licenses/by/3.0/
-[Bootstrap]: https://github.com/twbs/bootstrap
-[Bootstrap authors]: https://github.com/twbs/bootstrap/graphs/contributors
 [Flowbite Icons]: https://github.com/themesberg/flowbite-icons
 [Flowbite Icons' MIT License]: https://github.com/themesberg/flowbite-icons/blob/v1.5.0/LICENSE
 [Heroicons]: https://github.com/tailwindlabs/heroicons
@@ -14,7 +12,7 @@
 
 Portions of this software are licensed as follows:
 
-* The components, residing under `/app/components/gustwave`, and their previews, residing under `/previews/gustwave`, are in part adapted from the markup of [Flowbite], Copyright (c) 2023 Bergside Inc. 
+* The components, residing under `/app/components/gustwave`, and their previews, residing under `/previews/gustwave`, are in part adapted from the markup of [Flowbite], Copyright (c) 2023 Bergside Inc., which is licensed under [Flowbite's MIT License], its documentation code under [CC BY 3.0].
 * The icons, residing under `/app/assets/images/gustwave/icons`, are licensed under [Flowbite Icons' MIT License], Copyright (c) 2024 Themesberg, by [Flowbite Icons].
 * The placeholder icon in `/app/components/gustwave/avatar_placeholder.rb` is licensed under [Heroicons' MIT License], Copyright (c) 2020 Refactoring UI Inc., by [Heroicons].
 * The wordmark in the logo files, residing under `/app/assets/images/gustwave/logo`, is set in [Bricolage Grotesque], which is licensed under the [SIL Open Font License].
