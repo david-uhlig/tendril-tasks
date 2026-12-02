@@ -1,7 +1,18 @@
 ---
 status: alpha
 constructor:
+- 'hover: (optional)'
+- 'striped: (optional)'
 - "**options"
+options:
+  hover:
+    default: 'false'
+  striped:
+    default: none
+    values:
+    - none
+    - rows
+    - columns
 parts:
 - header_cell
 slots:
@@ -11,6 +22,7 @@ slots:
     - td
     - th
 methods:
+- apply_slot_context
 - cells
 - cells?
 - with_cell

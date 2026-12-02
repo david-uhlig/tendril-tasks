@@ -65,4 +65,10 @@ RSpec.describe Gustwave::TableHead, type: :component do
       expect(rendered_content).to match(/col_content.*block_content/)
     end
   end
+
+  it "stripes its columns with striped columns" do
+    render_inline(described_class.new(striped: :columns)) { |head| head.with_column "Item" }
+    expect(page.find("th")[:class]).to include("odd:bg-gray-50", "odd:dark:bg-gray-800")
+    expect(page.find("thead")[:class]).not_to include("bg-gray-50")
+  end
 end

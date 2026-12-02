@@ -10,3 +10,5 @@ options:
     values:
     - td
     - th
+methods:
+- apply_slot_context
