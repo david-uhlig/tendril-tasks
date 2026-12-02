@@ -18,6 +18,7 @@ module TendrilTasks
     def build_options(options, hide_below)
       options.deep_symbolize_keys!
       options[:class] = class_merge(
+        "my-8",
         build_responsive_classes(hide_below),
         options.delete(:class)
       )

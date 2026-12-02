@@ -3,106 +3,72 @@
 module Gustwave
   # Use HorizontalLine to separate sections of content with a horizontal line.
   #
-  #   <%= render Gustwave::HorizontalLine.new %>
-  #   <%= render Gustwave::HorizontalLine.new(shape: :trimmed) %>
+  # Spacing around the line is up to the caller, e.g. +class: "my-8"+.
   #
-  # You can render text in the middle of the line by passing a block or using
-  # the +with_content+ method:
+  #   <%= render Gustwave::HorizontalLine.new(class: "my-8") %>
+  #   <%= render Gustwave::HorizontalLine.new(shape: :trimmed, class: "my-4 md:my-10") %>
   #
-  #   <%= render Gustwave::HorizontalLine.new.with_content("Hello!") %>
+  # Pass a text to show it in the middle of the line:
   #
-  #   <%= render Gustwave::HorizontalLine.new do |component| %>
-  #    Hello!
+  #   <%= render Gustwave::HorizontalLine.new("or", class: "w-64 my-8") %>
+  #
+  # An icon or any other component goes in the block:
+  #
+  #   <%= render Gustwave::HorizontalLine.new(class: "w-64 h-1 my-8 rounded-sm", content_options: { class: "px-4" }) do %>
+  #     <%= render Gustwave::Icon.new(:quote, theme: :solid, class: "-m-1 text-gray-700 dark:text-gray-300") %>
   #   <% end %>
   #
-  # You can also use the text slot if you want to modify the styling of the
-  # enclosing span element:
+  # The text or block covers the line with the page's background. Match another
+  # background, e.g. a card's, with +content_options+:
   #
-  #   <%= render Gustwave::HorizontalLine.new do |component| %>
-  #     <% component.with_visual_text "Hello!", class: "text-lg font-bold" %>
-  #   <% end %>
+  #   <%= render Gustwave::HorizontalLine.new("or", content_options: { class: "dark:bg-gray-800" }) %>
   #
-  # In the same way, you can render an SVG element in the middle of the line
-  # enclosed by a div element:
-  #
-  #  <%= render Gustwave::HorizontalLine.new do |component| %>
-  #   <% component.with_visual_svg(class: "w-6 h-6") do %>
-  #     <svg width="300" height="170" xmlns="http://www.w3.org/2000/svg">
-  #       <rect width="150" height="150" x="10" y="10" rx="20" ry="20" style="fill:red;stroke:black;stroke-width:5;opacity:0.5">
-  #     </svg>
-  #   <% end %>
-  #  <% end %>
+  # With a text or block, a margin in +class+ adds to the spacing of a parent
+  # with +space-y-*+ or +gap-*+. Leave it out there, or space the element around
+  # the line with +wrapper_options+.
   #
   # @status alpha
   class HorizontalLine < Gustwave::Component
     part :root, "mx-auto border-0 dark:bg-gray-700", unless: { shape: :none }
 
     variant :shape, default: :default, values: {
-      default: "w-full h-px my-8 bg-gray-200",
-      trimmed: "w-48 h-1 my-4 bg-gray-100 rounded-sm md:my-10",
-      squared: "w-8 h-8 my-8 bg-gray-200 rounded-sm md:my-12"
+      default: "w-full h-px bg-gray-200",
+      trimmed: "w-48 h-1 bg-gray-100 rounded-sm",
+      squared: "w-8 h-8 bg-gray-200 rounded-sm"
     }
 
-    part :visual_text,
-         "absolute px-3 font-medium text-gray-900 -translate-x-1/2 bg-white left-1/2 dark:text-white dark:bg-gray-900"
+    # Unlike Flowbite's: relative, so the content centers on the line and not on
+    # the nearest positioned ancestor, and flex instead of inline-flex, which
+    # sits on a text baseline with uneven space above and below
+    part :wrapper, "relative flex items-center justify-center w-full"
 
-    part :visual_svg,
-         "absolute px-4 -translate-x-1/2 bg-white left-1/2 dark:bg-gray-900"
+    part :content, "absolute px-3 font-medium text-gray-900 -translate-x-1/2 bg-white left-1/2 dark:text-white dark:bg-gray-900"
 
-    part :content_text,
-         "absolute px-3 font-medium text-gray-900 -translate-x-1/2 bg-white left-1/2 dark:text-white dark:bg-gray-900"
-
-    part :content_block,
-         "absolute px-4 -translate-x-1/2 bg-white left-1/2 dark:bg-gray-900"
-
-    renders_one_extensible :visual, types: {
-      text: ->(text, **options) {
-        tag.span(text, **attributes_for(:visual_text, options))
-      },
-      svg: ->(**options, &block) {
-        options = attributes_for(:visual_svg, normalize_html_attributes(**options))
-        options[:"aria-hidden"] = options.delete(:"aria-hidden") || "true"
-
-        tag.div(block.call, **options)
-      }
-    }
-
-    # Initializes a new HorizontalLine component.
-    #
+    # @param text [String, nil] the text in the middle of the line. Without it the block is the content.
     # @param shape [Symbol] the shape of the line. Defaults to +:default+, a thin gray line. Valid values are +:default+, +:trimmed+, +:squared+ and +:none+, which adds no classes.
-    # @param options [Hash] additional HTML options to be applied to the +<hr>+ element.
-    def initialize(shape: DEFAULT, **options)
+    # @param content_options [Hash] the HTML attributes of the element around the text or block.
+    # @param wrapper_options [Hash] the HTML attributes of the +<div>+ around the line and its text or block. Only with one of them.
+    # @param options [Hash] the HTML attributes of the +<hr>+, also with a text or block.
+    def initialize(text = nil, shape: DEFAULT, content_options: {}, wrapper_options: {}, **options)
+      @text = text
       select_options(shape:)
+      @content_options = attributes_for(:content, content_options)
+      @wrapper_options = attributes_for(:wrapper, wrapper_options)
       @options = attributes_for(options)
     end
 
-    # Renders the horizontal line `<hr>` with the specified options.
-    #
-    # @return [String] the HTML string for the `<hr>` element.
     def call
-      return tag.hr(**@options) unless content.present? || visual?
+      line = tag.hr(**@options)
+      body = text_or_content(text)
+      return line if body.blank?
 
-      visual_or_content =
-        case
-        # SVG and text already have enclosing elements
-        when visual?
-          visual
-        # Everything besides pure text
-        when content.is_a?(ActiveSupport::SafeBuffer)
-          tag.div(class: classes(:content_block)) do
-            content
-          end
-        # Pure text
-        else
-          tag.span(content, class: classes(:content_text)) do
-            content
-          end
-        end
-
-      tag.div(class: "inline-flex items-center justify-center w-full") do
-        concat tag.hr(**@options)
-        concat visual_or_content
-      end
+      # A block may hold any element, so it goes in a div
+      element = content_tag(text.present? ? :span : :div, body, **@content_options)
+      tag.div(safe_join([ line, element ]), **@wrapper_options)
     end
+
+    private
+
+    attr_reader :text
   end
 end

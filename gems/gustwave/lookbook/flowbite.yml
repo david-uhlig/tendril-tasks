@@ -2129,10 +2129,12 @@ pages:
     title: Icon HR
     status: previewed
     preview: gustwave/horizontal_line/icon
+    note: The wrapper is relative and flex, so the line's content centers on the line and the space above and below is even.
   - id: hr-text-example
     title: HR with text
     status: previewed
     preview: gustwave/horizontal_line/with_text
+    note: The wrapper is relative and flex, so the line's content centers on the line and the space above and below is even.
   - id: hr-shape-example
     title: HR shape
     status: previewed

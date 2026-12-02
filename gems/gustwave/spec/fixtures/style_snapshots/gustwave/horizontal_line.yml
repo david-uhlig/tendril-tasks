@@ -1,0 +1,29 @@
+---
+look shape=:default text=nil:
+- 'hr: bg-gray-200 border-0 dark:bg-gray-700 h-px mx-auto w-full'
+look shape=:default text="or":
+- 'div: flex items-center justify-center relative w-full'
+- 'hr: bg-gray-200 border-0 dark:bg-gray-700 h-px mx-auto w-full'
+- 'span: -translate-x-1/2 absolute bg-white dark:bg-gray-900 dark:text-white font-medium
+  left-1/2 px-3 text-gray-900'
+look shape=:trimmed text=nil:
+- 'hr: bg-gray-100 border-0 dark:bg-gray-700 h-1 mx-auto rounded-sm w-48'
+look shape=:trimmed text="or":
+- 'div: flex items-center justify-center relative w-full'
+- 'hr: bg-gray-100 border-0 dark:bg-gray-700 h-1 mx-auto rounded-sm w-48'
+- 'span: -translate-x-1/2 absolute bg-white dark:bg-gray-900 dark:text-white font-medium
+  left-1/2 px-3 text-gray-900'
+look shape=:squared text=nil:
+- 'hr: bg-gray-200 border-0 dark:bg-gray-700 h-8 mx-auto rounded-sm w-8'
+look shape=:squared text="or":
+- 'div: flex items-center justify-center relative w-full'
+- 'hr: bg-gray-200 border-0 dark:bg-gray-700 h-8 mx-auto rounded-sm w-8'
+- 'span: -translate-x-1/2 absolute bg-white dark:bg-gray-900 dark:text-white font-medium
+  left-1/2 px-3 text-gray-900'
+look shape=:none text=nil:
+- hr
+look shape=:none text="or":
+- 'div: flex items-center justify-center relative w-full'
+- hr
+- 'span: -translate-x-1/2 absolute bg-white dark:bg-gray-900 dark:text-white font-medium
+  left-1/2 px-3 text-gray-900'
