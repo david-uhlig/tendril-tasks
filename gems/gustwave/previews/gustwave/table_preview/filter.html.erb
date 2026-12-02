@@ -26,24 +26,13 @@
       <% end %>
     </div>
 
-    <label for="table-search" class="sr-only">Search</label>
+    <%= render Gustwave::Form::Field.new do |field| %>
+      <% field.with_label("Search", class: "sr-only") %>
 
-    <div class="relative">
-      <div class="absolute inset-y-0 left-0 rtl:inset-r-0 rtl:right-0 flex items-center ps-3 pointer-events-none">
-        <%= render Gustwave::Icon.new(:search, size: :sm, class: "scale-107 text-gray-500 dark:text-gray-400") %>
-      </div>
-
-      <input
-        type="text"
-        id="table-search"
-        class="
-          block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50
-          focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400
-          dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500
-        "
-        placeholder="Search for items"
-      >
-    </div>
+      <% field.with_control_input(id: "table-search", size: :sm, class: "w-80 text-sm", placeholder: "Search for items") do |input| %>
+        <% input.with_leading_visual_icon(:search, theme: :outline, class: "h-5.5 w-5.5 -ms-0.75") %>
+      <% end %>
+    <% end %>
   </div>
 
   <%= render Gustwave::Table.new do |table| %>

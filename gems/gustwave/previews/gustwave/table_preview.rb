@@ -66,10 +66,10 @@ module Gustwave
     # Many columns that scroll sideways.
     def scroll = render_with_template(locals: { rows: SUPPLIES })
 
-    # The search field waits for form components.
+    # A search field above the table.
     def search = render_with_template(locals: { rows: SUPPLIES.first(6) })
 
-    # The filter's radio buttons are +Form::Radio+ in an inline field. The search field waits for a form component.
+    # A dropdown with radio buttons and a search field above the table.
     def filter = render_with_template(locals: { rows: SUPPLIES.first(6) })
 
     # With +Pagination+ below.
@@ -78,13 +78,13 @@ module Gustwave
     # Rows with a checkbox each, to select them.
     def checkbox = render_with_template(locals: { rows: SUPPLIES.first(6) })
 
-    # People with an avatar and a status. The search field waits for form components.
+    # People with an avatar and a status, and a menu and a search field above the table.
     def users = render_with_template(locals: { people: VOLUNTEERS })
 
-    # Items with an image. The quantity fields wait for form components.
+    # Items with an image and a field for the quantity, between two buttons.
     def products = render_with_template(locals: { rows: SUPPLIES.first(3) })
 
-    # Editing a person in a modal. The modal's fields wait for form components.
+    # A link in each row opens a modal with a form to edit the person.
     def modal = render_with_template(locals: { people: VOLUNTEERS })
   end
 end
