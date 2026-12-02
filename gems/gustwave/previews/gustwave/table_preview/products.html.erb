@@ -1,7 +1,7 @@
 <% button_class = "h-6 w-6 p-1 text-sm font-medium text-gray-500 focus:ring-gray-200 dark:text-gray-400" %>
 
 <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
-  <%= render Gustwave::Table.new do |table| %>
+  <%= render Gustwave::Table.new(hover: true) do |table| %>
     <% table.with_head do |head| %>
       <% head.with_column class: "px-16 py-3" do %>
         <span class="sr-only">Image</span>
@@ -14,8 +14,8 @@
     <% end %>
 
     <% table.with_body do |body| %>
-      <% rows.each_with_index do |row, index| %>
-        <% body.with_row class: "hover:bg-gray-50 dark:hover:bg-gray-600" do |tr| %>
+      <% rows.each do |row| %>
+        <% body.with_row class: "last:border-b" do |tr| %>
           <% tr.with_cell_td class: "p-4" do %>
             <img src="/icon.png" class="w-16 md:w-32 max-w-full max-h-full" alt="<%= row[:item] %>">
           <% end %>
@@ -24,14 +24,13 @@
 
           <% tr.with_cell_td do %>
             <div class="flex items-center">
-              <%= render Gustwave::Buttons::Default.new(color: :light, size: :none, pill: true, class: class_names(button_class, "me-3": index.zero?), aria: { label: "Decrease quantity" }) do |button| %>
+              <%= render Gustwave::Buttons::Default.new(color: :light, size: :none, pill: true, class: button_class, aria: { label: "Decrease quantity" }) do |button| %>
                 <% button.with_leading_visual_icon :minus, theme: :outline, class: "h-4.5 w-4.5 -mx-0.5 shrink-0" %>
               <% end %>
 
-              <div class="<%= 'ms-3' unless index.zero? %>">
+              <div class="mx-3">
                 <%= render Gustwave::Form::Input.new(
                       type: :number,
-                      id: "product-quantity-#{index + 1}",
                       class: "w-14 px-2.5 py-1",
                       placeholder: "1",
                       required: true,
@@ -39,7 +38,7 @@
                     ) %>
               </div>
 
-              <%= render Gustwave::Buttons::Default.new(color: :light, size: :none, pill: true, class: class_names(button_class, "ms-3"), aria: { label: "Increase quantity" }) do |button| %>
+              <%= render Gustwave::Buttons::Default.new(color: :light, size: :none, pill: true, class: button_class, aria: { label: "Increase quantity" }) do |button| %>
                 <% button.with_leading_visual_icon :plus, theme: :outline, class: "h-4.5 w-4.5 -mx-0.5 shrink-0" %>
               <% end %>
             </div>

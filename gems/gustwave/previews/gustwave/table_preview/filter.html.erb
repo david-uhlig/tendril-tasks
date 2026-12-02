@@ -13,10 +13,10 @@
 
         <% dropdown.with_menu_generic class: "w-48 dark:divide-gray-600" do %>
           <ul class="p-3 space-y-1 text-sm text-gray-700 dark:text-gray-200">
-            <% radio_labels.each_with_index do |label, index| %>
+            <% radio_labels.each do |label| %>
               <li>
                 <%= render Gustwave::Form::InlineField.new(class: "p-2 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-600", row_options: { class: "items-center" }, text_options: { class: "w-full" }) do |field| %>
-                  <% field.with_control_radio(id: "filter-radio-example-#{index + 1}", value: "", name: "filter-radio", checked: index == 1, class: "dark:focus:ring-offset-gray-800") %>
+                  <% field.with_control_radio(value: label.parameterize, name: "filter-radio", checked: label == "Last 7 days", class: "dark:focus:ring-offset-gray-800") %>
                   <% field.with_label(label, class: "block rounded-sm") %>
                 <% end %>
               </li>
@@ -35,7 +35,7 @@
     <% end %>
   </div>
 
-  <%= render Gustwave::Table.new do |table| %>
+  <%= render Gustwave::Table.new(hover: true) do |table| %>
     <% table.with_head do |head| %>
       <% head.with_column class: "p-4" do %>
         <div class="flex items-center">
@@ -51,11 +51,11 @@
     <% end %>
 
     <% table.with_body do |body| %>
-      <% rows.each_with_index do |row, index| %>
-        <% body.with_row class: (index == rows.size - 1 ? "border-b-0 hover:bg-gray-50 dark:hover:bg-gray-600" : "hover:bg-gray-50 dark:hover:bg-gray-600") do |tr| %>
+      <% rows.each do |row| %>
+        <% body.with_row do |tr| %>
           <% tr.with_cell_td class: "w-4 p-4" do %>
             <div class="flex items-center">
-              <%= render Gustwave::Form::Checkbox.new(id: "checkbox-table-search-#{index + 1}", aria: { label: "Select row" }) %>
+              <%= render Gustwave::Form::Checkbox.new(aria: { label: "Select row" }) %>
             </div>
           <% end %>
 

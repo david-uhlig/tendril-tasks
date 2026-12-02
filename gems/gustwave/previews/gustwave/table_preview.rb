@@ -24,13 +24,13 @@ module Gustwave
     # Rows of text with a header.
     def default = render_with_template(locals: { rows: SUPPLIES.first(3) })
 
-    # Every other row has a different background, set on the rows.
+    # Every other row has a different background, with <tt>striped: :rows</tt>.
     def striped_rows = render_with_template(locals: { rows: SUPPLIES.first(5) })
 
-    # Every other column has a different background, set on the cells.
+    # Every other column has a different background, with <tt>striped: :columns</tt>.
     def striped_columns = render_with_template(locals: { rows: SUPPLIES.first(5) })
 
-    # A row changes its background under the pointer.
+    # A row changes its background under the pointer, with <tt>hover: true</tt>.
     def hover = render_with_template(locals: { rows: SUPPLIES.first(3) })
 
     # Column headers with a link that sorts by that column.

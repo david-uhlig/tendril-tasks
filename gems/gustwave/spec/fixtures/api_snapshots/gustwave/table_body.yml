@@ -1,11 +1,23 @@
 ---
 status: alpha
 constructor:
+- 'hover: (optional)'
+- 'striped: (optional)'
 - "**options"
+options:
+  hover:
+    default: 'false'
+  striped:
+    default: none
+    values:
+    - none
+    - rows
+    - columns
 slots:
   rows:
     many: true
 methods:
+- apply_slot_context
 - rows
 - rows?
 - with_row

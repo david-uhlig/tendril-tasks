@@ -64,4 +64,65 @@ RSpec.describe Gustwave::Table, type: :component do
       expect(rendered_content).to match(/caption_content.*head_content.*body_content.*block_content/)
     end
   end
+
+  context "with hover and striped" do
+    def render_table(row_options: {}, head_options: {}, body_options: {}, **options)
+      render_inline(described_class.new(**options)) do |table|
+        table.with_head(**head_options) { |head| head.with_column "Item" }
+        table.with_body(**body_options) do |body|
+          body.with_row(**row_options) { |row| row.with_cell_td "Candles" }
+        end
+      end
+    end
+
+    it "passes nothing down by default" do
+      render_table
+      expect(page.find("tr", text: "Candles")[:class]).not_to match(/hover:|odd:|even:/)
+      expect(page.find("td")[:class]).not_to include("odd:")
+    end
+
+    it "passes hover down to the rows" do
+      render_table(hover: true)
+      expect(page.find("tr", text: "Candles")[:class]).to include("hover:bg-gray-50")
+    end
+
+    it "passes striped rows down to the rows, and leaves the head as it is" do
+      render_table(striped: :rows)
+      expect(page.find("tr", text: "Candles")[:class]).to include("odd:bg-white", "even:bg-gray-50")
+      expect(page.find("thead")[:class].split).to include("bg-gray-50")
+      expect(page.find("td")[:class]).not_to include("odd:")
+    end
+
+    it "passes striped columns down to the head's columns and the rows' cells" do
+      render_table(striped: :columns)
+      expect(page.find("th")[:class]).to include("odd:bg-gray-50")
+      expect(page.find("td")[:class]).to include("odd:bg-gray-50")
+      expect(page.find("thead")[:class]).not_to include("bg-gray-50")
+      expect(page.find("tr", text: "Candles")[:class]).not_to include("bg-white")
+    end
+
+    it "lets the body and its rows win over the table" do
+      render_table(hover: true, striped: :rows, body_options: { striped: :none }, row_options: { hover: false })
+      expect(page.find("tr", text: "Candles")[:class]).not_to match(/hover:|odd:/)
+    end
+
+    it "lets the head win over the table" do
+      render_table(striped: :columns, head_options: { striped: :none })
+      expect(page.find("th")[:class]).not_to include("odd:")
+      expect(page.find("td")[:class]).to include("odd:bg-gray-50")
+    end
+
+    it "lets a row's own classes win" do
+      render_table(hover: true, row_options: { class: "hover:bg-blue-500" })
+      expect(page.find("tr", text: "Candles")[:class].split).to include("hover:bg-blue-500").and(satisfy { |classes| classes.exclude?("hover:bg-gray-50") })
+    end
+
+    it "leaves rows in block content as they are" do
+      row = Gustwave::TableRow.new
+      render_inline(described_class.new(hover: true)) do |table|
+        table.with_body { vc_test_controller.view_context.render(row) { "block row" } }
+      end
+      expect(page.find("tr", text: "block row")[:class]).not_to include("hover:")
+    end
+  end
 end

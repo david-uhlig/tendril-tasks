@@ -1358,6 +1358,7 @@ pages:
     title: Highlight > Striped rows
     status: previewed
     preview: gustwave/table/striped_rows
+    note: The last row is striped like the others, where Flowbite leaves it without a background.
   - id: table-striped-columns-example
     title: Highlight > Striped columns
     status: previewed

@@ -1,11 +1,20 @@
 ---
 status: alpha
 constructor:
+- 'striped: (optional)'
 - "**options"
+options:
+  striped:
+    default: none
+    values:
+    - none
+    - rows
+    - columns
 slots:
   columns:
     many: true
 methods:
+- apply_slot_context
 - columns
 - columns?
 - with_column
