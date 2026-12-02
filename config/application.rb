@@ -44,6 +44,11 @@ module TendrilTasks
     config.time_zone = AppConfig.time_zone
     # config.eager_load_paths << Rails.root.join("extras")
 
+    # Don't expose Action Cable's WebSocket endpoint (`/cable`). Nothing uses it,
+    # and it would accept unauthenticated connections. Before mounting it again,
+    # add an `ApplicationCable::Connection` that authenticates users.
+    config.action_cable.mount_path = nil
+
     # Don't generate system test files.
     config.generators.system_tests = nil
 
