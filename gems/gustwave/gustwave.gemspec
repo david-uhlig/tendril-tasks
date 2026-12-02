@@ -12,7 +12,7 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.2"
 
   # The logo files are for the repository and docs, not for apps using the gem.
-  spec.files = Dir["{app,config,lib,previews}/**/*", "LICENSE.txt", "README.md"] -
+  spec.files = Dir["{app,config,lib,previews}/**/*", "LICENSE.md", "README.md"] -
     Dir["app/assets/images/gustwave/logo{,/**/*}"]
 
   spec.add_dependency "inline_svg"
