@@ -30,6 +30,27 @@ RSpec.describe Gustwave::Blockquote, type: :component do
     expect(page).to have_no_selector("blockquote[class*='bg-gray-50']")
   end
 
+  describe "color" do
+    it "defaults to near-black, white in dark mode" do
+      render_inline(described_class.new("Some text"))
+
+      expect(page).to have_selector("blockquote.text-gray-900.dark\\:text-white")
+    end
+
+    it "keeps the other classes without color classes" do
+      render_inline(described_class.new("Some text", color: :none, class: "text-blue-600"))
+
+      expect(page.find("blockquote")[:class].split).to contain_exactly("italic", "font-semibold", "text-xl", "text-blue-600")
+    end
+
+    it "keeps the box of a solid blockquote without color classes" do
+      render_inline(described_class.new("Some text", color: :none, solid: true))
+
+      expect(page).to have_selector("blockquote.bg-gray-50.border-gray-300")
+      expect(page.find("blockquote")[:class].split).not_to include("text-gray-900", "dark:text-white")
+    end
+  end
+
   describe "size" do
     it "is medium by default" do
       render_inline(described_class.new("Some text"))
@@ -56,6 +77,12 @@ RSpec.describe Gustwave::Blockquote, type: :component do
 
       expect(page).to have_selector("blockquote.text-2xl")
       expect(page).to have_no_selector("blockquote[class*='text-xl']")
+    end
+
+    it "keeps the color for the none size" do
+      render_inline(described_class.new("Some text", size: :none))
+
+      expect(page).to have_selector("blockquote.text-gray-900.dark\\:text-white")
     end
 
     it "adds no size classes for the none size" do
