@@ -6,7 +6,7 @@ module Gustwave
     # +validation_message+ slots with their shorthand keywords, a bound
     # field's defaults, the validation state, and the wiring of the control,
     # which gets its binding, ID, validation state and +aria-describedby+
-    # through +apply_slot_context+ (D9 in docs/design.md).
+    # through +apply_slot_context+.
     #
     # There is one field class per label layout: Gustwave::Form::Field stacks
     # the label, the control and the texts, Gustwave::Form::InlineField puts

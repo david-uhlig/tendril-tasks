@@ -62,7 +62,7 @@ module Gustwave
     end
 
     # Warns about deprecated components, options, keywords and methods. A
-    # deprecation is removed in the next minor release (D1 in docs/design.md).
+    # deprecation is removed in the next minor release.
     # Say what to use instead:
     #
     #   Gustwave.deprecator.warn("Tooltip's `trigger:` is deprecated, use `trigger_event:` instead")

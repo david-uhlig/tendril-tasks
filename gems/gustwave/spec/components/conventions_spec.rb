@@ -27,7 +27,7 @@ RSpec.describe "Component conventions" do
   rules = {
     component_suffix: {
       section: "when-a-piece-becomes-a-component",
-      rule: "Name a component after its Flowbite pattern, without a Component suffix (D2)",
+      rule: "Name a component after its Flowbite pattern, without a Component suffix",
       check: ->(component) { component.name.end_with?("Component") ? [ component.name.demodulize ] : [] }
     },
     mapping_constant: {
@@ -125,8 +125,8 @@ RSpec.describe "Component conventions" do
 
   exceptions = {
     "Gustwave::Accordion" => {
-      "class_keyword: active_class" => "State classes Flowbite's JavaScript swaps on an opened item's button (D5, D30).",
-      "class_keyword: inactive_class" => "State classes Flowbite's JavaScript swaps on a closed item's button (D5, D30)."
+      "class_keyword: active_class" => "State classes Flowbite's JavaScript swaps on an opened item's button.",
+      "class_keyword: inactive_class" => "State classes Flowbite's JavaScript swaps on a closed item's button."
     },
     "Gustwave::Dropdown" => {
       "icon_keyword: icon" => "Shorthand for the default trigger; the trigger slot's generic and component types render any visual.",
@@ -136,8 +136,8 @@ RSpec.describe "Component conventions" do
       "part_options: title_options" => "Options for the Gustwave::Heading it renders as its title."
     },
     "Gustwave::Tabs" => {
-      "class_keyword: active_class" => "State classes Flowbite's JavaScript swaps on the selected tab (D5).",
-      "class_keyword: inactive_class" => "State classes Flowbite's JavaScript swaps on the unselected tabs (D5)."
+      "class_keyword: active_class" => "State classes Flowbite's JavaScript swaps on the selected tab.",
+      "class_keyword: inactive_class" => "State classes Flowbite's JavaScript swaps on the unselected tabs."
     }
   }
 

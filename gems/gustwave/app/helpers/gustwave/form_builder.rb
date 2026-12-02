@@ -6,8 +6,7 @@ module Gustwave
   # Gustwave::Form::Input, Gustwave::Form::Textarea,
   # Gustwave::Form::RichTextarea, Gustwave::Form::FileInput,
   # Gustwave::Form::Dropzone, Gustwave::Form::Range or Gustwave::Form::Select. A form opts in with
-  # +builder:+. Gustwave never sets +default_form_builder+ (D10 in
-  # docs/design.md).
+  # +builder:+. Gustwave never sets +default_form_builder+.
   #
   #   <%= form_with model: @task, builder: Gustwave::FormBuilder do |f| %>
   #     <%= f.text_field :title, helper_text: "Shown in the task list." %>

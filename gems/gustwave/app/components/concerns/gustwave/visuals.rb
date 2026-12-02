@@ -2,7 +2,7 @@
 
 module Gustwave
   # Visuals, i.e. icons, images, SVGs, indicators and custom components, in
-  # one of three slots (D7 in docs/design.md):
+  # one of three slots:
   # - +leading_visuals+ and +trailing_visuals+, on either side of the text or
   #   the value, as in Gustwave::Buttons::Base, Gustwave::Badge and inside
   #   Gustwave::Form::Input.

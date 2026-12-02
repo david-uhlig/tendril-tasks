@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 # Form controls that include Gustwave::Form::BoundControl: a bound control
-# defaults to the +:error+ state while its attribute has errors (D17 in
-# docs/design.md). Its own +validation+ wins, then the state of its field.
+# defaults to the +:error+ state while its attribute has errors. Its own +validation+ wins, then the state of its field.
 #
 # @param slot [Symbol] the control's type in its field, e.g. +:input+
 # @param field_class [Class] the field the control renders in

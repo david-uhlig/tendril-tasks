@@ -32,7 +32,7 @@ module Gustwave
       #   <% end %>
       #
       # The radios of a group and +multiple+ checkboxes leave the attribute's
-      # error message to their group (D15 in docs/design.md). Render it once
+      # error message to their group. Render it once
       # in the menu, e.g. with Gustwave::Form::ValidationMessage in the
       # list's block.
       #
