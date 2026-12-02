@@ -3,14 +3,14 @@
     <% item.with_marker_icon :calendar_month %>
 
     <%= render Gustwave::Heading.new(tag: :h3, size: :xs, class: "flex items-center mb-1 text-lg font-semibold") do %>
-      Gustwave Application UI v2.0.0 <%= render Gustwave::Badge.new("Latest", class: "ms-3") %>
+      Gustwave Application UI v2.0.0 <%= render Gustwave::Badge.new("Latest", size: :sm, class: "ms-3") %>
     <% end %>
 
     <%= time_tag Date.new(2022, 1, 13), "Released on January 13th, 2022", class: "block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500" %>
     <%= render Gustwave::Paragraph.new("Get access to over 20+ pages including a dashboard layout, charts, kanban board, calendar, and pre-order E-commerce & Marketing pages.", class: "mb-4") %>
 
-    <%= render Gustwave::Buttons::Default.new(tag: :a, href: "#", color: :alternative, size: :sm) do |button| %>
-      <% button.with_leading_visual_icon :download %> Download ZIP
+    <%= render Gustwave::Buttons::Default.new(tag: :a, href: "#", color: :alternative, size: :sm, class: "px-4 gap-2.5") do |button| %>
+      <% button.with_leading_visual_icon :download, class: "size-5 -m-0.75" %> Download ZIP
     <% end %>
   <% end %>
 

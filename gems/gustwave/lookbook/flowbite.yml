@@ -1488,13 +1488,15 @@ pages:
     title: Stepper timeline
     status: previewed
     preview: gustwave/timeline/horizontal
+    note: The items are equal columns, so one with more text doesn't squeeze the others. Flowbite's size to their content.
   - id: timeline-activity-log-example
     title: Activity log
     status: previewed
     preview: gustwave/timeline/activity_log
   - id: timeline-grouped-example
     title: Grouped timeline
-    status: composable
+    status: previewed
+    preview: gustwave/timeline/grouped
   components/toast:
   - id: default-toast-example
     title: Default toast

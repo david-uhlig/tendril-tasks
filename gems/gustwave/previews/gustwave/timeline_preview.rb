@@ -16,5 +16,11 @@ module Gustwave
     def activity_log
       render_with_template
     end
+
+    # A composition without a timeline: events grouped under their date, each a
+    # linked row with an avatar and its visibility.
+    def grouped
+      render_with_template
+    end
   end
 end

@@ -8,7 +8,7 @@ orientation orientation=:vertical:
 - 'span: -start-3 absolute bg-blue-100 dark:bg-blue-900 dark:ring-gray-900 flex h-6
   items-center justify-center ring-8 ring-white rounded-full w-6'
 - 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
-  xmlns="http://www.w3.org/2000/svg": dark:text-blue-300 h-2.5 text-blue-800 w-2.5'
+  xmlns="http://www.w3.org/2000/svg": dark:text-blue-300 h-3.5 text-blue-800 w-3.5'
 - path clip-rule="evenodd" fill-rule="evenodd"
 orientation orientation=:horizontal:
 - 'ol: sm:flex'
@@ -23,7 +23,7 @@ orientation orientation=:horizontal:
 - 'span: bg-blue-100 dark:bg-blue-900 dark:ring-gray-900 flex h-6 items-center justify-center
   ring-0 ring-white rounded-full shrink-0 sm:ring-8 w-6 z-10'
 - 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
-  xmlns="http://www.w3.org/2000/svg": dark:text-blue-300 h-2.5 text-blue-800 w-2.5'
+  xmlns="http://www.w3.org/2000/svg": dark:text-blue-300 h-3.5 text-blue-800 w-3.5'
 - path clip-rule="evenodd" fill-rule="evenodd"
 - 'div: bg-gray-200 dark:bg-gray-700 h-0.5 hidden sm:flex w-full'
 - 'div: mt-3 sm:pe-8'
