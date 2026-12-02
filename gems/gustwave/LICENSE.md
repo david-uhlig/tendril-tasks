@@ -19,6 +19,7 @@ Portions of this software are licensed as follows:
 * The placeholder icon in `/app/components/gustwave/avatar_placeholder.rb` is licensed under [Heroicons' MIT License], Copyright (c) 2020 Refactoring UI Inc., by [Heroicons].
 * The wordmark in the logo files, residing under `/app/assets/images/gustwave/logo`, is set in [Bricolage Grotesque], which is licensed under the [SIL Open Font License].
 * The profile photos, residing under `/previews/assets/gustwave/previews/profiles`, are edited from photos on [Unsplash], licensed under the [Unsplash License]. Their photographers are listed in `SOURCES.md` in that directory.
+* The photos of supplies, residing under `/previews/assets/gustwave/previews/supplies`, are edited from photos on [Unsplash], licensed under the [Unsplash License]. Their photographers are listed in `SOURCES.md` in that directory.
 * Third-party names and logos, e.g. those of Flowbite, and of the products shown in icons and previews, are trademarks of their respective owners.
 * All third-party components incorporated into this software are licensed under the original license provided by the owner of the applicable component.
 * All other content, including Gustwave's own code and modifications in the above-mentioned directories, is available under the "MIT License" as defined below. The MIT licenses of Flowbite, Flowbite Icons and Heroicons have the same terms, under the copyright notices above.

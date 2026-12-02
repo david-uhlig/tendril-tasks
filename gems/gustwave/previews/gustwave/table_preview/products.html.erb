@@ -17,7 +17,7 @@
       <% rows.each do |row| %>
         <% body.with_row class: "last:border-b" do |tr| %>
           <% tr.with_cell_td class: "p-4" do %>
-            <img src="/icon.png" class="w-16 md:w-32 max-w-full max-h-full" alt="<%= row[:item] %>">
+            <%= image_tag "gustwave/previews/supplies/#{row[:item].parameterize}.webp", alt: row[:item], class: "w-16 md:w-32 max-w-full max-h-full" %>
           <% end %>
 
           <% tr.with_cell_td row[:item], class: "font-semibold text-gray-900 dark:text-white" %>
