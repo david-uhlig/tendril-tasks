@@ -5,15 +5,26 @@ module Gustwave
     end
 
     def colors
-      render_with_template(locals: { colors: Gustwave::Spinner.option_values(:color).excluding(:none) })
+      render_with_template(locals: { colors: Gustwave::Spinner.option_values(:color).excluding(:base, :none) })
     end
 
     def sizes
-      render_with_template(locals: { sizes: %i[xs sm md lg xl 2xl] })
+      render_with_template(locals: { sizes: %i[xs md 2xl 4xl] })
     end
 
-    # The spinner centered on a +relative+ parent, e.g. while a card loads.
-    def positioned
+    # The spinner is inline, so a +text-start+, +text-center+ or +text-end+
+    # class aligns it.
+    def alignment
+      render_with_template
+    end
+
+    # The spinner centered on a +relative+ card while its content loads.
+    def card
+      render_with_template
+    end
+
+    # A spinner marks the step in progress in a list of steps.
+    def progress
       render_with_template
     end
   end

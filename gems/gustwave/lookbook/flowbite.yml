@@ -1308,16 +1308,21 @@ pages:
   - id: spinner-alignment-example
     title: Alignment
     status: previewed
-    preview: gustwave/spinner/positioned
+    preview: gustwave/spinner/alignment
   - id: spinner-card-example
     title: Spinner with card
-    status: composable
+    status: previewed
+    preview: gustwave/spinner/card
+    note: Leaves out the dark hover background Flowbite gives the card, which isn't a link.
   - id: spinner-progress-example
     title: Progress spinner
-    status: composable
+    status: previewed
+    preview: gustwave/spinner/progress
   - id: spinner-buttons-example
     title: Buttons
-    status: composable
+    status: previewed
+    preview: gustwave/button/loader
+    note: The same markup as the Buttons page's loader example. A button takes the spinner icon as a leading visual, because Spinner's div isn't valid inside a button.
   components/stepper:
   - id: default-stepper-example
     title: Default stepper

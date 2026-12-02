@@ -39,7 +39,7 @@ RSpec.describe Gustwave::Spinner, type: :component do
     end
 
     it "renders in the default size" do
-      expect(rendered_content).to have_selector("svg.h-6.w-6")
+      expect(rendered_content).to have_selector("svg.h-8.w-8")
     end
   end
 
