@@ -31,12 +31,14 @@ RSpec.describe Gustwave::Engine do
     end
   end
 
-  describe "the profile photos" do
-    let(:directory) { described_class.root.join("previews/assets/gustwave/previews/profiles") }
+  %w[profiles supplies].each do |name|
+    describe "the photos in #{name}" do
+      let(:directory) { described_class.root.join("previews/assets/gustwave/previews", name) }
 
-    it "are all listed in SOURCES.md" do
-      expect(directory.join("SOURCES.md").read.scan(/`([\w-]+\.webp)`/).flatten)
-        .to match_array(directory.glob("*.webp").map { |file| file.basename.to_s })
+      it "are all listed in SOURCES.md" do
+        expect(directory.join("SOURCES.md").read.scan(/`([\w-]+\.webp)`/).flatten)
+          .to match_array(directory.glob("*.webp").map { |file| file.basename.to_s })
+      end
     end
   end
 end

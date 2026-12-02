@@ -37,4 +37,11 @@ RSpec.describe Gustwave::TableBody, type: :component do
       expect(rendered_content).to match(/row_content.*block_content/)
     end
   end
+
+  it "passes hover and striped down to its rows" do
+    render_inline(described_class.new(hover: true, striped: :rows)) do |body|
+      body.with_row { "row_content" }
+    end
+    expect(page.find("tr")[:class]).to include("hover:bg-gray-100", "even:bg-gray-50")
+  end
 end

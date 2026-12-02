@@ -33,7 +33,7 @@ If a rule doesn't fit your case, stop and ask rather than working around it. A c
 
 - `app/components/gustwave/`: components. `app/components/concerns/gustwave/`: the Options, Styling, ExtensibleSlots and Visuals concerns.
 - `previews/gustwave/`: ViewComponent previews, one scenario per Flowbite example where possible.
-- `previews/assets/`: the previews' images, in the asset pipeline only where previews are enabled. Photos of people are in `gustwave/previews/profiles`, named after the person in the previews.
+- `previews/assets/`: the previews' images, in the asset pipeline only where previews are enabled. Photos of people are in `gustwave/previews/profiles`, named after the person in the previews, and photos of supplies in `gustwave/previews/supplies`, named after the item.
 - `lookbook/flowbite.yml`: every Flowbite docs example and how far Gustwave covers it. A spec fails until every example has a coverage status.
 - `lookbook/component_status.rb`: reads each component's `@status` tag, for the status spec and Lookbook's Status panel. Like `lookbook/flowbite.yml`, it isn't shipped with the gem.
 - `spec/`: specs, run against the Rails app in `spec/dummy`. `spec/fixtures/style_snapshots/` holds the class snapshots.

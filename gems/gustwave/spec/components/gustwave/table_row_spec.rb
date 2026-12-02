@@ -69,4 +69,36 @@ RSpec.describe Gustwave::TableRow, type: :component do
       expect(rendered_content).to match(/cell_content.*block_content/)
     end
   end
+
+  describe "the last row's border" do
+    it "has none" do
+      render_inline(described_class.new) { "content" }
+      expect(page.find("tr")[:class].split).to include("border-b", "last:border-b-0")
+    end
+
+    it "can be kept" do
+      render_inline(described_class.new(class: "last:border-b")) { "content" }
+      expect(page.find("tr")[:class]).not_to include("last:border-b-0")
+    end
+  end
+
+  it "changes its background under the pointer with hover" do
+    render_inline(described_class.new(hover: true)) { "content" }
+    expect(page.find("tr")[:class]).to include("bg-white", "hover:bg-gray-50", "dark:hover:bg-gray-600")
+  end
+
+  it "has a darker hover background in a striped table, where every other row is gray already" do
+    render_inline(described_class.new(hover: true, striped: :rows)) { "content" }
+    expect(page.find("tr")[:class]).to include("hover:bg-gray-100")
+  end
+
+  it "stripes its cells with striped columns" do
+    render_inline(described_class.new(striped: :columns)) do |row|
+      row.with_cell_th "Candles"
+      row.with_cell_td "Basement", class: "odd:bg-blue-500"
+    end
+    expect(page.find("th")[:class]).to include("odd:bg-gray-50", "odd:dark:bg-gray-800")
+    expect(page.find("td")[:class]).to include("odd:bg-blue-500", "odd:dark:bg-gray-800")
+    expect(page.find("td")[:class]).not_to include("odd:bg-gray-50")
+  end
 end

@@ -1,7 +1,18 @@
 ---
 status: alpha
 constructor:
+- 'hover: (optional)'
+- 'striped: (optional)'
 - "**options"
+options:
+  hover:
+    default: 'false'
+  striped:
+    default: none
+    values:
+    - none
+    - rows
+    - columns
 slots:
   body:
     many: false

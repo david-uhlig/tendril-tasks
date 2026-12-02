@@ -24,6 +24,9 @@ module Gustwave
 
     option :tag, default: :td, values: %i[td th]
 
+    # Set by a Gustwave::TableRow with striped columns
+    toggle :striped, "odd:bg-gray-50 odd:dark:bg-gray-800", internal: true
+
     # @param text [String] text to display inside the cell. Takes precedent over block content.
     # @param tag [Symbol] HTML tag for the table cell, usually :td or :th.
     # @param options [Hash] additional options for the HTML tag.
@@ -31,7 +34,19 @@ module Gustwave
       select_options(tag:)
       @tag = option_value(:tag)
       @text = text
-      @config = attributes_for(options)
+      @options = options
+    end
+
+    # Called by Gustwave::TableRow.
+    #
+    # @param striped [Boolean, nil] whether the cell has a background in every other column.
+    # @return [void]
+    def apply_slot_context(striped: nil, **)
+      select_options(striped:) unless striped.nil?
+    end
+
+    def before_render
+      @config = attributes_for(@options)
     end
 
     def call

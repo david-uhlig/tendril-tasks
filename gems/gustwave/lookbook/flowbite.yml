@@ -1358,6 +1358,7 @@ pages:
     title: Highlight > Striped rows
     status: previewed
     preview: gustwave/table/striped_rows
+    note: The last row is striped like the others, where Flowbite leaves it without a background.
   - id: table-striped-columns-example
     title: Highlight > Striped columns
     status: previewed
@@ -1388,23 +1389,20 @@ pages:
     preview: gustwave/table/shadow
   - id: table-scroll-example
     title: Overflow scrolling
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/table/scroll
   - id: table-search-example
     title: Table search
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/table/search
+    note: The search field has p-2, as in the filter and users examples, where Flowbite's has pt-2 and so 4px more padding at its end.
   - id: table-filter-example
     title: Table filter
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/table/filter
   - id: table-pagination-example
     title: Table pagination
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/table/pagination
   - id: table-checkbox-example
     title: Checkbox selection
@@ -1412,19 +1410,18 @@ pages:
     preview: gustwave/table/checkbox
   - id: table-users-example
     title: Table with users
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/table/users
   - id: table-products-example
     title: Table with products
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/table/products
+    note: 'The buttons are named after what they do, where Flowbite names both "Quantity button", and the quantity field has an accessible name, which Flowbite''s lacks.'
   - id: table-modal-example
     title: Table with modal
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/table/modal
+    note: The search field has p-2, as in the filter and users examples, where Flowbite's has pt-2 and so 4px more padding at its end. The modal keeps Gustwave's width, which is 32px narrower, because Flowbite puts the padding on the outer element here. The fields' shadow, focus color and darker dark mode colors are passed as classes.
   - id: table-comparison-example
     title: Comparison table
     status: previewed

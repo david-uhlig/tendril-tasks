@@ -3,3 +3,5 @@ status: alpha
 constructor:
 - text (optional)
 - "**options"
+methods:
+- apply_slot_context
