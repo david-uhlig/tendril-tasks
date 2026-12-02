@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Update websocket-driver to 0.9.1 to fix known vulnerabilities in handling WebSocket connections.
+
 ## [0.8.2] - 2026-11-19
 
 ### Security
