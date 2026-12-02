@@ -14,9 +14,9 @@ module Gustwave
     ].freeze
 
     VOLUNTEERS = [
-      { name: "Ana Costa", email: "ana@example.org", role: "Coordinator", online: true },
+      { name: "Ada Lovelace", email: "ada@example.org", role: "Coordinator", online: true },
       { name: "Ben Okafor", email: "ben@example.org", role: "Driver", online: true },
-      { name: "Chloe Martin", email: "chloe@example.org", role: "Medic", online: false },
+      { name: "Grace Hopper", email: "grace@example.org", role: "Medic", online: false },
       { name: "Daniel Weber", email: "daniel@example.org", role: "Cook", online: true },
       { name: "Elif Yilmaz", email: "elif@example.org", role: "Translator", online: false }
     ].freeze

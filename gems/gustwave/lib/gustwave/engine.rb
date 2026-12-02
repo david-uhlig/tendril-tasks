@@ -26,6 +26,14 @@ module Gustwave
       app.config.assets.paths << root.join("app/javascript") if app.config.respond_to?(:assets)
     end
 
+    # Serve the previews' images, but only where previews are enabled. Assets in
+    # app/assets are compiled in production, too.
+    initializer "gustwave.preview_assets" do |app|
+      if app.config.respond_to?(:assets) && app.config.view_component.previews.enabled
+        app.config.assets.paths << root.join("previews/assets")
+      end
+    end
+
     initializer "gustwave.importmap", before: "importmap" do |app|
       if app.config.respond_to?(:importmap)
         app.config.importmap.paths << root.join("config/importmap.rb")
