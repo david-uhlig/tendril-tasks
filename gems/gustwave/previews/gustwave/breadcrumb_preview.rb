@@ -6,7 +6,7 @@ module Gustwave
       render Gustwave::Breadcrumb.new do |breadcrumb|
         breadcrumb.with_item("Home", href: "#", icon: :home)
         breadcrumb.with_item("Projects", href: "#")
-        breadcrumb.with_item("Acme")
+        breadcrumb.with_item("Gustwave")
       end
     end
 
@@ -16,7 +16,7 @@ module Gustwave
       render Gustwave::Breadcrumb.new(solid: true) do |breadcrumb|
         breadcrumb.with_item("Home", href: "#", icon: :home)
         breadcrumb.with_item("Templates", href: "#")
-        breadcrumb.with_item("Acme")
+        breadcrumb.with_item("Gustwave")
       end
     end
 
