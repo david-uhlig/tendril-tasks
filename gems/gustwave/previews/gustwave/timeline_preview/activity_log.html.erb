@@ -1,6 +1,6 @@
 <%= render Gustwave::Timeline.new do |timeline| %>
   <% timeline.with_item do |item| %>
-    <% item.with_marker_image "/icon.png", alt: "Bonnie Green" %>
+    <% item.with_marker_image "gustwave/previews/profiles/bonnie-green.webp", alt: "Bonnie Green" %>
 
     <%= render Gustwave::Card.new(class: "max-w-none shadow-xs dark:bg-gray-700 dark:border-gray-600", body_options: { class: "p-4 items-center justify-between sm:flex" }) do %>
       <time class="block mb-1 text-xs font-normal text-gray-400 sm:order-last sm:mb-0">just now</time>
@@ -13,7 +13,7 @@
   <% end %>
 
   <% timeline.with_item do |item| %>
-    <% item.with_marker_image "/icon.png", alt: "Thomas Lean" %>
+    <% item.with_marker_image "gustwave/previews/profiles/thomas-lean.webp", alt: "Thomas Lean" %>
 
     <%= render Gustwave::Card.new(class: "max-w-none shadow-xs dark:bg-gray-700 dark:border-gray-600", body_options: { class: "p-4" }) do %>
       <div class="items-center justify-between mb-3 sm:flex">
@@ -36,7 +36,7 @@
   <% end %>
 
   <% timeline.with_item do |item| %>
-    <% item.with_marker_image "/icon.png", alt: "Jese Leos" %>
+    <% item.with_marker_image "gustwave/previews/profiles/jese-leos.webp", alt: "Jese Leos" %>
 
     <%= render Gustwave::Card.new(class: "max-w-none shadow-xs dark:bg-gray-700 dark:border-gray-600", body_options: { class: "p-4 items-center justify-between sm:flex" }) do %>
       <time class="block mb-1 text-xs font-normal text-gray-400 sm:order-last sm:mb-0">1 day ago</time>

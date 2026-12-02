@@ -69,7 +69,7 @@
           <% end %>
 
           <% tr.with_cell_th class: "flex items-center px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white" do %>
-            <%= render Gustwave::Avatar.new(src: "/icon.png", alt: "#{person[:name]} avatar") %>
+            <%= render Gustwave::Avatar.new(src: "gustwave/previews/profiles/#{person[:name].parameterize}.webp", alt: "#{person[:name]} avatar") %>
 
             <div class="ps-3">
               <div class="text-base font-semibold"><%= person[:name] %></div>

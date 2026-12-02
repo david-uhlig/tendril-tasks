@@ -46,6 +46,8 @@ Flowbite itself is up to the host application, i.e. its Tailwind CSS plugin and 
   config.view_component.previews.paths << Gustwave::Engine.root.join("previews").to_s
   ```
 
+  Their images are in the asset pipeline wherever ViewComponent's previews are enabled, i.e. in development and test by default.
+
 ## Options and styling
 
 Components declare their options with the DSL in `Gustwave::Options`: `option`s, a value from a fixed list such as an HTML `tag`, and values `derive`d from them. They declare their Tailwind CSS classes with the DSL in `Gustwave::Styling`, which builds on it: named `part`s, the root among them, `variant`s such as `color` and `size`, and on/off `toggle`s. Variants and toggles are options with classes. Callers pick values with keyword arguments and add classes with `class:`, which win conflicts.

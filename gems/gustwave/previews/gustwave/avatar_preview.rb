@@ -6,7 +6,7 @@ module Gustwave
 
     # @param size select { choices: [xs, sm, md, lg, xl, 2xl, 3xl, 4xl] }
     def with_border(size: :md)
-      render Gustwave::Avatar.new(src: "/icon.png", size: size, border: true, class: "p-1")
+      render Gustwave::Avatar.new(src: "gustwave/previews/profiles/ada-lovelace.webp", size: size, border: true, class: "p-1")
     end
 
     def sizes
@@ -14,7 +14,7 @@ module Gustwave
     end
 
     def square
-      render Gustwave::Avatar.new(src: "/icon.png", shape: :square, size: :lg)
+      render Gustwave::Avatar.new(src: "gustwave/previews/profiles/neil-sims.webp", shape: :square, size: :lg)
     end
 
     # Placeholder and initials, for users without a picture
