@@ -15,10 +15,12 @@
   <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4">
     <% stats.each do |stat| %>
       <li>
-        <%= tag.public_send(user_signed_in? ? :a : :div,
-                            href: (stat[:href] if user_signed_in?),
-                            id: "home-stats-#{stat[:key].to_s.dasherize}",
-                            class: "h-full flex items-center gap-4 px-5 py-4 sm:flex-col sm:items-start sm:gap-1 sm:p-6 bg-white border rounded-xl shadow-md dark:bg-gray-800 dark:border-gray-700 #{"hover:border-blue-300 dark:hover:border-blue-500" if user_signed_in?}") do %>
+        <%= render Gustwave::Card.new(tag: user_signed_in? ? :a : :div,
+                                      href: (stat[:href] if user_signed_in?),
+                                      id: "home-stats-#{stat[:key].to_s.dasherize}",
+                                      class: class_names("h-full max-w-none rounded-xl shadow-md",
+                                                         "hover:bg-white hover:border-blue-300 dark:hover:bg-gray-800 dark:hover:border-blue-500": user_signed_in?),
+                                      body_options: { class: "flex items-center gap-4 px-5 py-4 sm:flex-col sm:items-start sm:gap-1 sm:p-6" }) do %>
           <%# Number beside the text on phones, above it from sm up %>
           <%= tag.span stat[:count],
                        class: "min-w-14 text-4xl sm:text-5xl font-extrabold tracking-tight #{stat[:color]}" %>
