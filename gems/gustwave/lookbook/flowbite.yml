@@ -1205,36 +1205,37 @@ pages:
   components/skeleton:
   - id: default-skeleton-example
     title: Default skeleton
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/default
   - id: skeleton-image-example
     title: Image placeholder
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/image
   - id: skeleton-video-example
     title: Video placeholder
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/video
+    note: The status wrapper sits around the media box instead of being the box.
   - id: skeleton-text-example
     title: Text placeholder
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/text
   - id: skeleton-card-example
     title: Card placeholder
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/card
   - id: skeleton-chart-example
     title: Widget placeholder
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/widget
   - id: skeleton-list-example
     title: List placeholder
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/list
   - id: skeleton-testimonial-example
     title: Testimonial placeholder
-    status: blocked
-    needs: skeleton
+    status: previewed
+    preview: gustwave/skeleton/testimonial
   components/speed-dial:
   - id: default-speed-dial-example
     title: Default speed dial
