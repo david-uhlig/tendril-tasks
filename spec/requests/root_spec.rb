@@ -21,7 +21,7 @@ RSpec.describe "Root path", type: :request do
   end
 
   def stat(key)
-    page.at_css("#home-stats-#{key} > span").text
+    page.at_css("#home-stats-#{key} span").text
   end
 
   shared_examples "shows the counts of visible tasks and initiatives" do

@@ -31,27 +31,6 @@ en:
         We get more done together. Find a task that fits you – big or small, every bit of help moves us forward.
       stats:
         title: "At a glance"
-        open_tasks:
-          label:
-            one: "open task"
-            other: "open tasks"
-          description:
-            one: "waiting for someone like you"
-            other: "waiting for people like you"
-        initiatives:
-          label:
-            one: "initiative"
-            other: "initiatives"
-          description:
-            one: "being worked on right now"
-            other: "being worked on right now"
-        new_tasks:
-          label:
-            one: "new in the last two weeks"
-            other: "new in the last two weeks"
-          description:
-            one: "fresh task to look at"
-            other: "fresh tasks to look at"
       recent_tasks:
         title: "Recently published"
         view_all:

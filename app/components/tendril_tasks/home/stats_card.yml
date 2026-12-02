@@ -1,0 +1,45 @@
+en:
+  open_tasks:
+    label:
+      one: "open task"
+      other: "open tasks"
+    description:
+      one: "waiting for someone like you"
+      other: "waiting for people like you"
+  initiatives:
+    label:
+      one: "initiative"
+      other: "initiatives"
+    description:
+      one: "being worked on right now"
+      other: "being worked on right now"
+  new_tasks:
+    label:
+      one: "new in the last two weeks"
+      other: "new in the last two weeks"
+    description:
+      one: "fresh task to look at"
+      other: "fresh tasks to look at"
+
+de:
+  open_tasks:
+    label:
+      one: "offene Aufgabe"
+      other: "offene Aufgaben"
+    description:
+      one: "wartet auf jemanden wie dich"
+      other: "warten auf Leute wie dich"
+  initiatives:
+    label:
+      one: "Thema"
+      other: "Themen"
+    description:
+      one: "an dem gerade gearbeitet wird"
+      other: "an denen gerade gearbeitet wird"
+  new_tasks:
+    label:
+      one: "neu in den letzten zwei Wochen"
+      other: "neu in den letzten zwei Wochen"
+    description:
+      one: "frische Aufgabe zum Anschauen"
+      other: "frische Aufgaben zum Anschauen"
