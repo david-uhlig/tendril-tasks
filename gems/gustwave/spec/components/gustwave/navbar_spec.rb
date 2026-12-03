@@ -349,4 +349,98 @@ RSpec.describe Gustwave::Navbar, type: :component do
       expect(rendered_content).not_to have_selector("ul.bg-gray-50")
     end
   end
+
+  describe "#with_item_dropdown" do
+    it "renders a list item wrapping the dropdown's trigger, with the item button's classes" do
+      render_inline(described_class.new) { |navbar| navbar.with_item_dropdown("Account") { |dropdown| dropdown.with_menu_list { |menu| menu.with_item_link("Settings", href: "/s") } } }
+      expect(rendered_content).to have_selector("ul > li > button.py-2.px-3.rounded-sm.text-gray-900", text: "Account", visible: :all)
+    end
+
+    it "gives the trigger the responsive classes of the default collapse" do
+      render_inline(described_class.new) { |navbar| navbar.with_item_dropdown("Account") { |dropdown| dropdown.with_menu_list { |menu| menu.with_item_link("Settings", href: "/s") } } }
+      expect(rendered_content).to have_selector("button.md\\:p-0.md\\:w-auto", visible: :all)
+    end
+
+    it "lets the caller's classes win conflicts with the item button's classes" do
+      render_inline(described_class.new) do |navbar|
+        navbar.with_item_dropdown("Account", class: "text-gray-700 md:p-2") { |dropdown| dropdown.with_menu_list { |menu| menu.with_item_link("Settings", href: "/s") } }
+      end
+      expect(rendered_content).to have_selector("button.text-gray-700.md\\:p-2", visible: :all)
+      expect(rendered_content).not_to have_selector("button.text-gray-900", visible: :all)
+      expect(rendered_content).not_to have_selector("button.md\\:p-0", visible: :all)
+    end
+
+    it "passes the Dropdown's keywords to the trigger" do
+      render_inline(described_class.new) do |navbar|
+        navbar.with_item_dropdown("Account", placement: :right) { |dropdown| dropdown.with_menu_list { |menu| menu.with_item_link("Settings", href: "/s") } }
+      end
+      expect(rendered_content).to have_selector("button[data-dropdown-placement='right']", visible: :all)
+    end
+
+    it "renders the block's dropdown menu, wired to the trigger" do
+      render_inline(described_class.new) do |navbar|
+        navbar.with_item_dropdown("Account", menu_id: "account-menu") { |dropdown| dropdown.with_menu_list { |menu| menu.with_item_link("Settings", href: "/s") } }
+      end
+      expect(rendered_content).to have_selector("button[aria-controls='account-menu']", visible: :all)
+      expect(rendered_content).to have_selector("#account-menu a[href='/s']", text: "Settings", visible: :all)
+    end
+
+    it "drops the md: classes of the trigger with collapse: :always" do
+      render_inline(described_class.new(collapse: :always)) do |navbar|
+        navbar.with_item_dropdown("Account") { |dropdown| dropdown.with_menu_list { |menu| menu.with_item_link("Settings", href: "/s") } }
+      end
+      classes = page.find("ul > li > button", visible: :all)[:class].split
+      expect(classes).to include("px-3", "rounded-sm", "text-gray-900")
+      expect(classes).not_to include(a_string_starting_with("md:"))
+    end
+  end
+
+  describe "mega menu toggle ids" do
+    it "gives the first toggle the navbar's toggle id, which labels the panel" do
+      navbar = described_class.new(mega_menu_id: "mega")
+      render_inline(navbar) do |nav|
+        nav.with_item_mega_menu_toggle("Company")
+        nav.with_mega_menu { "Panel" }
+      end
+      expect(navbar.mega_menu_toggle_id).to eq("mega-toggle")
+      expect(rendered_content).to have_selector("button#mega-toggle[data-collapse-toggle='mega']", text: "Company", visible: :all)
+    end
+
+    it "numbers each later toggle" do
+      render_inline(described_class.new(mega_menu_id: "mega")) do |nav|
+        nav.with_item_mega_menu_toggle("Company")
+        nav.with_item_mega_menu_toggle("Products")
+        nav.with_item_mega_menu_toggle("Support")
+        nav.with_mega_menu { "Panel" }
+      end
+      expect(rendered_content).to have_selector("button#mega-toggle-2", text: "Products", visible: :all)
+      expect(rendered_content).to have_selector("button#mega-toggle-3", text: "Support", visible: :all)
+    end
+
+    it "keeps the navbar's id over the caller's id" do
+      render_inline(described_class.new(mega_menu_id: "mega")) do |nav|
+        nav.with_item_mega_menu_toggle("Company", id: "custom-toggle")
+        nav.with_mega_menu { "Panel" }
+      end
+      expect(rendered_content).to have_selector("button#mega-toggle", text: "Company", visible: :all)
+      expect(rendered_content).not_to have_selector("#custom-toggle", visible: :all)
+    end
+
+    it "labels the mega menu panel with the first toggle" do
+      render_inline(described_class.new(mega_menu_id: "mega")) do |nav|
+        nav.with_item_mega_menu_toggle("Company")
+        nav.with_item_mega_menu_toggle("Products")
+        nav.with_mega_menu { "Panel" }
+      end
+      expect(rendered_content).to have_selector("div#mega[aria-labelledby='mega-toggle']", visible: :all)
+    end
+
+    it "keeps the gap for the chevron and the item button's classes on the toggle" do
+      render_inline(described_class.new(mega_menu_id: "mega")) do |nav|
+        nav.with_item_mega_menu_toggle("Company")
+        nav.with_mega_menu { "Panel" }
+      end
+      expect(rendered_content).to have_selector("button#mega-toggle.gap-2\\.5.py-2.px-3.rounded-sm.text-gray-900", visible: :all)
+    end
+  end
 end

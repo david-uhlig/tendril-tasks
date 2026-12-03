@@ -11,6 +11,7 @@ module Gustwave
   # - +menu_header+ (any HTML markup), in the collapsing menu above its items
   # - +items+, the menu's list items:
   #   - +link+ (Gustwave::Navbars::Link), set with +with_item_link+
+  #   - +dropdown+ (Gustwave::Dropdown), set with +with_item_dropdown+
   #   - +mega_menu_toggle+ (a button that opens the mega menu), set with +with_item_mega_menu_toggle+
   #   - +generic+ (any HTML markup), set with +with_item_generic+
   # - +mega_menu+ (any HTML markup), a full-width panel below the navbar's row
@@ -19,8 +20,8 @@ module Gustwave
   # when the navbar has items or a menu header, and it controls the menu, whose
   # id is +menu_id+.
   #
-  # Items that aren't links, e.g. a dropdown, go in a +generic+ item. Use
-  # +class: "md:hidden"+ on it to show it on small screens only.
+  # Other items go in a +generic+ item. Use +class: "md:hidden"+ on it to show
+  # it on small screens only.
   #
   # Content that belongs above the items, outside their box, e.g. a search field
   # for small screens, goes in the menu header. The caller spaces and hides it:
@@ -40,18 +41,21 @@ module Gustwave
   #     navbar.with_item_link("About", href: "/about")
   #   end
   #
-  # A composed dropdown, using a generic item:
+  # A +dropdown+ item is a Gustwave::Dropdown whose inline trigger looks like
+  # an inactive link. Its keywords are the Dropdown's, and the block receives
+  # the dropdown, to set its menu:
   #
   #   render Gustwave::Navbar.new do |navbar|
   #     navbar.with_brand(href: "/") { "Acme" }
-  #     navbar.with_item_generic do
-  #       render Gustwave::Dropdown.new(...) # trigger and menu, see Gustwave::Dropdown
+  #     navbar.with_item_dropdown("Account") do |dropdown|
+  #       dropdown.with_menu_list { |menu| menu.with_item_link("Settings", href: "/settings") }
   #     end
   #   end
   #
   # A full-width mega menu is a panel below the navbar's row, inside the
   # +nav+, so it stays with a sticky navbar. A +mega_menu_toggle+ item opens
-  # and closes it, and the panel starts closed. The panel's container lines
+  # and closes it, the panel starts closed, and the first toggle labels it.
+  # Toggles have the navbar's ids, from +mega_menu_toggle_id+. The panel's container lines
   # its block up with the navbar's row; the grid inside is the caller's:
   #
   #   render Gustwave::Navbar.new(mega_menu_container_options: { class: "grid sm:grid-cols-2" }) do |navbar|
@@ -62,13 +66,14 @@ module Gustwave
   #     end
   #   end
   #
-  # A mega menu that floats below its trigger instead is a Gustwave::Dropdown
-  # with a +generic+ menu, in a +generic+ item.
+  # A mega menu that floats below its trigger instead is a +dropdown+ item
+  # with a +generic+ menu. Put the menu's grid on an element inside it: a
+  # display class on the menu itself would replace its +hidden+ class, so it
+  # would show on load.
   #
   # With <tt>collapse: :always</tt> the menu stays collapsed behind the toggle
-  # on every screen. Links and mega menu toggles follow it; the classes of
-  # +generic+ items, like the +md:+ classes of a dropdown trigger, are the
-  # caller's.
+  # on every screen. Links, dropdown triggers and mega menu toggles follow it;
+  # the classes of +generic+ items are the caller's.
   #
   # @status alpha
   class Navbar < Gustwave::Component
@@ -80,8 +85,11 @@ module Gustwave
     part :menu, "items-center justify-between hidden w-full"
     part :list, "flex flex-col font-medium p-4 mt-4 border border-gray-100 rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700"
     part :toggle, "size-10 p-0 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-500 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-400 dark:focus:ring-gray-600"
-    # The colors of an inactive Gustwave::Navbars::Link. The gap spaces the chevron.
-    part :mega_menu_toggle, "flex items-center justify-between gap-2.5 w-full py-2 px-3 rounded-sm text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 dark:hover:text-white"
+    # The buttons among the items, a dropdown's trigger and a mega menu toggle,
+    # have the colors of an inactive Gustwave::Navbars::Link.
+    part :item_button, "flex items-center justify-between w-full py-2 px-3 rounded-sm text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 dark:hover:text-white"
+    # The gap spaces the chevron.
+    part :mega_menu_toggle, "gap-2.5"
     part :mega_menu_chevron, "h-2.5 w-2.5"
     part :mega_menu, "mt-1 bg-white border-gray-200 shadow-xs border-y dark:bg-gray-800 dark:border-gray-600 hidden"
     part :mega_menu_container, "max-w-screen-xl px-4 py-5 mx-auto md:px-6"
@@ -95,10 +103,10 @@ module Gustwave
         menu: "md:flex md:w-auto md:order-1",
         list: "md:p-0 md:flex-row md:gap-8 md:mt-0 md:border-0 md:bg-white md:dark:bg-gray-900",
         toggle: "md:hidden",
-        mega_menu_toggle: "md:w-auto md:p-0 md:hover:bg-transparent md:hover:text-blue-700 md:dark:hover:bg-transparent md:dark:hover:text-blue-500"
+        item_button: "md:w-auto md:p-0 md:hover:bg-transparent md:hover:text-blue-700 md:dark:hover:bg-transparent md:dark:hover:text-blue-500"
       },
       always: {
-        mega_menu_toggle: "dark:text-gray-400"
+        item_button: "dark:text-gray-400"
       }
     }
 
@@ -127,9 +135,12 @@ module Gustwave
     renders_one_extensible :menu_header, ->(&block) { capture(&block) }
 
     # A full-width panel below the navbar's row, which +mega_menu_toggle+
-    # items open and close. Its id is always +mega_menu_id+.
+    # items open and close. Its id is always +mega_menu_id+, and the first
+    # toggle labels it.
     renders_one_extensible :mega_menu, ->(**options, &block) do
-      tag.div(**attributes_for(:mega_menu, options).merge(id: mega_menu_id)) do
+      attributes = attributes_for(:mega_menu, options).merge(id: mega_menu_id)
+      attributes[:aria] = (attributes[:aria] || {}).merge(labelledby: mega_menu_toggle_id)
+      tag.div(**attributes) do
         tag.div(**mega_menu_container_config) { capture(&block) if block }
       end
     end
@@ -141,9 +152,14 @@ module Gustwave
         link.with_content(capture(&block)) if block
         tag.li { render(link) }
       end,
+      dropdown: ->(text = nil, **options, &block) do
+        dropdown = Gustwave::Dropdown.new(text, inline: true, **attributes_for(:item_button, options))
+        tag.li { render(dropdown, &block) }
+      end,
       mega_menu_toggle: ->(text = nil, **options, &block) do
         wiring = { data: { collapse_toggle: mega_menu_id }, aria: { controls: mega_menu_id, expanded: false } }
-        attributes = attributes_for(:mega_menu_toggle, configure_html_attributes(options, **wiring))
+        attributes = attributes_for(:item_button, configure_html_attributes(options, **wiring))
+        attributes = attributes_for(:mega_menu_toggle, attributes).merge(id: next_mega_menu_toggle_id)
         button = Gustwave::Buttons::Inline.new(text, color: :none, size: :none, **attributes)
         button.with_trailing_visual_icon(:chevron_down_compact, class: classes(:mega_menu_chevron))
         button.with_content(capture(&block)) if block
@@ -155,6 +171,9 @@ module Gustwave
     }
 
     attr_reader :menu_id, :mega_menu_id
+
+    # @return [String] the id of the first mega menu toggle, which labels the mega menu. Later toggles add a number.
+    def mega_menu_toggle_id = "#{mega_menu_id}-toggle"
 
     # @param menu_id [String, nil] the id of the menu, which the toggle controls. Generated if +nil+.
     # @param mega_menu_id [String, nil] the id of the mega menu, which +mega_menu_toggle+ items control. Generated if +nil+.
@@ -195,6 +214,13 @@ module Gustwave
     def menu? = items? || menu_header?
 
     def always_collapsed? = option_value(:collapse) == :always
+
+    # The id of each mega menu toggle, in the order they're set: the first
+    # labels the mega menu, so it has no number.
+    def next_mega_menu_toggle_id
+      @mega_menu_toggle_count = (@mega_menu_toggle_count || 0) + 1
+      @mega_menu_toggle_count == 1 ? mega_menu_toggle_id : "#{mega_menu_toggle_id}-#{@mega_menu_toggle_count}"
+    end
 
     attr_reader :config, :container_config, :actions_config, :menu_config, :list_config,
                 :mega_menu_container_config, :toggle

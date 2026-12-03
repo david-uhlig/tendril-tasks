@@ -25,6 +25,7 @@ parts:
 - actions
 - brand
 - container
+- item_button
 - list
 - mega_menu
 - mega_menu_chevron
@@ -40,6 +41,7 @@ slots:
   items:
     many: true
     types:
+    - dropdown
     - generic
     - link
     - mega_menu_toggle
@@ -57,6 +59,7 @@ methods:
 - mega_menu
 - mega_menu?
 - mega_menu_id
+- mega_menu_toggle_id
 - menu_header
 - menu_header?
 - menu_id
@@ -66,6 +69,8 @@ methods:
 - with_brand_content
 - with_item
 - with_item_content
+- with_item_dropdown
+- with_item_dropdown_content
 - with_item_generic
 - with_item_generic_content
 - with_item_link
@@ -80,6 +85,7 @@ methods:
 slot_builders:
 - build_slot_actions
 - build_slot_brand
+- build_slot_item_dropdown
 - build_slot_item_generic
 - build_slot_item_link
 - build_slot_item_mega_menu_toggle

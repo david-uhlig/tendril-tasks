@@ -19,9 +19,9 @@ module Gustwave
       render_with_template
     end
 
-    # A dropdown is not a link, so it goes in a generic item. The dropdown's
-    # trigger is inline text with the classes of an inactive link, so it lines
-    # up with the links next to it, also as a row in the collapsed menu.
+    # A dropdown is an item of its own. Its trigger is inline text with the
+    # look of an inactive link, so it lines up with the links next to it, also
+    # as a row in the collapsed menu.
     def with_dropdown
       render_with_template
     end
