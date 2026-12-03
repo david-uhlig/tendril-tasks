@@ -1804,7 +1804,7 @@ pages:
     title: Authentication form
     status: previewed
     preview: gustwave/form/input_group/phone_auth
-    note: The terms checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
+    note: The terms checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   - id: phone-code-alt-number-input
     title: Advanced phone verification
     status: previewed
