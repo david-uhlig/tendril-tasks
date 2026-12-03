@@ -40,6 +40,26 @@ module Gustwave
           icon: ActiveModel::Type::Boolean.new.cast(icon)
         })
       end
+
+      # A leading dropdown with a country flag and calling codes in its menu, and a telephone input with a pattern.
+      def phone_code
+        render_with_template
+      end
+
+      # A number input with a wallet icon and a currency dropdown at its end.
+      def currency
+        render_with_template
+      end
+
+      # A number input with a currency dropdown in front of it, above a range slider for a price range.
+      def number_slider
+        render_with_template
+      end
+
+      # Two number inputs with currency dropdowns, a button between them to swap them, and a reset link below.
+      def convert_currency
+        render_with_template
+      end
     end
   end
 end

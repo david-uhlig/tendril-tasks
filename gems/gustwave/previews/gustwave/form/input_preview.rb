@@ -74,6 +74,16 @@ module Gustwave
           placeholder: placeholder
         })
       end
+
+      # A number input in a field with a label, a placeholder and a required state.
+      def number
+        render_with_template
+      end
+
+      # A ZIP code input with a map pin at its start, a pattern and a required state, and helper text below it.
+      def zip_code
+        render_with_template
+      end
     end
   end
 end

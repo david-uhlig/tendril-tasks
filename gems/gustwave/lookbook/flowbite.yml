@@ -1723,16 +1723,17 @@ pages:
   forms/number-input:
   - id: default-number-input
     title: Default number input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/number
   - id: zip-code-number-input
     title: ZIP code input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/zip_code
   - id: phone-code-number-input
     title: Phone number
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_code
+    note: The flags are simplified drawings and the menu items are buttons, as in the select dropdown. The dropdown's end border and the input's missing start border are classes.
   - id: control-number-input
     title: Control buttons
     status: blocked
@@ -1747,8 +1748,9 @@ pages:
     needs: form
   - id: control-number-input-6
     title: Currency input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/currency
+    note: The flags are simplified drawings and the menu items are buttons. The dropdown's start border and the input's 2px light end divider are classes.
   - id: zip-code-number-input-7
     title: Credit card input
     status: blocked
@@ -1759,12 +1761,14 @@ pages:
     needs: form
   - id: zip-code-number-input-9
     title: Number input with slider
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/number_slider
+    note: The example's script that sets the amount from the slider is not carried over, so the amount stays at 1000. The flags are simplified drawings. The dropdown's end border and the input's 2px light start divider are classes.
   - id: control-number-input-10
     title: Convert currency
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/convert_currency
+    note: The flags and coins are simplified drawings, and the menu items are buttons. The convert button's grey fill and focus ring, the Refresh link's colors and the input's light end divider are classes. The convert icon has stroke-width 3 to match Flowbite's line weight at its size.
   - id: control-icon-number-input-11
     title: Advanced control buttons
     status: blocked
