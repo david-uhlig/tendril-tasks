@@ -457,14 +457,17 @@ pages:
     title: Default copy to clipboard
     status: previewed
     preview: gustwave/clipboard/default
+    note: The disabled input keeps Form::Input's disabled look (bg-gray-100, cursor-not-allowed), where this example draws it with bg-gray-50 and text-gray-500.
   - id: clipboard-button-input-example
     title: Input with copy button
     status: previewed
     preview: gustwave/clipboard/input_with_copy_button
+    note: The disabled input keeps Form::Input's disabled look (bg-gray-100, cursor-not-allowed), where this example draws it with bg-gray-50 and text-gray-500.
   - id: clipboard-button-text-input-example
     title: Copy button with text
     status: previewed
     preview: gustwave/clipboard/copy_button_with_text
+    note: The disabled input keeps Form::Input's disabled look (bg-gray-100, cursor-not-allowed), where this example draws it with bg-gray-50 and text-gray-500.
   - id: clipboard-button-group-example
     title: Input group with copy
     status: previewed
@@ -481,6 +484,7 @@ pages:
     title: Card with API keys
     status: previewed
     preview: gustwave/clipboard/api_keys_card
+    note: The disabled input keeps Form::Input's disabled look (bg-gray-100, cursor-not-allowed), where this example draws it with bg-gray-50 and text-gray-500.
   - id: contact-details-clipboard
     title: Copy contact details
     status: previewed
@@ -489,7 +493,7 @@ pages:
     title: Copy button with modal
     status: previewed
     preview: gustwave/clipboard/modal
-    note: Gustwave's :sm modal is max-w-md, narrower than Flowbite's max-w-lg, which no Modal size matches.
+    note: Gustwave's :sm modal is max-w-md, narrower than Flowbite's max-w-lg, which no Modal size matches. The disabled input keeps Form::Input's disabled look (bg-gray-100, cursor-not-allowed), where this example draws it with bg-gray-50 and text-gray-500.
   components/datepicker:
   - id: default-datepicker-example
     title: Datepicker example
