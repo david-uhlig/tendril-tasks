@@ -10,7 +10,7 @@ RSpec.describe "The Flowbite manifest" do
   # Missing components and features that examples are waiting for.
   needs = %w[
     accordion blockquote bottom-navigation breadcrumb carousel chat-bubble checkbox clipboard collapse datepicker
-    dropdown-item dropzone floating-label form input-counter input-group input-icon list list-group mega-menu
+    dropdown-item dropzone floating-label input-counter input-group input-icon list list-group mega-menu
     navbar-hamburger pin-input progress rating search-input sidebar skeleton speed-dial-menu video
   ].freeze
   keys = %w[id title status preview params needs note].freeze
