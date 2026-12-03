@@ -1,0 +1,33 @@
+<div class="space-y-8">
+  <%= render Gustwave::Timeline.new(orientation: :horizontal, class: "flex items-center") do |timeline| %>
+    <% [ "Personal info", "Account info", "Review" ].each do |step| %>
+      <% timeline.with_item(class: "w-full sm:mb-6", marker_options: { class: "bg-blue-600 dark:bg-blue-900" }, connector_options: { class: "flex" }) do |item| %>
+        <% item.with_marker_icon :check, theme: :outline, class: "size-3.75 text-blue-100 dark:text-blue-300" %>
+
+        <h3 class="font-medium text-gray-900 dark:text-white"><%= step %></h3>
+      <% end %>
+    <% end %>
+
+    <% timeline.with_item(class: "w-full sm:mb-6 last:mb-6", marker_options: { class: "bg-gray-200 dark:bg-gray-700" }, connector_options: { class: "hidden sm:hidden" }) do |item| %>
+      <% item.with_marker_icon :check, theme: :outline, class: "size-3.75 text-gray-900 dark:text-white" %>
+
+      <h3 class="font-medium text-gray-900 dark:text-white">Confirmation</h3>
+    <% end %>
+  <% end %>
+
+  <%= render Gustwave::Timeline.new(orientation: :horizontal, class: "flex items-center") do |timeline| %>
+    <% [ "Personal info", "Account info", "Review" ].each do |step| %>
+      <% timeline.with_item(class: "w-full sm:mb-6", marker_options: { class: "bg-blue-200 dark:bg-blue-900" }, connector_options: { class: "flex" }) do |item| %>
+        <% item.with_marker_renderable Gustwave::Indicator.new(color: :blue) %>
+
+        <h3 class="font-medium text-gray-900 dark:text-white"><%= step %></h3>
+      <% end %>
+    <% end %>
+
+    <% timeline.with_item(class: "w-full sm:mb-6 last:mb-6", marker_options: { class: "bg-gray-200 dark:bg-gray-700" }, connector_options: { class: "hidden sm:hidden" }) do |item| %>
+      <% item.with_marker_renderable Gustwave::Indicator.new(color: :dark, class: "dark:bg-gray-300") %>
+
+      <h3 class="font-medium text-gray-900 dark:text-white">Confirmation</h3>
+    <% end %>
+  <% end %>
+</div>
