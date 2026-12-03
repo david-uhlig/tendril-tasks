@@ -741,40 +741,48 @@ pages:
   components/forms:
   - id: default-form-example
     title: Default form
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/field/login
+    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
   - id: form-floating-label-example
     title: Floating labels
     status: blocked
     needs: floating-label
   - id: form-sizes-example
     title: Input Sizes
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/sizes
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-disabled-example
     title: Disabled inputs
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/disabled
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-shadow-example
     title: Shadow inputs
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/field/login_shadow
+    note: The terms checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes. The inputs' shadow-xs and dark:shadow-xs-light classes are passed as classes too.
   - id: form-helper-text-example
     title: Helper text
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/helper_text
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-input-icon-example
     title: Input element with icon
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/group
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-input-addon-example
     title: Input element with addon
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/group
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-validation-example
     title: Form validation
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/validation
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-textarea-example
     title: Textarea
     status: previewed
@@ -1693,10 +1701,9 @@ pages:
   forms/input-field:
   - id: default-input-field-example
     title: Input fields
-    status: partial
-    needs: checkbox
+    status: previewed
     preview: gustwave/form/input/default
-    note: The terms checkbox is a Form::Checkbox with the look of Flowbite's checkbox page. This example draws it differently, with bg-gray-50, a focus:ring-3 focus:ring-blue-300 ring and no text-blue-600, a look Form::Checkbox has no option for.
+    note: The terms checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
   - id: input-field-sizes-example
     title: Input sizes
     status: previewed
