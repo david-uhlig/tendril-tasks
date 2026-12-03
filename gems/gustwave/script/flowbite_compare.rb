@@ -32,6 +32,8 @@ module Gustwave
     EXAMPLE_STRATEGIES = {
       "avatar-user-dropdown-example" => :dropdown,
       "card-user-profile-example" => :dropdown,
+      "default-mega-menu-example" => :navbar,
+      "mega-menu-icons-example" => :navbar,
       "search-bar-dropdown-example" => :dropdown,
       "search-bar-location-example" => :dropdown
     }.freeze

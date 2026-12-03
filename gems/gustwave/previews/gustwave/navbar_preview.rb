@@ -36,6 +36,17 @@ module Gustwave
       render_with_template
     end
 
+    # A mega menu: a dropdown whose menu holds columns of links in a grid. The
+    # list has no box, so each row in the collapsed menu has a bottom border.
+    def with_mega_menu_dropdown
+      render_with_template
+    end
+
+    # A mega menu with an icon before each link.
+    def with_mega_menu_dropdown_icons
+      render_with_template
+    end
+
     # A second row of links below the navbar.
     def with_submenu
       render_with_template

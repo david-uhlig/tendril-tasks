@@ -950,12 +950,14 @@ pages:
   components/mega-menu:
   - id: default-mega-menu-example
     title: Default mega menu
-    status: partial
-    needs: mega-menu
+    status: previewed
+    preview: gustwave/navbar/with_mega_menu_dropdown
+    note: On small screens the hamburger toggle sits 12px from the actions, the navbar's spacing, against Flowbite's 4px.
   - id: mega-menu-icons-example
     title: Mega menu with icons
-    status: partial
-    needs: mega-menu
+    status: previewed
+    preview: gustwave/navbar/with_mega_menu_dropdown_icons
+    note: Flowbite repeats each link's text in an sr-only span, so screen readers read it twice; the preview leaves the span out. On small screens the hamburger toggle sits 12px from the actions, the navbar's spacing, against Flowbite's 4px.
   - id: mega-menu-full-width-example
     title: Full width dropdown
     status: partial
