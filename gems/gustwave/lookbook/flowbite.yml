@@ -1930,6 +1930,7 @@ pages:
     title: Location search
     status: previewed
     preview: gustwave/form/input_group/search_location
+    note: The trigger shows the phone input's US flag, a little wider than Flowbite's.
   - id: search-bar-voice-example
     title: Voice search
     status: previewed
@@ -1960,7 +1961,7 @@ pages:
     title: Select with dropdown
     status: previewed
     preview: gustwave/form/input_group/select_dropdown
-    note: The flags are simplified drawings and the menu items are buttons, as Flowbite's. The 2px light divider is a class on the select.
+    note: The menu items are buttons, as Flowbite's. The trigger shows the phone input's US flag, a little wider than Flowbite's. The 2px light divider is a class on the select.
   - id: select-sizes-example
     title: Sizes
     status: previewed
