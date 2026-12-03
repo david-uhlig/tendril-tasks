@@ -960,16 +960,19 @@ pages:
     note: Flowbite repeats each link's text in an sr-only span, so screen readers read it twice; the preview leaves the span out. On small screens the hamburger toggle sits 12px from the actions, the navbar's spacing, against Flowbite's 4px.
   - id: mega-menu-full-width-example
     title: Full width dropdown
-    status: partial
-    needs: mega-menu
+    status: previewed
+    preview: gustwave/navbar/with_full_width_mega_menu
+    note: The panel starts closed, where Flowbite's starts open.
   - id: mega-menu-full-width-cta-example
     title: Full width with CTA
-    status: partial
-    needs: mega-menu
+    status: previewed
+    preview: gustwave/navbar/with_mega_menu_cta
+    note: The panel starts closed, where Flowbite's starts open.
   - id: mega-menu-full-width-image-example
     title: Full width with image
-    status: partial
-    needs: mega-menu
+    status: previewed
+    preview: gustwave/navbar/with_mega_menu_image
+    note: The panel starts closed, where Flowbite's starts open. The call to action's button is a span, since a button can't sit inside a link, and the background image is a screenshot of a Gustwave preview, not a local image.
   components/modal:
   - id: default-modal-example
     title: Default modal
@@ -1059,16 +1062,17 @@ pages:
     preview: gustwave/navbar/with_user_menu
   - id: navbar-mega-menu
     title: Mega menu navbar
-    status: partial
-    needs: mega-menu
+    status: previewed
+    preview: gustwave/navbar/with_mega_menu
+    note: The panel starts closed, where Flowbite's starts open. The toggle has the colors of the navbar's links, where Flowbite's has its own blue hover.
   - id: navbar-solid-bg-example
     title: Solid background
     status: previewed
     preview: gustwave/navbar/solid
   - id: navbar-hamburger-example
     title: Hamburger menu
-    status: feature_gap
-    needs: navbar-hamburger
+    status: previewed
+    preview: gustwave/navbar/hamburger
   components/pagination:
   - id: default-pagination-example
     title: Default pagination
