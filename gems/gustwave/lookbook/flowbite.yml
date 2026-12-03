@@ -156,7 +156,7 @@ pages:
     title: Newsletter sign-up banner
     status: previewed
     preview: gustwave/banner/newsletter
-    note: The email input's white fill, dark fill and dark border (bg-white, dark:bg-gray-600, dark:border-gray-500) and its md width and margins (md:w-64 mb-2 md:mb-0 md:me-4) are passed as classes. The remaining pixel difference (about 5%) is in the banner's own row layout, not the input.
+    note: The email input's white fill, dark fill and dark border (bg-white, dark:bg-gray-600, dark:border-gray-500) and its md width and margins (md:w-64 mb-2 md:mb-0 md:me-4) are passed as classes.
   - id: informational-sticky-banner-example
     title: Informational banner
     status: previewed
@@ -887,12 +887,12 @@ pages:
     title: Authentication form
     status: previewed
     preview: gustwave/jumbotron/authentication_form
-    note: The email and password fills (bg-gray-50) and their dark border (dark:border-gray-600) are passed as classes. The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
+    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
   - id: gradient-jumbotron-example
     title: Gradient background
     status: previewed
     preview: gustwave/jumbotron/gradient_background
-    note: The input's white and dark fills (bg-white, dark:bg-gray-800), dark border (dark:border-gray-700) and text-sm are passed as classes. In dark mode the gradient overlay differs (about 43% of pixels), most likely because Flowbite positions its overlay against the page rather than the section.
+    note: The input's white and dark fills (bg-white, dark:bg-gray-800), dark border (dark:border-gray-700) and text-sm are passed as classes. In dark mode the gradient overlay differs, because Flowbite's section isn't positioned, so its overlay covers the page, where the preview keeps it inside the section.
   - id: cards-jumbotron-example
     title: Jumbotron with cards
     status: previewed
