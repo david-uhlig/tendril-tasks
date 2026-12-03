@@ -979,17 +979,19 @@ pages:
     preview: gustwave/modal/popup
   - id: modal-form-example
     title: Form element
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/modal/with_form
+    note: The inputs' darker dark mode fill and border (dark:bg-gray-600 dark:border-gray-500) are passed as classes. The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
   - id: modal-crud-example
     title: Modal with CRUD
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/modal/crud
+    note: The Name and Price fields' blue-600 focus ring and border (focus:ring-blue-600 focus:border-blue-600), which Flowbite writes as primary-600 because this theme has no primary color, and the darker dark mode fill and border (dark:bg-gray-600 dark:border-gray-500) on all four controls are passed as classes.
   - id: modal-radio-example
     title: Modal with radio inputs
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/modal/radio_cards
+    note: The radio is a hidden Form::Radio. Each card is its label in plain Tailwind, a sibling of the radio for the peer classes, which a field's label can't be. The arrow is 24px with -me-1 (w-6 h-6 -me-1), not Flowbite's 16px, because at 16px Gustwave's arrow draws about a third smaller than Flowbite's.
   - id: modal-timeline-example
     title: Modal with timeline
     status: previewed
