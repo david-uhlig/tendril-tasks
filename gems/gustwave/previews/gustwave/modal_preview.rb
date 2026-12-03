@@ -28,6 +28,16 @@ module Gustwave
       render_with_template
     end
 
+    # A product form with a grid of fields, a select, a textarea and a submit button with an icon.
+    def crud
+      render_with_template
+    end
+
+    # Radio buttons drawn as cards, each one's label a sibling of its hidden radio.
+    def radio_cards
+      render_with_template
+    end
+
     def with_timeline
       render_with_template
     end

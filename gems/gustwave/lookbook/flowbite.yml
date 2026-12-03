@@ -154,9 +154,9 @@ pages:
     preview: gustwave/banner/marketing
   - id: newsletter-sticky-banner-example
     title: Newsletter sign-up banner
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/banner/newsletter
+    note: The email input's white fill, dark fill and dark border (bg-white, dark:bg-gray-600, dark:border-gray-500) and its md width and margins (md:w-64 mb-2 md:mb-0 md:me-4) are passed as classes.
   - id: informational-sticky-banner-example
     title: Informational banner
     status: previewed
@@ -325,8 +325,9 @@ pages:
     preview: gustwave/card/user_profile
   - id: card-form-inputs-example
     title: Card with form inputs
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/card/sign_in_form
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring. The inputs' darker dark:bg-gray-600 and dark:border-gray-500 are passed as classes too.
   - id: card-ecommerce-example
     title: E-commerce card
     status: previewed
@@ -573,12 +574,12 @@ pages:
     status: composable
   - id: drawer-contact-example
     title: Contact form
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/drawer/contact_form
   - id: drawer-form-example
     title: Form elements
     status: partial
-    needs: form
+    needs: datepicker
   - id: drawer-placement-left-example
     title: Placement > Left drawer
     status: previewed
@@ -641,38 +642,46 @@ pages:
   - id: dropdown-checkbox-example
     title: Dropdown with checkbox
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
   - id: dropdown-checkbox-bg-hover-example
     title: Dropdown with checkbox > Background hover
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
   - id: dropdown-checkbox-helper-example
     title: Dropdown with checkbox > Helper text
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
   - id: dropdown-radio-example
     title: Dropdown with radio
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: dropdown-radio-bg-hover-example
     title: Dropdown with radio > Background hover
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: dropdown-radio-helper-example
     title: Dropdown with radio > Helper text
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: dropdown-toggle-example
     title: Dropdown with toggle switch
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a toggle. Form::Toggle renders the toggle itself.
   - id: dropdown-scroll-example
     title: Dropdown with scrolling
     status: composable
   - id: dropdown-search-example
     title: Dropdown with search
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox, and for a search input in the menu.
   - id: dropdown-menu-icon-example
     title: Menu icon
     status: composable
@@ -733,40 +742,48 @@ pages:
   components/forms:
   - id: default-form-example
     title: Default form
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/field/login
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: form-floating-label-example
     title: Floating labels
     status: blocked
-    needs: form
+    needs: floating-label
   - id: form-sizes-example
     title: Input Sizes
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/sizes
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-disabled-example
     title: Disabled inputs
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/disabled
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-shadow-example
     title: Shadow inputs
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/field/login_shadow
+    note: The terms checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring. The inputs' shadow-xs and dark:shadow-xs-light classes are passed as classes too.
   - id: form-helper-text-example
     title: Helper text
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/helper_text
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-input-icon-example
     title: Input element with icon
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/group
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-input-addon-example
     title: Input element with addon
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/group
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-validation-example
     title: Form validation
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/validation
+    note: The preview is the input field page's example, which fills the width where this one is a max-w-sm form.
   - id: form-textarea-example
     title: Textarea
     status: previewed
@@ -779,12 +796,12 @@ pages:
     title: Checkbox
     status: previewed
     preview: gustwave/form/checkbox/fieldset
-    note: This example's own classes, the dark focus ring offset, the helper text's dark color and the disabled checkbox's lighter look, are passed as classes. The disabled checkbox keeps text-blue-600, which only shows on a checked box.
+    note: This example's dark focus ring offset is passed as a class. The helper text keeps InlineField's dark:text-gray-300, where this example uses dark:text-gray-400. The disabled checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: form-radio-example
     title: Radio buttons
     status: previewed
     preview: gustwave/form/radio/fieldset
-    note: This example's own classes, the focus ring, the dark focus background, the block labels, and the disabled radio's lighter border and label, are passed as classes. Its radios have no text color and no ring offset, but they keep Form::Radio's blue and ring offset, which only show on a checked radio or around the focus ring.
+    note: The block labels and the disabled radio's lighter label (text-gray-300 dark:text-gray-700) are passed as classes. The radios keep Form::Radio's look, a blue-500 focus ring without a dark focus background, where this example uses a blue-300 ring and dark:focus:bg-blue-600, and the disabled radio keeps border-gray-300 where this example uses border-gray-200.
   - id: form-file-input-example
     title: File upload
     status: previewed
@@ -868,16 +885,14 @@ pages:
     preview: gustwave/jumbotron/featured_video
   - id: form-jumbotron-example
     title: Authentication form
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/jumbotron/authentication_form
-    note: Form fields are plain Tailwind markup until Gustwave has form components.
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: gradient-jumbotron-example
     title: Gradient background
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/jumbotron/gradient_background
-    note: Form fields are plain Tailwind markup until Gustwave has form components.
+    note: The input's white and dark fills (bg-white, dark:bg-gray-800), dark border (dark:border-gray-700) and text-sm are passed as classes. In dark mode the gradient overlay differs, because Flowbite's section isn't positioned, so its overlay covers the page, where the preview keeps it inside the section.
   - id: cards-jumbotron-example
     title: Jumbotron with cards
     status: previewed
@@ -964,17 +979,19 @@ pages:
     preview: gustwave/modal/popup
   - id: modal-form-example
     title: Form element
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/modal/with_form
+    note: The inputs' darker dark mode fill and border (dark:bg-gray-600 dark:border-gray-500) are passed as classes. The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: modal-crud-example
     title: Modal with CRUD
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/modal/crud
+    note: The Name and Price fields' blue-600 focus ring and border (focus:ring-blue-600 focus:border-blue-600), which Flowbite writes as primary-600 because this theme has no primary color, and the darker dark mode fill and border (dark:bg-gray-600 dark:border-gray-500) on all four controls are passed as classes.
   - id: modal-radio-example
     title: Modal with radio inputs
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/modal/radio_cards
+    note: The radio is a hidden Form::Radio. Each card is its label in plain Tailwind, a sibling of the radio for the peer classes, which a field's label can't be. The arrow is 24px with -me-1 (w-6 h-6 -me-1), not Flowbite's 16px, because at 16px Gustwave's arrow draws about a third smaller than Flowbite's.
   - id: modal-timeline-example
     title: Modal with timeline
     status: previewed
@@ -1098,8 +1115,9 @@ pages:
     status: composable
   - id: popover-password-example
     title: Password strength
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/popover/password_strength
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: popover-placement-example
     title: Placement
     status: previewed
@@ -1626,7 +1644,7 @@ pages:
   - id: checkbox-dropdown-example
     title: Checkbox dropdown
     status: blocked
-    needs: checkbox
+    needs: dropdown-item
     note: Waits for a dropdown menu item that holds a checkbox, and for a search input in the menu. Form::Checkbox renders the checkbox itself.
   - id: checkbox-inline-example
     title: Inline layout
@@ -1667,30 +1685,29 @@ pages:
   - id: default-floating-label-example
     title: Floating label example
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-disabled-example
     title: Disabled state
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-validation-example
     title: Validation
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-sizes-example
     title: Sizes
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-helper-example
     title: Helper text
     status: blocked
-    needs: form
+    needs: floating-label
   forms/input-field:
   - id: default-input-field-example
     title: Input fields
-    status: partial
-    needs: checkbox
+    status: previewed
     preview: gustwave/form/input/default
-    note: The terms checkbox is a Form::Checkbox with the look of Flowbite's checkbox page. This example draws it differently, with bg-gray-50, a focus:ring-3 focus:ring-blue-300 ring and no text-blue-600, a look Form::Checkbox has no option for.
+    note: The terms checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: input-field-sizes-example
     title: Input sizes
     status: previewed
@@ -1737,15 +1754,18 @@ pages:
   - id: control-number-input
     title: Control buttons
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-icon-number-input
     title: Control buttons with icon
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-icon-number-input-5
     title: Counter input
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-number-input-6
     title: Currency input
     status: previewed
@@ -1754,11 +1774,12 @@ pages:
   - id: zip-code-number-input-7
     title: Credit card input
     status: blocked
-    needs: form
+    needs: datepicker
   - id: zip-code-number-input-8
     title: Pin code input
     status: blocked
-    needs: form
+    needs: pin-input
+    note: Waits for code fields that move focus to the next field as you type.
   - id: zip-code-number-input-9
     title: Number input with slider
     status: previewed
@@ -1772,11 +1793,13 @@ pages:
   - id: control-icon-number-input-11
     title: Advanced control buttons
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-number-min-max-input
     title: Min and max values
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   forms/phone-input:
   - id: default-phone-number-input
     title: Default phone input
@@ -1790,7 +1813,7 @@ pages:
   - id: floating-label-phone-example
     title: Floating label input
     status: blocked
-    needs: form
+    needs: floating-label
   - id: phone-verification-number-input
     title: Verification code input
     status: previewed
@@ -1845,7 +1868,7 @@ pages:
   - id: radio-dropdown-example
     title: Radio in dropdown
     status: blocked
-    needs: form
+    needs: dropdown-item
     note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: radio-inline-example
     title: Inline layout
@@ -1961,7 +1984,8 @@ pages:
   - id: timepicker-default-example
     title: Default timepicker
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   - id: timepicker-input-group-example
     title: Timepicker with icon
     status: previewed
@@ -1980,27 +2004,31 @@ pages:
   - id: timepicker-range-selector-example
     title: Timepicker range selector
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   - id: timepicker-range-selector-dropdown-example
     title: Timerange with dropdown
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   - id: timepicker-range-selector-dropdown-example-6
     title: Timerange picker with toggle
     status: blocked
-    needs: form
+    needs: collapse
+    note: Waits for a collapse that shows the time fields.
   - id: timepicker-inline-example
     title: Inline timepicker buttons
     status: blocked
-    needs: form
+    needs: datepicker
   - id: timepicker-modal-example
     title: Modal with timepicker
     status: blocked
-    needs: form
+    needs: datepicker
   - id: timepicker-drawer-example
     title: Drawer with timepicker
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   forms/toggle:
   - id: default-toggle-example
     title: Toggle example

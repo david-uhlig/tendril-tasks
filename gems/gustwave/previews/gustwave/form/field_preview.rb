@@ -32,6 +32,16 @@ module Gustwave
       def custom_control
         render_with_template
       end
+
+      # A sign-in form with an email and a password, a Remember me checkbox and a submit button.
+      def login
+        render_with_template
+      end
+
+      # The sign-up form with shadowed inputs: email, password and repeat password, and a terms checkbox.
+      def login_shadow
+        render_with_template
+      end
     end
   end
 end

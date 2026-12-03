@@ -73,5 +73,10 @@ module Gustwave
     def ecommerce
       render_with_template
     end
+
+    # A sign-in form with an email, a password, a remember me checkbox and a link to register.
+    def sign_in_form
+      render_with_template
+    end
   end
 end

@@ -22,5 +22,10 @@ module Gustwave
     def custom_close_button
       render_with_template
     end
+
+    # A contact form with an email, a subject and a message, and the contact details below.
+    def contact_form
+      render_with_template
+    end
   end
 end
