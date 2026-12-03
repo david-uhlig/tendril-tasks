@@ -2,12 +2,21 @@
 status: alpha
 constructor:
 - 'menu_id: (optional)'
+- 'mega_menu_id: (optional)'
+- 'collapse: (optional)'
 - 'sticky: (optional)'
 - 'solid: (optional)'
 - 'container_options: (optional)'
 - 'menu_options: (optional)'
+- 'list_options: (optional)'
+- 'mega_menu_container_options: (optional)'
 - "**options"
 options:
+  collapse:
+    default: md
+    values:
+    - md
+    - always
   solid:
     default: 'false'
   sticky:
@@ -17,6 +26,10 @@ parts:
 - brand
 - container
 - list
+- mega_menu
+- mega_menu_chevron
+- mega_menu_container
+- mega_menu_toggle
 - menu
 - toggle
 slots:
@@ -29,6 +42,9 @@ slots:
     types:
     - generic
     - link
+    - mega_menu_toggle
+  mega_menu:
+    many: false
   menu_header:
     many: false
 methods:
@@ -38,6 +54,9 @@ methods:
 - brand?
 - items
 - items?
+- mega_menu
+- mega_menu?
+- mega_menu_id
 - menu_header
 - menu_header?
 - menu_id
@@ -51,7 +70,11 @@ methods:
 - with_item_generic_content
 - with_item_link
 - with_item_link_content
+- with_item_mega_menu_toggle
+- with_item_mega_menu_toggle_content
 - with_items
+- with_mega_menu
+- with_mega_menu_content
 - with_menu_header
 - with_menu_header_content
 slot_builders:
@@ -59,4 +82,6 @@ slot_builders:
 - build_slot_brand
 - build_slot_item_generic
 - build_slot_item_link
+- build_slot_item_mega_menu_toggle
+- build_slot_mega_menu
 - build_slot_menu_header

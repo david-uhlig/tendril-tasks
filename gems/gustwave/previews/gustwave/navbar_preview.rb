@@ -36,6 +36,17 @@ module Gustwave
       render_with_template
     end
 
+    # A mega menu: a dropdown whose menu holds columns of links in a grid. The
+    # list has no box, so each row in the collapsed menu has a bottom border.
+    def with_mega_menu_dropdown
+      render_with_template
+    end
+
+    # A mega menu with an icon before each link.
+    def with_mega_menu_dropdown_icons
+      render_with_template
+    end
+
     # A second row of links below the navbar.
     def with_submenu
       render_with_template
@@ -55,6 +66,34 @@ module Gustwave
     # in the actions opens the menu, where the field sits in the menu header above
     # the links.
     def with_search
+      render_with_template
+    end
+
+    # The menu stays collapsed behind the hamburger toggle on every screen.
+    def hamburger
+      render_with_template
+    end
+
+    # A button among the links opens a full-width panel below the navbar,
+    # with links in two columns. The panel starts closed.
+    def with_mega_menu
+      render_with_template
+    end
+
+    # A full-width panel with links in three columns. The menu's links are
+    # rows with dividers on small screens, styled by the caller.
+    def with_full_width_mega_menu
+      render_with_template
+    end
+
+    # A full-width panel with two columns of links and a call to action.
+    def with_mega_menu_cta
+      render_with_template
+    end
+
+    # A full-width panel with two columns of links and a call to action on a
+    # background image.
+    def with_mega_menu_image
       render_with_template
     end
   end

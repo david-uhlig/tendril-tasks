@@ -8,3 +8,5 @@ constructor:
 options:
   active:
     default: 'false'
+methods:
+- apply_slot_context

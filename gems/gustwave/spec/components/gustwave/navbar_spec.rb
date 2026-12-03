@@ -222,6 +222,105 @@ RSpec.describe Gustwave::Navbar, type: :component do
     end
   end
 
+  context "with collapse: :always" do
+    before(:each) do
+      render_inline(described_class.new(collapse: :always, menu_id: "menu")) do |navbar|
+        navbar.with_item_link("Home", href: "/", active: true)
+        navbar.with_item_link("About", href: "/about")
+        navbar.with_item_mega_menu_toggle("Company")
+      end
+    end
+
+    it "keeps the menu collapsed on wide screens" do
+      classes = page.find("div#menu", visible: :all)[:class].split
+      expect(classes).to include("hidden")
+      expect(classes).not_to include(a_string_starting_with("md:"))
+    end
+
+    it "renders the list without the classes of a row" do
+      expect(page.find("ul", visible: :all)[:class].split).not_to include(a_string_starting_with("md:"))
+    end
+
+    it "shows the toggle on wide screens, also without actions" do
+      expect(rendered_content).to have_selector("button[data-collapse-toggle='menu']")
+      expect(rendered_content).not_to have_selector("button[data-collapse-toggle='menu'].md\\:hidden")
+      expect(rendered_content).not_to have_selector("div.md\\:hidden > button[data-collapse-toggle='menu']")
+    end
+
+    it "passes the collapse to its links" do
+      expect(page.all("a", visible: :all).flat_map { _1[:class].split }).not_to include(a_string_starting_with("md:"))
+      expect(rendered_content).to have_selector("a[href='/about'].dark\\:text-gray-400", visible: :all)
+    end
+
+    it "renders the mega menu toggle without the classes of a row" do
+      toggle = page.find("button[aria-controls]:not([data-collapse-toggle='menu'])", visible: :all)
+      expect(toggle[:class].split).not_to include(a_string_starting_with("md:"))
+    end
+  end
+
+  context "with collapse: :always and solid" do
+    it "keeps the list's background on wide screens" do
+      render_inline(described_class.new(collapse: :always, solid: true)) { |navbar| navbar.with_item_link("Home", href: "/") }
+      expect(rendered_content).to have_selector("ul.p-0.border-0.bg-gray-50", visible: :all)
+      expect(rendered_content).not_to have_selector("ul.md\\:bg-transparent", visible: :all)
+    end
+  end
+
+  context "with a mega menu" do
+    before(:each) do
+      render_inline(described_class.new(mega_menu_id: "mega")) do |navbar|
+        navbar.with_item_link("Home", href: "/")
+        navbar.with_item_mega_menu_toggle("Company")
+        navbar.with_mega_menu { '<ul id="columns"><li>Online Stores</li></ul>'.html_safe }
+      end
+    end
+
+    it "renders the panel after the container, inside the nav" do
+      expect(rendered_content).to have_selector("nav > div.max-w-screen-xl + div#mega.hidden ul#columns", visible: :all)
+    end
+
+    it "wraps the block in a container that lines it up with the navbar" do
+      expect(rendered_content).to have_selector("div#mega > div.max-w-screen-xl.mx-auto > ul#columns", visible: :all)
+    end
+
+    it "wires the toggle item to the panel" do
+      expect(rendered_content).to have_selector("li > button[type='button'][data-collapse-toggle='mega'][aria-controls='mega'][aria-expanded='false']", text: "Company")
+    end
+
+    it "draws a chevron after the toggle's text, hidden from screen readers" do
+      expect(rendered_content).to have_selector("button[data-collapse-toggle='mega'] svg.h-2\\.5.w-2\\.5[aria-hidden='true']")
+    end
+  end
+
+  describe "mega_menu_id" do
+    it "generates an id starting with navbar-mega-menu-" do
+      navbar = described_class.new
+      render_inline(navbar) do |nav|
+        nav.with_item_mega_menu_toggle("Company")
+        nav.with_mega_menu { "Panel" }
+      end
+      expect(navbar.mega_menu_id).to start_with("navbar-mega-menu-")
+      expect(rendered_content).to have_selector("div[id='#{navbar.mega_menu_id}']", visible: :all)
+      expect(rendered_content).to have_selector("button[data-collapse-toggle='#{navbar.mega_menu_id}']")
+    end
+
+    it "renders no panel without the mega menu slot" do
+      navbar = described_class.new(mega_menu_id: "mega")
+      render_inline(navbar) { |nav| nav.with_item_link("Home", href: "/") }
+      expect(rendered_content).not_to have_selector("#mega", visible: :all)
+    end
+  end
+
+  describe "mega_menu_container_options" do
+    it "lets its classes win conflicts with the defaults" do
+      render_inline(described_class.new(mega_menu_container_options: { class: "grid sm:grid-cols-2 px-2" })) do |navbar|
+        navbar.with_mega_menu { "Panel" }
+      end
+      expect(rendered_content).to have_selector("div.grid.sm\\:grid-cols-2.px-2", visible: :all)
+      expect(rendered_content).not_to have_selector("div.px-4", visible: :all)
+    end
+  end
+
   describe "menu_options" do
     it "lets its classes win conflicts with the defaults" do
       render_inline(described_class.new(menu_id: "menu", menu_options: { class: "md:ms-auto md:me-8" })) do |navbar|
@@ -236,6 +335,18 @@ RSpec.describe Gustwave::Navbar, type: :component do
       end
       expect(rendered_content).to have_selector("div[id='menu']")
       expect(rendered_content).not_to have_selector("div[id='other']")
+    end
+  end
+
+  describe "list_options" do
+    it "lets its classes win conflicts with the defaults" do
+      render_inline(described_class.new(list_options: { class: "p-0 border-0 bg-transparent" })) do |navbar|
+        navbar.with_item_link("Home", href: "/")
+      end
+      expect(rendered_content).to have_selector("ul.p-0.border-0.bg-transparent")
+      expect(rendered_content).not_to have_selector("ul.p-4")
+      expect(rendered_content).not_to have_selector("ul.border")
+      expect(rendered_content).not_to have_selector("ul.bg-gray-50")
     end
   end
 end
