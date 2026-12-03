@@ -1964,16 +1964,19 @@ pages:
     needs: form
   - id: timepicker-input-group-example
     title: Timepicker with icon
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/time
+    note: The time input's shrink-0, min-w-max and leading-none are passed as classes. The clock reaches past the 8.5rem box, as in Flowbite. The clock's centre is 2px left of Flowbite's, and its artwork is checked by eye.
   - id: timepicker-dropdown-example
     title: Timepicker with dropdown
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/time_duration
+    note: The time input's shrink-0, min-w-max and leading-none are passed as classes.
   - id: timepicker-select-example
     title: Timepicker with select
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/time_zone
+    note: The select's square start corners and light start border (rounded-none rounded-e-lg border-s-0) are passed as classes, and so are the input's shrink-0 and leading-none. The corners join. The select is 30px wider than Flowbite's, because Gustwave's select keeps its 2.5rem chevron room (pe-10) and Flowbite's example doesn't have it.
   - id: timepicker-range-selector-example
     title: Timepicker range selector
     status: blocked

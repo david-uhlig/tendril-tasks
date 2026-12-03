@@ -89,6 +89,21 @@ module Gustwave
       def phone_auth
         render_with_template
       end
+
+      # A time input with a clock icon at its end, as the timepicker with an icon.
+      def time
+        render_with_template
+      end
+
+      # A time input with a "Duration" dropdown at its end, whose menu lists three durations.
+      def time_duration
+        render_with_template
+      end
+
+      # A time input with a time zone select at its end. The select's start corners are square and its divider is a class.
+      def time_zone
+        render_with_template
+      end
     end
   end
 end
