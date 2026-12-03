@@ -1,0 +1,67 @@
+<%
+  flag = lambda do |children|
+    tag.svg("aria-hidden": true, class: "h-3 w-4 me-2", viewBox: "0 0 512 512", preserveAspectRatio: "none") { safe_join(children) }
+  end
+  bands = ->(colors) { colors.each_with_index.map { |color, i| tag.path(d: "M0 #{i * 512 / colors.size}h512v#{512 / colors.size + 1}H0z", fill: color) } }
+  flags = {
+    "United States" => flag.call([
+      tag.path(d: "M0 0h512v512H0z", fill: "#fff"),
+      tag.path(d: "M0 0h512v40H0zM0 80h512v40H0zM0 160h512v40H0zM0 240h512v40H0zM0 320h512v40H0zM0 400h512v40H0zM0 480h512v32H0z", fill: "#bd3d44"),
+      tag.path(d: "M0 0h256v280H0z", fill: "#192f5d")
+    ]),
+    "United Kingdom" => flag.call([
+      tag.path(d: "M0 0h512v512H0z", fill: "#012169"),
+      tag.path(d: "M0 0L512 512M512 0L0 512", stroke: "#fff", "stroke-width": 100),
+      tag.path(d: "M0 0L512 512M512 0L0 512", stroke: "#c8102e", "stroke-width": 34),
+      tag.path(d: "M256 0v512M0 256h512", stroke: "#fff", "stroke-width": 170),
+      tag.path(d: "M256 0v512M0 256h512", stroke: "#c8102e", "stroke-width": 100)
+    ]),
+    "Australia" => flag.call([
+      tag.path(d: "M0 0h512v512H0z", fill: "#012169"),
+      tag.path(d: "M0 0L256 256M256 0L0 256", stroke: "#fff", "stroke-width": 50),
+      tag.path(d: "M128 0v256M0 128h256", stroke: "#fff", "stroke-width": 80),
+      tag.path(d: "M128 0v256M0 128h256", stroke: "#c8102e", "stroke-width": 40),
+      tag.circle(cx: 384, cy: 128, r: 36, fill: "#fff"),
+      tag.circle(cx: 384, cy: 384, r: 36, fill: "#fff"),
+      tag.circle(cx: 256, cy: 320, r: 36, fill: "#fff"),
+      tag.circle(cx: 448, cy: 256, r: 36, fill: "#fff")
+    ]),
+    "Germany" => flag.call(bands.call(%w[#000 #d00 #ffce00])),
+    "France" => flag.call([
+      tag.path(d: "M0 0h171v512H0z", fill: "#0055a4"),
+      tag.path(d: "M171 0h170v512H171z", fill: "#fff"),
+      tag.path(d: "M341 0h171v512H341z", fill: "#ef4135")
+    ])
+  }
+  countries = [
+    [ "United States", "+1" ],
+    [ "United Kingdom", "+44" ],
+    [ "Australia", "+61" ],
+    [ "Germany", "+49" ],
+    [ "France", "+33" ]
+  ]
+%>
+
+<form class="max-w-sm mx-auto">
+  <%= render Gustwave::Form::Field.new do |field| %>
+    <% field.with_label("Phone number:", for: "phone-input", class: "sr-only") %>
+
+    <% field.with_control_input_group do |group| %>
+      <% group.with_leading_addon_dropdown(safe_join([ flags["United States"], "+1" ]), menu_id: "dropdown-phone") do |dropdown| %>
+        <% dropdown.with_menu_list do |menu| %>
+          <% countries.each do |name, code| %>
+            <% menu.with_item_link(tag: :button, href: nil, class: "inline-flex w-full") { safe_join([ flags[name], "#{name} (#{code})" ]) } %>
+          <% end %>
+        <% end %>
+      <% end %>
+
+      <% group.with_control_input(type: :tel, id: "phone-input", pattern: "[0-9]{3}-[0-9]{3}-[0-9]{4}", placeholder: "123-456-7890", required: true) %>
+    <% end %>
+
+    <% field.with_helper_text(id: "helper-text-explanation", class: "mb-4") do %>
+      We will send you an SMS with a verification code.
+    <% end %>
+  <% end %>
+
+  <%= render Gustwave::Buttons::Default.new("Send verification code", type: :submit, class: "w-full me-2 mb-2") %>
+</form>

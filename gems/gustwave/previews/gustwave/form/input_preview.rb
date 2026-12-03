@@ -84,6 +84,11 @@ module Gustwave
       def zip_code
         render_with_template
       end
+
+      # A phone number input with a phone icon, a pattern for the 123-456-7890 format and helper text.
+      def phone
+        render_with_template
+      end
     end
   end
 end

@@ -60,6 +60,35 @@ module Gustwave
       def convert_currency
         render_with_template
       end
+
+      # A phone number input with a country dropdown in front of it, showing a flag and the dial code. The label is
+      # only for screen readers.
+      def phone_country_code
+        render_with_template
+      end
+
+      # A phone number input with a country dropdown in front of it, helper text and a button that sends the
+      # verification code.
+      def phone_verification
+        render_with_template
+      end
+
+      # A select of phone numbers with a copy button at its end. The copy button shows a tooltip, which says Copied!
+      # after the copy.
+      def phone_select
+        render_with_template
+      end
+
+      # A phone number input with a country dropdown in front and a verification option dropdown behind it.
+      def phone_verification_advanced
+        render_with_template
+      end
+
+      # A sign-up form with a phone number input in a country dropdown, a password field, a checkbox that accepts the
+      # terms and a submit button.
+      def phone_auth
+        render_with_template
+      end
     end
   end
 end

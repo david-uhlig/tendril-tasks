@@ -1780,32 +1780,36 @@ pages:
   forms/phone-input:
   - id: default-phone-number-input
     title: Default phone input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/phone
   - id: phone-code-number-input
     title: Phone input country code
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_country_code
+    note: The menu lists five countries, where Flowbite's repeats Germany. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   - id: floating-label-phone-example
     title: Floating label input
     status: blocked
     needs: form
   - id: phone-verification-number-input
     title: Verification code input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_verification
+    note: The menu lists five countries, where Flowbite's repeats Germany. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   - id: phone-select-number-input
     title: Phone number select
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_select
   - id: phone-auth-number-input
     title: Authentication form
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_auth
+    note: The terms checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   - id: phone-code-alt-number-input
     title: Advanced phone verification
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_verification_advanced
+    note: The menu lists five countries, where Flowbite's repeats Germany. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   forms/radio:
   - id: default-radio-example
     title: Radio example
