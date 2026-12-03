@@ -325,8 +325,9 @@ pages:
     preview: gustwave/card/user_profile
   - id: card-form-inputs-example
     title: Card with form inputs
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/card/sign_in_form
+    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes. The inputs' darker dark:bg-gray-600 and dark:border-gray-500 are passed as classes too.
   - id: card-ecommerce-example
     title: E-commerce card
     status: previewed
@@ -573,8 +574,8 @@ pages:
     status: composable
   - id: drawer-contact-example
     title: Contact form
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/drawer/contact_form
   - id: drawer-form-example
     title: Form elements
     status: partial
@@ -1112,8 +1113,9 @@ pages:
     status: composable
   - id: popover-password-example
     title: Password strength
-    status: partial
-    needs: form
+    status: previewed
+    preview: gustwave/popover/password_strength
+    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
   - id: popover-placement-example
     title: Placement
     status: previewed

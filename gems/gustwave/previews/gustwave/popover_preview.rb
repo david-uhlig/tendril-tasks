@@ -33,5 +33,8 @@ module Gustwave
 
     # Leaves out the arrow.
     def no_arrow; end
+
+    # A sign-up form whose password shows a strength bar and a checklist on focus or hover.
+    def password_strength; end
   end
 end
