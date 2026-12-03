@@ -12,6 +12,9 @@ module Gustwave
     # Longer help text, opened from an icon next to a label.
     def description; end
 
+    # A progress bar with details, opened from a button.
+    def progress; end
+
     # Spread +trigger_options+ into the triggering element.
     # @param placement select { choices: [auto, auto-start, auto-end, top, top-start, top-end, bottom, bottom-start, bottom-end, right, right-start, right-end, left, left-start, left-end] }
     # @param trigger_event select { choices: [hover, click] }
