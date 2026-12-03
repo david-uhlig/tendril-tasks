@@ -1,30 +1,25 @@
-<%
-  us_flag = tag.svg("aria-hidden": true, class: "h-3 me-2", viewBox: "0 0 15 12") do
-    safe_join([
-      tag.rect(x: 0.5, width: 14, height: 12, rx: 2, fill: "#fff"),
-      tag.path(d: "M0.5 0.4H14.5M0.5 2H14.5M0.5 3.6H14.5M0.5 5.2H14.5M0.5 6.8H14.5M0.5 8.4H14.5M0.5 10H14.5M0.5 11.6H14.5", stroke: "#D02F44", "stroke-width": 0.8),
-      tag.rect(x: 0.5, width: 6, height: 5.6, fill: "#46467F")
-    ])
-  end
-  flag = lambda do |colors, round|
-    tag.svg("aria-hidden": true, class: "h-3.5 w-3.5 me-2 #{'rounded-full' if round}", viewBox: "0 0 512 512") do
-      safe_join(colors.each_with_index.map { |color, i| tag.path(d: "M0 #{i * 512 / colors.size}h512v#{512 / colors.size + 1}H0z", fill: color) })
-    end
-  end
-  currencies = [
-    [ "USD", us_flag ],
-    [ "EUR", flag.call(%w[#043CAE], false) ],
-    [ "CAD", flag.call(%w[#FF3131 #fff #FF3131], false) ],
-    [ "GBP", flag.call(%w[#0A17A7 #fff #E6273E], false) ]
-  ]
-%>
-
 <form class="max-w-[24rem] mx-auto">
   <%= render Gustwave::Form::InputGroup.new(class: "mb-4") do |group| %>
-    <% group.with_leading_addon_dropdown(tag.span(safe_join([ us_flag, "USD" ]), class: "inline-flex items-center"), menu_id: "dropdown-currency", class: "border-e") do |dropdown| %>
+    <% group.with_leading_addon_dropdown(menu_id: "dropdown-currency", class: "border-e") do |dropdown| %>
+      <% dropdown.with_trigger_component do |trigger| %>
+        <% trigger.with_leading_visual_svg "gustwave/previews/flags/united-states.svg", class: "h-4 w-4 me-2" %> USD
+      <% end %>
+
       <% dropdown.with_menu_list do |menu| %>
-        <% currencies.each do |name, icon| %>
-          <% menu.with_item_link(tag: :button, href: nil, class: "inline-flex w-full") { safe_join([ icon, name ]) } %>
+        <% menu.with_item_link(tag: :button, href: nil, class: "inline-flex w-full") do |item| %>
+          <% item.with_leading_visual_svg "gustwave/previews/flags/united-states.svg", class: "h-4 w-4 me-2" %> USD
+        <% end %>
+
+        <% menu.with_item_link(tag: :button, href: nil, class: "inline-flex w-full") do |item| %>
+          <% item.with_leading_visual_svg "gustwave/previews/flags/european-union.svg", class: "h-4 w-4 me-2" %> EUR
+        <% end %>
+
+        <% menu.with_item_link(tag: :button, href: nil, class: "inline-flex w-full") do |item| %>
+          <% item.with_leading_visual_svg "gustwave/previews/flags/canada.svg", class: "h-4 w-4 me-2" %> CAD
+        <% end %>
+
+        <% menu.with_item_link(tag: :button, href: nil, class: "inline-flex w-full") do |item| %>
+          <% item.with_leading_visual_svg "gustwave/previews/flags/united-kingdom.svg", class: "h-4 w-4 me-2" %> GBP
         <% end %>
       <% end %>
     <% end %>
