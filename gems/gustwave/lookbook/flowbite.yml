@@ -1966,7 +1966,7 @@ pages:
     title: Timepicker with icon
     status: previewed
     preview: gustwave/form/input_group/time
-    note: The time input's shrink-0, min-w-max and leading-none are passed as classes. The clock reaches past the 8.5rem box, as in Flowbite. The clock's centre is 2px left of Flowbite's, and its artwork is checked by eye.
+    note: The time input's shrink-0, min-w-max and leading-none are passed as classes. The clock reaches past the 8.5rem box, as in Flowbite. The clock's centre is 2px left of Flowbite's.
   - id: timepicker-dropdown-example
     title: Timepicker with dropdown
     status: previewed

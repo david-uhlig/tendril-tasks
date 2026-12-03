@@ -55,6 +55,21 @@ module Gustwave
         render_with_template
       end
 
+      # A number input in a field with a label, a placeholder and a required state.
+      def number
+        render_with_template
+      end
+
+      # A ZIP code input with a map pin at its start, a pattern and a required state, and helper text below it.
+      def zip_code
+        render_with_template
+      end
+
+      # A phone number input with a phone icon, a pattern for the 123-456-7890 format and helper text.
+      def phone
+        render_with_template
+      end
+
       # The input's options side by side, for trying out how they combine.
       # @param type select { choices: [text, email, password, number, url, tel, search, date, time, datetime_local, month, week] }
       # @param size select { choices: [sm, md, lg] }
@@ -73,21 +88,6 @@ module Gustwave
           disabled: ActiveModel::Type::Boolean.new.cast(disabled),
           placeholder: placeholder
         })
-      end
-
-      # A number input in a field with a label, a placeholder and a required state.
-      def number
-        render_with_template
-      end
-
-      # A ZIP code input with a map pin at its start, a pattern and a required state, and helper text below it.
-      def zip_code
-        render_with_template
-      end
-
-      # A phone number input with a phone icon, a pattern for the 123-456-7890 format and helper text.
-      def phone
-        render_with_template
       end
     end
   end

@@ -24,23 +24,6 @@ module Gustwave
         render_with_template
       end
 
-      # The input group's options, for trying out how they combine. The addons take the group's size, and the row stays
-      # as high as the taller of control and addons. The icon toggle puts an icon inside the input.
-      # @param size select { choices: [sm, md, lg] }
-      # @param leading select { choices: [none, text, button, dropdown] }
-      # @param trailing select { choices: [none, text, button, dropdown] }
-      # @param control select { choices: [input, select] }
-      # @param icon toggle
-      def playground(size: :md, leading: :text, trailing: :none, control: :input, icon: false)
-        render_with_template(locals: {
-          size: size.to_sym,
-          leading: leading.to_sym,
-          trailing: trailing.to_sym,
-          control: control.to_sym,
-          icon: ActiveModel::Type::Boolean.new.cast(icon)
-        })
-      end
-
       # A leading dropdown with a country flag and calling codes in its menu, and a telephone input with a pattern.
       def phone_code
         render_with_template
@@ -103,6 +86,23 @@ module Gustwave
       # A time input with a time zone select at its end. The select's start corners are square and its divider is a class.
       def time_zone
         render_with_template
+      end
+
+      # The input group's options, for trying out how they combine. The addons take the group's size, and the row stays
+      # as high as the taller of control and addons. The icon toggle puts an icon inside the input.
+      # @param size select { choices: [sm, md, lg] }
+      # @param leading select { choices: [none, text, button, dropdown] }
+      # @param trailing select { choices: [none, text, button, dropdown] }
+      # @param control select { choices: [input, select] }
+      # @param icon toggle
+      def playground(size: :md, leading: :text, trailing: :none, control: :input, icon: false)
+        render_with_template(locals: {
+          size: size.to_sym,
+          leading: leading.to_sym,
+          trailing: trailing.to_sym,
+          control: control.to_sym,
+          icon: ActiveModel::Type::Boolean.new.cast(icon)
+        })
       end
     end
   end
