@@ -24,6 +24,70 @@ module Gustwave
         render_with_template
       end
 
+      # A leading dropdown with a country flag and calling codes in its menu, and a telephone input with a pattern.
+      def phone_code
+        render_with_template
+      end
+
+      # A number input with a wallet icon and a currency dropdown at its end.
+      def currency
+        render_with_template
+      end
+
+      # A number input with a currency dropdown in front of it, above a range slider for a price range.
+      def number_slider
+        render_with_template
+      end
+
+      # Two number inputs with currency dropdowns, a button between them to swap them, and a reset link below.
+      def convert_currency
+        render_with_template
+      end
+
+      # A phone number input with a country dropdown in front of it, showing a flag and the dial code. The label is
+      # only for screen readers.
+      def phone_country_code
+        render_with_template
+      end
+
+      # A phone number input with a country dropdown in front of it, helper text and a button that sends the
+      # verification code.
+      def phone_verification
+        render_with_template
+      end
+
+      # A select of phone numbers with a copy button at its end. The copy button shows a tooltip, which says Copied!
+      # after the copy.
+      def phone_select
+        render_with_template
+      end
+
+      # A phone number input with a country dropdown in front and a verification option dropdown behind it.
+      def phone_verification_advanced
+        render_with_template
+      end
+
+      # A sign-up form with a phone number input in a country dropdown, a password field, a checkbox that accepts the
+      # terms and a submit button.
+      def phone_auth
+        render_with_template
+      end
+
+      # A time input with a clock icon at its end, as the timepicker with an icon.
+      def time
+        render_with_template
+      end
+
+      # A time input with a "Duration" dropdown at its end, whose menu lists three durations.
+      def time_duration
+        render_with_template
+      end
+
+      # A time input with a time zone select at its end. The select's start corners are square and its divider is a class.
+      def time_zone
+        render_with_template
+      end
+
       # The input group's options, for trying out how they combine. The addons take the group's size, and the row stays
       # as high as the taller of control and addons. The icon toggle puts an icon inside the input.
       # @param size select { choices: [sm, md, lg] }

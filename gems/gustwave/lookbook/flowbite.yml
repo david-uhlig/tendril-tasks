@@ -1744,16 +1744,17 @@ pages:
   forms/number-input:
   - id: default-number-input
     title: Default number input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/number
   - id: zip-code-number-input
     title: ZIP code input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/zip_code
   - id: phone-code-number-input
     title: Phone number
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_code
+    note: The menu items are buttons, as in the select dropdown. The dropdown's end border and the input's missing start border are classes.
   - id: control-number-input
     title: Control buttons
     status: blocked
@@ -1771,8 +1772,9 @@ pages:
     note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-number-input-6
     title: Currency input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/currency
+    note: The menu items are buttons. The dropdown's start border and the input's 2px light end divider are classes.
   - id: zip-code-number-input-7
     title: Credit card input
     status: blocked
@@ -1784,12 +1786,14 @@ pages:
     note: Waits for code fields that move focus to the next field as you type.
   - id: zip-code-number-input-9
     title: Number input with slider
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/number_slider
+    note: The example's script that sets the amount from the slider is not carried over, so the amount stays at 1000. The dropdown's end border and the input's 2px light start divider are classes.
   - id: control-number-input-10
     title: Convert currency
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/convert_currency
+    note: The menu items are buttons. The convert button's grey fill and focus ring, the Refresh link's colors and the input's light end divider are classes. The convert icon has stroke-width 3 to match Flowbite's line weight at its size.
   - id: control-icon-number-input-11
     title: Advanced control buttons
     status: blocked
@@ -1803,32 +1807,36 @@ pages:
   forms/phone-input:
   - id: default-phone-number-input
     title: Default phone input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input/phone
   - id: phone-code-number-input
     title: Phone input country code
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_country_code
+    note: The menu lists five countries, where Flowbite's repeats Germany. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   - id: floating-label-phone-example
     title: Floating label input
     status: blocked
     needs: floating-label
   - id: phone-verification-number-input
     title: Verification code input
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_verification
+    note: The menu lists five countries, where Flowbite's repeats Germany. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   - id: phone-select-number-input
     title: Phone number select
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_select
   - id: phone-auth-number-input
     title: Authentication form
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_auth
+    note: The terms checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   - id: phone-code-alt-number-input
     title: Advanced phone verification
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/phone_verification_advanced
+    note: The menu lists five countries, where Flowbite's repeats Germany. The dropdown's chevron sits 6px further from the dial code than in Flowbite's example.
   forms/radio:
   - id: default-radio-example
     title: Radio example
@@ -1984,16 +1992,19 @@ pages:
     note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   - id: timepicker-input-group-example
     title: Timepicker with icon
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/time
+    note: The time input's shrink-0, min-w-max and leading-none are passed as classes. The clock reaches past the 8.5rem box, as in Flowbite. The clock's centre is 2px left of Flowbite's.
   - id: timepicker-dropdown-example
     title: Timepicker with dropdown
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/time_duration
+    note: The time input's shrink-0, min-w-max and leading-none are passed as classes.
   - id: timepicker-select-example
     title: Timepicker with select
-    status: blocked
-    needs: form
+    status: previewed
+    preview: gustwave/form/input_group/time_zone
+    note: The select's square start corners and light start border (rounded-none rounded-e-lg border-s-0) are passed as classes, and so are the input's shrink-0 and leading-none. The corners join. The select is 30px wider than Flowbite's, because Gustwave's select keeps its 2.5rem chevron room (pe-10) and Flowbite's example doesn't have it.
   - id: timepicker-range-selector-example
     title: Timepicker range selector
     status: blocked
