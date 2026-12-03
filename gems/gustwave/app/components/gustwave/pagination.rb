@@ -32,7 +32,9 @@ module Gustwave
   #
   # @status alpha
   class Pagination < Gustwave::Component
-    part :list, "inline-flex -space-x-px"
+    # align-top keeps the list off the text baseline: with icon-only first and last
+    # links there is no text in the flow, and the line box would add descender space.
+    part :list, "inline-flex align-top -space-x-px"
 
     variant :size, default: :sm, values: {
       sm: { list: "text-sm" },
