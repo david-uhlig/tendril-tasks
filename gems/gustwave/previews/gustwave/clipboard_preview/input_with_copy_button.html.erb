@@ -8,27 +8,15 @@
   clipboard.with_icon(:clipboard, class: "w-4.5 h-4.5")
   clipboard.with_copied_icon(:check, class: "w-4.5 h-4.5 text-blue-700 dark:text-blue-500")
   clipboard.with_tooltip
+
+  input = Gustwave::Form::Input.new(id: "npm-install-copy-button", value: "npm install flowbite", disabled: true, readonly: true, class: "col-span-6")
+  input.with_trailing_action_renderable(clipboard)
 %>
 
 <div class="flex justify-center">
   <div class="w-full max-w-[16rem]">
-    <div class="relative">
-      <label for="npm-install-copy-button" class="sr-only">Label</label>
+    <label for="npm-install-copy-button" class="sr-only">Label</label>
 
-      <input
-        id="npm-install-copy-button"
-        type="text"
-        class="
-          col-span-6 bg-gray-50 border border-gray-300 text-gray-500 text-sm rounded-lg focus:ring-blue-500
-          focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400
-          dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500
-        "
-        value="npm install flowbite"
-        disabled
-        readonly
-      >
-
-      <%= render clipboard %>
-    </div>
+    <%= render input %>
   </div>
 </div>
