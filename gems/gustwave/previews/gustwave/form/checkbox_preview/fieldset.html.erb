@@ -19,7 +19,7 @@
 
   <%= render Gustwave::Form::InlineField.new(label: "Remind me before a task is due", class: "mb-4") do |field| %>
     <% field.with_control_checkbox(id: "fieldset-reminder", value: "", class: offset) %>
-    <% field.with_helper_text("One email on the morning of the day before the due date.", class: "dark:text-gray-400") %>
+    <% field.with_helper_text("One email on the morning of the day before the due date.") %>
   <% end %>
 
   <%= render Gustwave::Form::InlineField.new(label: "Sync with the calendar (not available on your plan)") do |field| %>

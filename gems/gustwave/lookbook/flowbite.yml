@@ -796,7 +796,7 @@ pages:
     title: Checkbox
     status: previewed
     preview: gustwave/form/checkbox/fieldset
-    note: This example's own classes, the dark focus ring offset and the helper text's dark color, are passed as classes. The disabled checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
+    note: This example's dark focus ring offset is passed as a class. The helper text keeps InlineField's dark:text-gray-300, where this example uses dark:text-gray-400. The disabled checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: form-radio-example
     title: Radio buttons
     status: previewed
