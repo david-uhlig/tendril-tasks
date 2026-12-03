@@ -1351,10 +1351,9 @@ pages:
     preview: gustwave/stepper/timeline
   - id: form-stepper-example
     title: Stepper with form
-    status: partial
-    needs: form
+    status: previewed
     preview: gustwave/stepper/with_form
-    note: Form fields are plain Tailwind markup until Gustwave has form components.
+    note: The inputs keep Form::Input's blue-500 focus ring and border. This example alone uses blue-600 in light mode.
   components/tables:
   - id: default-table-example
     title: Default table
