@@ -30,7 +30,7 @@ module Gustwave
       render_with_template
     end
 
-    # A progress stepper above a form, with the form fields as plain Tailwind markup.
+    # A progress stepper above a form. Each field is a Gustwave::Form::Field with an input.
     def with_form
       render_with_template
     end
