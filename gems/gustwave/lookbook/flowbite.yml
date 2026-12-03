@@ -578,7 +578,7 @@ pages:
   - id: drawer-form-example
     title: Form elements
     status: partial
-    needs: form
+    needs: datepicker
   - id: drawer-placement-left-example
     title: Placement > Left drawer
     status: previewed
@@ -641,38 +641,46 @@ pages:
   - id: dropdown-checkbox-example
     title: Dropdown with checkbox
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
   - id: dropdown-checkbox-bg-hover-example
     title: Dropdown with checkbox > Background hover
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
   - id: dropdown-checkbox-helper-example
     title: Dropdown with checkbox > Helper text
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
   - id: dropdown-radio-example
     title: Dropdown with radio
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: dropdown-radio-bg-hover-example
     title: Dropdown with radio > Background hover
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: dropdown-radio-helper-example
     title: Dropdown with radio > Helper text
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: dropdown-toggle-example
     title: Dropdown with toggle switch
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a toggle. Form::Toggle renders the toggle itself.
   - id: dropdown-scroll-example
     title: Dropdown with scrolling
     status: composable
   - id: dropdown-search-example
     title: Dropdown with search
     status: partial
-    needs: form
+    needs: dropdown-item
+    note: Waits for a dropdown menu item that holds a checkbox, and for a search input in the menu.
   - id: dropdown-menu-icon-example
     title: Menu icon
     status: composable
@@ -738,7 +746,7 @@ pages:
   - id: form-floating-label-example
     title: Floating labels
     status: blocked
-    needs: form
+    needs: floating-label
   - id: form-sizes-example
     title: Input Sizes
     status: blocked
@@ -1626,7 +1634,7 @@ pages:
   - id: checkbox-dropdown-example
     title: Checkbox dropdown
     status: blocked
-    needs: checkbox
+    needs: dropdown-item
     note: Waits for a dropdown menu item that holds a checkbox, and for a search input in the menu. Form::Checkbox renders the checkbox itself.
   - id: checkbox-inline-example
     title: Inline layout
@@ -1667,23 +1675,23 @@ pages:
   - id: default-floating-label-example
     title: Floating label example
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-disabled-example
     title: Disabled state
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-validation-example
     title: Validation
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-sizes-example
     title: Sizes
     status: blocked
-    needs: form
+    needs: floating-label
   - id: floating-label-helper-example
     title: Helper text
     status: blocked
-    needs: form
+    needs: floating-label
   forms/input-field:
   - id: default-input-field-example
     title: Input fields
@@ -1736,15 +1744,18 @@ pages:
   - id: control-number-input
     title: Control buttons
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-icon-number-input
     title: Control buttons with icon
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-icon-number-input-5
     title: Counter input
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-number-input-6
     title: Currency input
     status: blocked
@@ -1752,11 +1763,12 @@ pages:
   - id: zip-code-number-input-7
     title: Credit card input
     status: blocked
-    needs: form
+    needs: datepicker
   - id: zip-code-number-input-8
     title: Pin code input
     status: blocked
-    needs: form
+    needs: pin-input
+    note: Waits for code fields that move focus to the next field as you type.
   - id: zip-code-number-input-9
     title: Number input with slider
     status: blocked
@@ -1768,11 +1780,13 @@ pages:
   - id: control-icon-number-input-11
     title: Advanced control buttons
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   - id: control-number-min-max-input
     title: Min and max values
     status: blocked
-    needs: form
+    needs: input-counter
+    note: "Waits for Flowbite's input counter: increment and decrement buttons that keep the number between min and max."
   forms/phone-input:
   - id: default-phone-number-input
     title: Default phone input
@@ -1785,7 +1799,7 @@ pages:
   - id: floating-label-phone-example
     title: Floating label input
     status: blocked
-    needs: form
+    needs: floating-label
   - id: phone-verification-number-input
     title: Verification code input
     status: blocked
@@ -1837,7 +1851,7 @@ pages:
   - id: radio-dropdown-example
     title: Radio in dropdown
     status: blocked
-    needs: form
+    needs: dropdown-item
     note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
   - id: radio-inline-example
     title: Inline layout
@@ -1953,7 +1967,8 @@ pages:
   - id: timepicker-default-example
     title: Default timepicker
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   - id: timepicker-input-group-example
     title: Timepicker with icon
     status: blocked
@@ -1969,27 +1984,31 @@ pages:
   - id: timepicker-range-selector-example
     title: Timepicker range selector
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   - id: timepicker-range-selector-dropdown-example
     title: Timerange with dropdown
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   - id: timepicker-range-selector-dropdown-example-6
     title: Timerange picker with toggle
     status: blocked
-    needs: form
+    needs: collapse
+    note: Waits for a collapse that shows the time fields.
   - id: timepicker-inline-example
     title: Inline timepicker buttons
     status: blocked
-    needs: form
+    needs: datepicker
   - id: timepicker-modal-example
     title: Modal with timepicker
     status: blocked
-    needs: form
+    needs: datepicker
   - id: timepicker-drawer-example
     title: Drawer with timepicker
     status: blocked
-    needs: form
+    needs: input-icon
+    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
   forms/toggle:
   - id: default-toggle-example
     title: Toggle example
