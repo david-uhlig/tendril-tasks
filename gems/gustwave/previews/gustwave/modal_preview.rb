@@ -1,4 +1,8 @@
 module Gustwave
+  # A modal is fixed to the viewport and adds no height to the page, so each
+  # frame gets the height Flowbite's docs give the example.
+  #
+  # @display min_height 600px
   class ModalPreview < ViewComponent::Preview
     # @param size select { choices: [sm, md, lg, xl] }
     # @param placement select { choices: [top-left, top-center, top-right, center-left, center, center-right, bottom-left, bottom-center, bottom-right] }
@@ -20,6 +24,7 @@ module Gustwave
       render_with_template
     end
 
+    # @display min_height 500px
     def popup
       render_with_template
     end
@@ -47,14 +52,17 @@ module Gustwave
       render_with_template
     end
 
+    # @display min_height 700px
     def crypto_wallet
       render_with_template
     end
 
+    # @display min_height 900px
     def sizes
       render_with_template
     end
 
+    # @display min_height 800px
     def placement
       render_with_template
     end
