@@ -19,9 +19,9 @@ module Gustwave
       render_with_template
     end
 
-    # A dropdown is not a link, so it goes in a generic item. The dropdown's
-    # trigger is inline text with the classes of an inactive link, so it lines
-    # up with the links next to it, also as a row in the collapsed menu.
+    # A dropdown is an item of its own. Its trigger is inline text with the
+    # look of an inactive link, so it lines up with the links next to it, also
+    # as a row in the collapsed menu.
     def with_dropdown
       render_with_template
     end
@@ -38,11 +38,18 @@ module Gustwave
 
     # A mega menu: a dropdown whose menu holds columns of links in a grid. The
     # list has no box, so each row in the collapsed menu has a bottom border.
+    # The open menu floats and adds no height, so the frame keeps Flowbite's
+    # height for it.
+    #
+    # @display min_height 300px
     def with_mega_menu_dropdown
       render_with_template
     end
 
-    # A mega menu with an icon before each link.
+    # A mega menu with an icon before each link. The frame keeps room for the
+    # open menu, as in +with_mega_menu_dropdown+.
+    #
+    # @display min_height 300px
     def with_mega_menu_dropdown_icons
       render_with_template
     end
