@@ -327,7 +327,7 @@ pages:
     title: Card with form inputs
     status: previewed
     preview: gustwave/card/sign_in_form
-    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes. The inputs' darker dark:bg-gray-600 and dark:border-gray-500 are passed as classes too.
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring. The inputs' darker dark:bg-gray-600 and dark:border-gray-500 are passed as classes too.
   - id: card-ecommerce-example
     title: E-commerce card
     status: previewed
@@ -744,7 +744,7 @@ pages:
     title: Default form
     status: previewed
     preview: gustwave/form/field/login
-    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: form-floating-label-example
     title: Floating labels
     status: blocked
@@ -763,7 +763,7 @@ pages:
     title: Shadow inputs
     status: previewed
     preview: gustwave/form/field/login_shadow
-    note: The terms checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes. The inputs' shadow-xs and dark:shadow-xs-light classes are passed as classes too.
+    note: The terms checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring. The inputs' shadow-xs and dark:shadow-xs-light classes are passed as classes too.
   - id: form-helper-text-example
     title: Helper text
     status: previewed
@@ -887,7 +887,7 @@ pages:
     title: Authentication form
     status: previewed
     preview: gustwave/jumbotron/authentication_form
-    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: gradient-jumbotron-example
     title: Gradient background
     status: previewed
@@ -981,7 +981,7 @@ pages:
     title: Form element
     status: previewed
     preview: gustwave/modal/with_form
-    note: The inputs' darker dark mode fill and border (dark:bg-gray-600 dark:border-gray-500) are passed as classes. The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
+    note: The inputs' darker dark mode fill and border (dark:bg-gray-600 dark:border-gray-500) are passed as classes. The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: modal-crud-example
     title: Modal with CRUD
     status: previewed
@@ -1117,7 +1117,7 @@ pages:
     title: Password strength
     status: previewed
     preview: gustwave/popover/password_strength
-    note: The Remember me checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
+    note: The Remember me checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: popover-placement-example
     title: Placement
     status: previewed
@@ -1707,7 +1707,7 @@ pages:
     title: Input fields
     status: previewed
     preview: gustwave/form/input/default
-    note: The terms checkbox's lighter fill and wider, paler focus ring (bg-gray-50, focus:ring-3 focus:ring-blue-300) are passed as classes.
+    note: The terms checkbox keeps Form::Checkbox's look, bg-gray-100 and a 2px blue-500 focus ring, where this example draws it with bg-gray-50 and a 3px blue-300 ring.
   - id: input-field-sizes-example
     title: Input sizes
     status: previewed

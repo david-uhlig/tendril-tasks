@@ -19,7 +19,7 @@
 
       <div class="flex justify-between">
         <%= render Gustwave::Form::InlineField.new(label: "Remember me") do |field| %>
-          <% field.with_control_checkbox(id: "remember", value: "", required: true, class: "bg-gray-50 focus:ring-3 focus:ring-blue-300") %>
+          <% field.with_control_checkbox(id: "remember", value: "", required: true) %>
         <% end %>
 
         <%= render Gustwave::Link.new("Lost password?", href: "#", class: "text-sm text-blue-700 dark:text-blue-500") %>
