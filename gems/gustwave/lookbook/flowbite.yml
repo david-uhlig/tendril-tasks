@@ -1116,7 +1116,9 @@ pages:
     preview: gustwave/popover/description
   - id: popover-description-example-5
     title: Progress popover
-    status: composable
+    status: previewed
+    preview: gustwave/popover/progress
+    note: The bar keeps Progress's red, which turns red-500 in dark mode, where this example keeps bg-red-600.
   - id: popover-password-example
     title: Password strength
     status: previewed
