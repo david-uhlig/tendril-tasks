@@ -801,7 +801,7 @@ pages:
     title: Radio buttons
     status: previewed
     preview: gustwave/form/radio/fieldset
-    note: This example's own classes, the focus ring, the dark focus background, the block labels, and the disabled radio's lighter border and label, are passed as classes. Its radios have no text color and no ring offset, but they keep Form::Radio's blue and ring offset, which only show on a checked radio or around the focus ring.
+    note: The block labels and the disabled radio's lighter label (text-gray-300 dark:text-gray-700) are passed as classes. The radios keep Form::Radio's look, a blue-500 focus ring without a dark focus background, where this example uses a blue-300 ring and dark:focus:bg-blue-600, and the disabled radio keeps border-gray-300 where this example uses border-gray-200.
   - id: form-file-input-example
     title: File upload
     status: previewed
