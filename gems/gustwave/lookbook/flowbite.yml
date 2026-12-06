@@ -631,10 +631,12 @@ pages:
     preview: gustwave/dropdown/opens_on_hover
   - id: dropdown-delay-example
     title: Dropdown hover > Delay duration
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/delay
   - id: dropdown-divider-example
     title: Dropdown divider
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/with_divider
   - id: dropdown-header-example
     title: Dropdown header
     status: previewed
@@ -645,59 +647,64 @@ pages:
     preview: gustwave/dropdown/with_submenu
   - id: dropdown-checkbox-example
     title: Dropdown with checkbox
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
+    status: previewed
+    preview: gustwave/dropdown/checkboxes
+    note: The checkboxes keep Form::Checkbox's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset.
   - id: dropdown-checkbox-bg-hover-example
     title: Dropdown with checkbox > Background hover
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
+    status: previewed
+    preview: gustwave/dropdown/checkboxes_background_hover
+    note: The checkboxes keep Form::Checkbox's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset.
   - id: dropdown-checkbox-helper-example
     title: Dropdown with checkbox > Helper text
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a checkbox. Form::Checkbox renders the checkbox itself.
+    status: previewed
+    preview: gustwave/dropdown/checkboxes_helper_text
+    note: The checkboxes keep Form::Checkbox's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset. The helper text sits beside the label, not inside it, so a click on it doesn't toggle the control.
   - id: dropdown-radio-example
     title: Dropdown with radio
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
+    status: previewed
+    preview: gustwave/dropdown/radios
+    note: The radios keep Form::Radio's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset.
   - id: dropdown-radio-bg-hover-example
     title: Dropdown with radio > Background hover
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
+    status: previewed
+    preview: gustwave/dropdown/radios_background_hover
+    note: The radios keep Form::Radio's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset.
   - id: dropdown-radio-helper-example
     title: Dropdown with radio > Helper text
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
+    status: previewed
+    preview: gustwave/dropdown/radios_helper_text
+    note: The radios keep Form::Radio's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset. The helper text sits beside the label, not inside it, so a click on it doesn't toggle the control.
   - id: dropdown-toggle-example
     title: Dropdown with toggle switch
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a toggle. Form::Toggle renders the toggle itself.
+    status: previewed
+    preview: gustwave/dropdown/toggles
+    note: The toggles keep Form::Toggle's dark mode track, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500. The text is a label of its own beside the switch's label, so the gap between them doesn't toggle.
   - id: dropdown-scroll-example
     title: Dropdown with scrolling
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/scrolling
   - id: dropdown-search-example
     title: Dropdown with search
-    status: partial
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a checkbox, and for a search input in the menu.
+    status: previewed
+    preview: gustwave/dropdown/search
+    note: Each row is padded where Flowbite pads the label (ps-2 on the row, py-2 on the label), as the checkbox page's version does, so the row's top and bottom 8px don't toggle the checkbox. The search input is Form::Input's md size with py-2 and keeps its own icon size. The search input keeps Form::Input's dark mode look, so in dark mode its background is the menu's gray-700. The checkboxes keep Form::Checkbox's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset.
   - id: dropdown-menu-icon-example
     title: Menu icon
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/menu_icon
   - id: dropdown-notification-example
     title: Notification bell
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/notification_bell
   - id: dropdown-avatar-example
     title: User avatar
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/user_avatar
   - id: dropdown-avatar-name-example
     title: User avatar > Avatar with name
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/user_avatar_with_name
   - id: dropdown-navbar-example
     title: Dropdown navbar
     status: previewed
@@ -708,20 +715,24 @@ pages:
     needs: datepicker
   - id: dropdown-sizes-example
     title: Sizes
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/sizes
   - id: dropdown-placement-example
     title: Placement
     status: previewed
     preview: gustwave/dropdown/placements
   - id: dropdown-2x-placement-example
     title: Placement > Double placement
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/double_placements
   - id: dropdown-offset-distance-example
     title: Dropdown offset > Distance
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/offset_distance
   - id: dropdown-offset-skidding-example
     title: Dropdown offset > Skidding
-    status: composable
+    status: previewed
+    preview: gustwave/dropdown/offset_skidding
   components/footer:
   - id: default-footer-example
     title: Default footer
@@ -1657,9 +1668,9 @@ pages:
     note: ListGroup has no horizontal layout. The checkboxes in the items are covered by the vertical list group.
   - id: checkbox-dropdown-example
     title: Checkbox dropdown
-    status: blocked
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a checkbox, and for a search input in the menu. Form::Checkbox renders the checkbox itself.
+    status: previewed
+    preview: gustwave/form/checkbox/dropdown
+    note: The checkboxes are bound to a form as multiple checkboxes of one attribute. The checkboxes keep Form::Checkbox's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset. The search input keeps Form::Input's dark mode look, so in dark mode its background is the menu's gray-700.
   - id: checkbox-inline-example
     title: Inline layout
     status: previewed
@@ -1881,9 +1892,9 @@ pages:
     note: ListGroup has no horizontal layout. The radios in the items are covered by the vertical list group.
   - id: radio-dropdown-example
     title: Radio in dropdown
-    status: blocked
-    needs: dropdown-item
-    note: Waits for a dropdown menu item that holds a radio button. Form::Radio renders the radio itself.
+    status: previewed
+    preview: gustwave/form/radio/dropdown
+    note: The radios are bound to a form, and each label is the humanized value. The radios keep Form::Radio's dark mode look, dark:bg-gray-700 and dark:border-gray-600, where Flowbite has gray-600 and gray-500 in the menu; the preview passes only the gray-700 focus ring offset. The helper text sits beside the label, not inside it, so a click on it doesn't toggle the control.
   - id: radio-inline-example
     title: Inline layout
     status: previewed

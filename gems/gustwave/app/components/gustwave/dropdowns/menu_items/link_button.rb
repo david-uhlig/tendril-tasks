@@ -55,6 +55,8 @@ module Gustwave
         end
 
         def call
+          # Evaluate the block even when +text+ replaces its output, as it may set the button's slots
+          content
           render button_component do
             it.with_leading_visual_icon(icon, class: classes(:leading_icon)) if icon
             it.with_trailing_visual_icon(trailing_icon, class: classes(:trailing_icon)) if trailing_icon

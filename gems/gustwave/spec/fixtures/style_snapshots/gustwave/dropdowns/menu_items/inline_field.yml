@@ -1,0 +1,104 @@
+---
+checkbox background_hover=true validation=:none:
+- div
+- 'div: dark:hover:bg-gray-600 flex hover:bg-gray-100 p-2 rounded-sm'
+- 'div: flex h-5 items-center'
+- 'input aria-describedby="field-r0000001-helper-text" id="field-r0000001" type="checkbox":
+  bg-gray-100 border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600
+  dark:ring-offset-gray-800 focus:ring-2 focus:ring-blue-500 h-4 rounded-sm text-blue-600
+  w-4'
+- 'div: grow ms-2 text-sm'
+- 'label for="field-r0000001": block dark:text-gray-300 font-medium text-gray-900'
+- 'p id="field-r0000001-helper-text": dark:text-gray-300 font-normal text-gray-500
+  text-xs'
+checkbox background_hover=true validation=:error:
+- div
+- 'div: dark:hover:bg-gray-600 flex hover:bg-gray-100 p-2 rounded-sm'
+- 'div: flex h-5 items-center'
+- 'input aria-describedby="field-r0000001-helper-text" aria-invalid="true" id="field-r0000001"
+  type="checkbox": bg-gray-100 border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 focus:ring-blue-500
+  h-4 rounded-sm text-blue-600 w-4'
+- 'div: grow ms-2 text-sm'
+- 'label for="field-r0000001": block dark:text-red-500 font-medium text-red-700'
+- 'p id="field-r0000001-helper-text": dark:text-gray-300 font-normal text-gray-500
+  text-xs'
+checkbox background_hover=false validation=:none:
+- div
+- 'div: flex'
+- 'div: flex h-5 items-center'
+- 'input aria-describedby="field-r0000001-helper-text" id="field-r0000001" type="checkbox":
+  bg-gray-100 border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600
+  dark:ring-offset-gray-800 focus:ring-2 focus:ring-blue-500 h-4 rounded-sm text-blue-600
+  w-4'
+- 'div: grow ms-2 text-sm'
+- 'label for="field-r0000001": block dark:text-gray-300 font-medium text-gray-900'
+- 'p id="field-r0000001-helper-text": dark:text-gray-300 font-normal text-gray-500
+  text-xs'
+checkbox background_hover=false validation=:error:
+- div
+- 'div: flex'
+- 'div: flex h-5 items-center'
+- 'input aria-describedby="field-r0000001-helper-text" aria-invalid="true" id="field-r0000001"
+  type="checkbox": bg-gray-100 border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 focus:ring-blue-500
+  h-4 rounded-sm text-blue-600 w-4'
+- 'div: grow ms-2 text-sm'
+- 'label for="field-r0000001": block dark:text-red-500 font-medium text-red-700'
+- 'p id="field-r0000001-helper-text": dark:text-gray-300 font-normal text-gray-500
+  text-xs'
+radio background_hover=true:
+- div
+- 'div: dark:hover:bg-gray-600 flex hover:bg-gray-100 p-2 rounded-sm'
+- 'div: flex h-5 items-center'
+- 'input id="field-r0000001" type="radio" value="company": bg-gray-100 border-gray-300
+  dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800
+  focus:ring-2 focus:ring-blue-500 h-4 text-blue-600 w-4'
+- 'div: grow ms-2 text-sm'
+- 'label for="field-r0000001": block dark:text-gray-300 font-medium text-gray-900'
+radio background_hover=false:
+- div
+- 'div: flex'
+- 'div: flex h-5 items-center'
+- 'input id="field-r0000001" type="radio" value="company": bg-gray-100 border-gray-300
+  dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800
+  focus:ring-2 focus:ring-blue-500 h-4 text-blue-600 w-4'
+- 'div: grow ms-2 text-sm'
+- 'label for="field-r0000001": block dark:text-gray-300 font-medium text-gray-900'
+toggle background_hover=true:
+- div
+- 'div: dark:hover:bg-gray-600 flex hover:bg-gray-100 p-2 rounded-sm'
+- 'div: flex items-center'
+- 'label: cursor-pointer inline-flex items-center'
+- 'input id="field-r0000001" type="checkbox": peer sr-only'
+- 'div: after:absolute after:bg-white after:border after:border-gray-300 after:content-['''']
+  after:h-4 after:rounded-full after:start-[2px] after:top-[2px] after:transition-all
+  after:w-4 bg-gray-200 dark:bg-gray-700 dark:border-gray-600 dark:peer-checked:bg-blue-600
+  dark:peer-focus:ring-blue-800 h-5 peer peer-checked:after:border-white peer-checked:after:translate-x-full
+  peer-checked:bg-blue-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300
+  relative rounded-full rtl:peer-checked:after:-translate-x-full w-9'
+- 'div: grow ms-3 text-sm'
+- 'label for="field-r0000001": block dark:text-gray-300 font-medium text-gray-900'
+toggle background_hover=false:
+- div
+- 'div: flex'
+- 'div: flex items-center'
+- 'label: cursor-pointer inline-flex items-center'
+- 'input id="field-r0000001" type="checkbox": peer sr-only'
+- 'div: after:absolute after:bg-white after:border after:border-gray-300 after:content-['''']
+  after:h-4 after:rounded-full after:start-[2px] after:top-[2px] after:transition-all
+  after:w-4 bg-gray-200 dark:bg-gray-700 dark:border-gray-600 dark:peer-checked:bg-blue-600
+  dark:peer-focus:ring-blue-800 h-5 peer peer-checked:after:border-white peer-checked:after:translate-x-full
+  peer-checked:bg-blue-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300
+  relative rounded-full rtl:peer-checked:after:-translate-x-full w-9'
+- 'div: grow ms-3 text-sm'
+- 'label for="field-r0000001": block dark:text-gray-300 font-medium text-gray-900'
+disabled background_hover=true:
+- div
+- 'div: dark:hover:bg-gray-600 flex hover:bg-gray-100 p-2 rounded-sm'
+- 'div: flex h-5 items-center'
+- 'input disabled="disabled" id="field-r0000001" type="checkbox": bg-gray-100 border-gray-300
+  dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800
+  focus:ring-2 focus:ring-blue-500 h-4 rounded-sm text-blue-600 w-4'
+- 'div: grow ms-2 text-sm'
+- 'label for="field-r0000001": block dark:text-gray-500 font-medium text-gray-400'

@@ -69,5 +69,13 @@ RSpec.describe Gustwave::Dropdowns::MenuItems::LinkButton, type: :component do
 
       expect(page).to have_xpath("//a/svg[preceding-sibling::text()[normalize-space()='Go']]")
     end
+
+    it "renders a visual set in the block of a list's link item, next to its text" do
+      render_inline(Gustwave::Dropdowns::Menus::List.new(id: "menu")) do |menu|
+        menu.with_item_link("Go", href: "#") { |link| link.with_leading_visual_icon(:check) }
+      end
+
+      expect(page).to have_xpath("//li/a/svg[following-sibling::text()[normalize-space()='Go']]")
+    end
   end
 end

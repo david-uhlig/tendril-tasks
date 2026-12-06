@@ -1,11 +1,25 @@
 module Gustwave
   module Form
     class RadioPreview < ViewComponent::Preview
+      class SampleAccount
+        include ActiveModel::Model
+        include ActiveModel::Attributes
+
+        attribute :plan, :string, default: "team"
+      end
+
       # An unchecked and a checked radio, each with its text beside it. The text is the label of a
       # Gustwave::Form::InlineField, which wraps the radio and the label in a cell each, where Flowbite has them side
       # by side in one row. The radios share a +name+.
       def default
         render_with_template
+      end
+
+      # Radio buttons with helper text in a dropdown menu, bound to a form: each item is a radio of +plan+ with its
+      # +value+, and Rails checks the account's plan.
+      # @display min_height 370px
+      def dropdown
+        render_with_template(locals: { account: SampleAccount.new })
       end
 
       # A disabled radio and a disabled, checked one. The field grays the label of a disabled control.

@@ -31,10 +31,13 @@ slots:
   items:
     many: true
     types:
+    - checkbox
     - divider
     - dropdown
     - generic
     - link
+    - radio
+    - toggle
 methods:
 - footer
 - footer?
@@ -47,6 +50,8 @@ methods:
 - with_header
 - with_header_content
 - with_item
+- with_item_checkbox
+- with_item_checkbox_content
 - with_item_content
 - with_item_divider
 - with_item_divider_content
@@ -56,11 +61,18 @@ methods:
 - with_item_generic_content
 - with_item_link
 - with_item_link_content
+- with_item_radio
+- with_item_radio_content
+- with_item_toggle
+- with_item_toggle_content
 - with_items
 slot_builders:
 - build_slot_footer
 - build_slot_header
+- build_slot_item_checkbox
 - build_slot_item_divider
 - build_slot_item_dropdown
 - build_slot_item_generic
 - build_slot_item_link
+- build_slot_item_radio
+- build_slot_item_toggle

@@ -118,6 +118,64 @@ RSpec.describe Gustwave::Dropdowns::Menus::List, type: :component do
         expect(rendered_content).to have_selector("div>ul>li>a[role='button']", text: "dropdown_content")
       end
 
+      it "renders a checkbox item with its label beside the checkbox" do
+        render_inline(described_class.new(id: "dropdown")) do |list|
+          list.with_item_checkbox(label: "Email digest", checked: true)
+        end
+
+        input = page.find("li input[type='checkbox'][checked]")
+        expect(page).to have_css("li > div > div.hover\\:bg-gray-100 label[for='#{input[:id]}']", text: "Email digest")
+      end
+
+      it "renders a radio item" do
+        render_inline(described_class.new(id: "dropdown")) do |list|
+          list.with_item_radio(name: "plan", value: "company", label: "Company")
+        end
+
+        expect(page).to have_css("li input[type='radio'][name='plan'][value='company']")
+      end
+
+      it "renders a toggle item" do
+        render_inline(described_class.new(id: "dropdown")) do |list|
+          list.with_item_toggle(size: :sm, label: "Mentions")
+        end
+
+        expect(page).to have_css("li label > input.sr-only.peer[type='checkbox']", visible: :all)
+        expect(page).to have_css("li label > div.w-9.h-5")
+      end
+
+      it "gives the item's keywords to the item and the others to the control" do
+        render_inline(described_class.new(id: "dropdown")) do |list|
+          list.with_item_checkbox(label: "Email digest", helper_text: "Once a week.", background_hover: false,
+                                  row_options: { class: "py-1" }, text_options: { class: "ms-3" },
+                                  class: "dark:ring-offset-gray-700", color: :green, html: { value: "weekly" })
+        end
+
+        input = page.find("input[type='checkbox']")
+        expect(class_set(input[:class])).to include("dark:ring-offset-gray-700", "text-green-600")
+        expect(input[:value]).to eq("weekly")
+        expect(class_set(page.find("li > div > div", match: :first)[:class])).to eq(class_set("flex py-1"))
+        expect(page).to have_css("div.ms-3 > p", text: "Once a week.")
+      end
+
+      it "binds a control item to the form" do
+        render_inline(described_class.new(id: "dropdown")) do |list|
+          list.with_item_checkbox(:tags, form: form_builder(task(tags: [ "urgent" ])), multiple: true,
+                                         checked_value: "urgent", unchecked_value: nil)
+        end
+
+        expect(page).to have_css("input[type='checkbox'][name='task[tags][]'][value='urgent'][checked][id='task_tags_urgent']")
+        expect(page).to have_css("label[for='task_tags_urgent']")
+      end
+
+      it "passes the item to the block" do
+        render_inline(described_class.new(id: "dropdown")) do |list|
+          list.with_item_checkbox { |item| item.with_label("Set in the block") }
+        end
+
+        expect(page).to have_css("label", text: "Set in the block")
+      end
+
       it "renders the items in the order they were added" do
         render_inline(described_class.new(id: "dropdown")) do |list|
           list.with_item_link { "first_link" }

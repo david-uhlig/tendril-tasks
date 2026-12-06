@@ -1,6 +1,13 @@
 module Gustwave
   module Form
     class CheckboxPreview < ViewComponent::Preview
+      class SampleTask
+        include ActiveModel::Model
+        include ActiveModel::Attributes
+
+        attribute :assignee_ids, default: -> { [ 2 ] }
+      end
+
       # An unchecked and a checked checkbox, each with its text beside it. The text is the label of a
       # Gustwave::Form::InlineField, which wraps the checkbox and the label in a cell each, where Flowbite has them
       # side by side in one row.
@@ -62,6 +69,14 @@ module Gustwave
       # A checkbox in an inline field in the error state, with a validation message below it.
       def in_a_field
         render_with_template
+      end
+
+      # Checkboxes in a dropdown menu with a search input, bound to a form: each item is a +multiple+ checkbox of
+      # +assignee_ids+, so Rails names it +task[assignee_ids][]+ and checks the assigned people. The search input
+      # sits in the menu's header and doesn't filter the list.
+      # @display min_height 430px
+      def dropdown
+        render_with_template(locals: { task: SampleTask.new })
       end
 
       # A checkbox on its own, without text, named with +aria-label+.
