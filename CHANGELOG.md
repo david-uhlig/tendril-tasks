@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade dependencies: ViewComponent 4.22.0, and other gems and npm packages.
 - The admin role page picks a user's role from a select instead of buttons, and saves as soon as you choose one.
 
+### Security
+- Update Rack to 3.2.9 to fix a denial of service: a multipart request with many unknown `charset` parameters could keep a web server thread busy for many seconds (CVE-2026-142592). Also update Addressable to 2.10.0 to fix known vulnerabilities; it isn't used in production.
+
 ## [0.8.3] - 2026-12-02
 
 ### Security
