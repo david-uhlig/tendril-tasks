@@ -5,7 +5,9 @@
   <%= render Gustwave::Dropdown.new("Assignees") do |dropdown| %>
     <% dropdown.with_menu_list(class: "w-60 divide-y-0", list_options: { class: "h-48 px-3 pt-0 pb-3 overflow-y-auto" }) do |menu| %>
       <% menu.with_header(tag: :div, class: "p-3") do %>
-        <%= render Gustwave::Form::Input.new(type: :search, placeholder: "Search people", icon: :search, aria: { label: "Search people" }) %>
+        <%= render Gustwave::Form::Input.new(type: :search, placeholder: "Search people", aria: { label: "Search people" }) do |input| %>
+          <% input.with_leading_visual_icon(:search, theme: :outline, class: "-ms-1") %>
+        <% end %>
       <% end %>
 
       <% [ "Ada Lovelace", "Alex Morgan", "Ben Okafor", "Bonnie Green", "Daniel Weber", "Elif Yilmaz", "Grace Hopper" ].each.with_index(1) do |name, id| %>
