@@ -17,6 +17,7 @@ module Gustwave
 
       # Radio buttons with helper text in a dropdown menu, bound to a form: each item is a radio of +plan+ with its
       # +value+, and Rails checks the account's plan.
+      # @display min_height 370px
       def dropdown
         render_with_template(locals: { account: SampleAccount.new })
       end

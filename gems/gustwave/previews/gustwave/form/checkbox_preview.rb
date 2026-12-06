@@ -74,6 +74,7 @@ module Gustwave
       # Checkboxes in a dropdown menu with a search input, bound to a form: each item is a +multiple+ checkbox of
       # +assignee_ids+, so Rails names it +task[assignee_ids][]+ and checks the assigned people. The search input
       # sits in the menu's header and doesn't filter the list.
+      # @display min_height 430px
       def dropdown
         render_with_template(locals: { task: SampleTask.new })
       end
