@@ -5,6 +5,10 @@ name: Backport
 # changelog entries it adds. CHANGELOG.md itself rarely applies to a stable
 # branch. Comments on the PR if the cherry-pick conflicts.
 #
+# GitHub starts no workflows for a push or PR made with the built-in token, so
+# the backport PR would show "no checks reported". It does start a
+# workflow_dispatch, so this runs CI on the backport branch itself.
+#
 # For a label added after the merge, run it by hand:
 #   gh workflow run backport.yml -f pr=123
 
@@ -20,6 +24,7 @@ on:
         type: number
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -86,6 +91,7 @@ jobs:
                 git push --set-upstream origin "$branch"
                 gh pr create --base "$target" --head "$branch" --title "[$target] $title" \
                   --body "Backport of #$number to \`$target\`."
+                gh workflow run ci.yml --ref "$branch"
               else
                 git cherry-pick --abort 2> /dev/null || true
                 git reset --hard --quiet
