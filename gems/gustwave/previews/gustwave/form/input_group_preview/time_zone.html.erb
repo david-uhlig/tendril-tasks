@@ -4,7 +4,7 @@
       <% field.with_label("Select time:", for: "time") %>
 
       <% field.with_control_input_group do |group| %>
-        <% group.with_control_input(type: :time, id: "time", min: "09:00", max: "18:00", value: "00:00", required: true, class: "shrink-0 leading-none") %>
+        <% group.with_control_input(type: :time, id: "time", min: "09:00", max: "18:00", value: "00:00", required: true, class: "shrink-0 min-w-max leading-none") %>
 
         <% group.with_trailing_addon_renderable(
              Gustwave::Form::Select.new(

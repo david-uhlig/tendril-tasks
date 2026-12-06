@@ -214,6 +214,7 @@ module Gustwave
 
     # A generic menu with a start and an end time input, each with a clock at its end, and a button to save the
     # times. The button doesn't close the menu: that takes a script of the page's own.
+    # @display min_height 260px
     def time_range
       render_with_template
     end

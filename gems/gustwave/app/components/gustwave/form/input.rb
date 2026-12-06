@@ -35,7 +35,9 @@ module Gustwave
     #
     # The input reserves no room at its end for it: a time input's own picker
     # button already sits there, and the clock is drawn over it, so a click on
-    # the clock still opens the picker. When the text of another type can run
+    # the clock still opens the picker. Firefox draws a clock of its own in a
+    # time input, which no CSS hides, so there the input shows two. When the
+    # text of another type can run
     # under the visual, the caller adds the padding, e.g. with
     # <tt>class: "pe-10"</tt> on the input. The visual keeps its size and its
     # gray at every +size+ and +validation+ state, as a leading one does.

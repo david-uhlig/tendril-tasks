@@ -30,6 +30,7 @@ module Gustwave
 
     # A weekly time schedule: a business hours toggle, a timezone select with a tooltip, and a start and an end
     # time input with a clock at its end for each working day, with a button to delete the day's interval.
+    # @display min_height 880px
     def timepicker
       render_with_template
     end
