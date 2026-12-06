@@ -212,6 +212,12 @@ module Gustwave
       })
     end
 
+    # A generic menu with a start and an end time input, each with a clock at its end, and a button to save the
+    # times. The button doesn't close the menu: that takes a script of the page's own.
+    def time_range
+      render_with_template
+    end
+
     PEOPLE = [
       [ "Ada Lovelace", "ada-lovelace" ], [ "Alex Morgan", "alex-morgan" ], [ "Ben Okafor", "ben-okafor" ],
       [ "Bonnie Green", "bonnie-green" ], [ "Daniel Weber", "daniel-weber" ], [ "Elif Yilmaz", "elif-yilmaz" ],

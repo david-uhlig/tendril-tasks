@@ -109,13 +109,13 @@ end
 
 Visuals are icons, images, SVGs, indicators and custom components. `Gustwave::Visuals` provides three slots for them, and a component declares the ones it places with `renders_visuals`, e.g. `renders_visuals :leading_visuals, :trailing_visuals` (D7):
 
-- **`leading_visuals` and `trailing_visuals`** for visuals inline with text, on either side, as in Buttons, Badge, Tab and Kbd.
+- **`leading_visuals` and `trailing_visuals`** for visuals at either side of a component's text or value, as in Buttons, Badge, Tab and Kbd, and inside `Form::Input` at the start and the end of what the user types.
 - **`visuals`** for visuals the component places itself, such as a toast's or a pagination link's icon.
 
 All three have one shape: a `renders_many_extensible` slot with every type, `icon`, `image`, `svg`, `indicator` and `renderable`. Setters read the same everywhere: `with_visual_icon(:check)`, `with_leading_visual_image(src)`, `with_visual_renderable(MyAvatar.new)`. A slot stays `many` with every type, even where a component normally shows one visual, until a caller needs it narrower. Add a type with `extend_slot`.
 
 - **Sizing is optional.** A component with a `size` variant and an `indicator_size` value sizes its visuals and indicators from them. Without them, its `visual` part sets the visuals' size, and indicators take the Indicator's default size.
-- **The `has_visual` toggle**, which makes the root inline-flex, is only for components whose visuals sit inline with text.
+- **The `has_visual` toggle**, which makes the root inline-flex, is only for components whose visuals sit inline with text. A component whose classes depend on the side, like `Form::Input`'s start padding for a leading visual, declares its own toggle and selects it from `leading_visuals?` or `trailing_visuals?`.
 - **Icons default to the outline theme.** A component whose Flowbite pattern uses solid icons sets `self.visual_icon_theme = :solid`, so the slot and the `icon:` shorthand agree.
 - **Visuals are decorative** and hidden from screen readers. A visual that carries meaning, like an alert's status icon, keeps a slot named after its role that takes a `label:` (D4). So does a visual that isn't one of these types, like Timeline's `marker`.
 - **One visual per state** gets a slot per state, named after it. Clipboard shows one icon before copying and another after, and the script swaps between them, so it has `icon` and `copied_icon` rather than `visuals`: one `visuals` slot can't say which state a visual belongs to (D8).

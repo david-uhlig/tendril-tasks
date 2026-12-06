@@ -192,6 +192,83 @@ RSpec.describe Gustwave::Form::Input, type: :component do
     end
   end
 
+  describe "a trailing icon" do
+    def children_tags = page.find("div.relative").all(:xpath, "./*").map(&:tag_name)
+
+    def container_classes = class_set(page.find("div.relative > div.absolute")[:class])
+
+    it "renders Flowbite's timepicker: the input, then the icon over its end" do
+      render_inline(described_class.new(type: :time, trailing_icon: :clock))
+
+      expect(children_tags).to eq(%w[input div])
+      expect(container_classes).to eq(class_set("absolute inset-y-0 end-0 flex items-center pe-3 pointer-events-none"))
+      expect(page).to have_css("div.relative > input[type=time] + div.absolute > svg")
+    end
+
+    it "renders a filled icon like Flowbite's, hidden from screen readers" do
+      render_inline(described_class.new(trailing_icon: :clock))
+
+      svg = page.find("svg")
+      expect(svg[:fill]).to eq("currentColor")
+      expect(svg[:"aria-hidden"]).to eq("true")
+      expect(class_set(svg[:class])).to include("h-5", "w-5", "text-gray-500", "dark:text-gray-400")
+    end
+
+    it "renders it for a visual set through the slot" do
+      render_inline(described_class.new) { |component| component.with_trailing_visual_icon(:clock) }
+
+      expect(page).to have_css("div.relative > input + div.absolute.end-0 > svg")
+    end
+
+    it "reserves no room at either end of the input" do
+      %i[sm md lg].each do |size|
+        render_inline(described_class.new(type: :time, trailing_icon: :clock, size:))
+
+        expect(input_classes).not_to include("ps-10", "pe-10")
+        expect(container_classes).to include("pe-3")
+        expect(class_set(page.find("svg")[:class])).to include("h-5", "w-5")
+      end
+    end
+
+    it "keeps its gray in every validation state, while the input takes the state's look" do
+      { success: "bg-green-50", error: "bg-red-50" }.each do |validation, look|
+        render_inline(described_class.new(trailing_icon: :clock, validation:))
+
+        expect(input_classes).to include(look)
+        expect(class_set(page.find("svg")[:class])).to include("text-gray-500", "dark:text-gray-400")
+      end
+    end
+
+    it "renders a leading and a trailing icon, with start padding for the leading one only" do
+      render_inline(described_class.new(icon: :envelope, trailing_icon: :clock))
+
+      expect(children_tags).to eq(%w[div input div])
+      expect(page).to have_css("div.relative > div.start-0 > svg")
+      expect(page).to have_css("div.relative > div.end-0 > svg")
+      expect(input_classes).to include("ps-10")
+      expect(input_classes).not_to include("pe-10")
+    end
+
+    it "places the icon with logical classes, so it moves to the left in right-to-left text" do
+      render_inline(described_class.new(trailing_icon: :clock))
+
+      expect(container_classes).to include("end-0", "pe-3")
+      expect(container_classes).not_to include("right-0", "pr-3")
+    end
+
+    it "fills the row in an input group, as with a leading icon" do
+      render_inline(described_class.new(trailing_icon: :clock).tap { |input| input.apply_slot_context(joined: :end) })
+
+      expect(class_set(page.find("div.relative")[:class])).to include("flex-1", "min-w-0")
+    end
+
+    it "raises together with a trailing action, which sits at the same end" do
+      expect {
+        render_inline(described_class.new(trailing_icon: :clock)) { |input| input.with_trailing_action_button("Search") }
+      }.to raise_error(ArgumentError, /trailing visual and a trailing action/)
+    end
+  end
+
   describe "a trailing action" do
     def action_classes = class_set(page.find("button")[:class])
 

@@ -35,7 +35,8 @@ module Gustwave
       "default-mega-menu-example" => :navbar,
       "mega-menu-icons-example" => :navbar,
       "search-bar-dropdown-example" => :dropdown,
-      "search-bar-location-example" => :dropdown
+      "search-bar-location-example" => :dropdown,
+      "timepicker-range-selector-dropdown-example" => :dropdown
     }.freeze
     # Pages whose interactions no strategy covers yet. Each needs one before it runs.
     NOT_YET = %w[speed-dial drawer tabs].map { "components/#{_1}" }.freeze

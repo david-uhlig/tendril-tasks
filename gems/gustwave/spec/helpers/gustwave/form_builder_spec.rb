@@ -75,6 +75,13 @@ RSpec.describe Gustwave::FormBuilder, type: :component do
       expect(html).to have_css("div > div.relative > div.absolute > svg")
     end
 
+    it "sends trailing_icon to the input" do
+      html = parse(gustwave_form.time_field(:title, trailing_icon: :clock))
+
+      expect(html).to have_css("div.relative > input[type=time] + div.absolute.end-0 > svg")
+      expect(html.find("input")[:class].split).not_to include("ps-10")
+    end
+
     it "passes html: to the input, next to its size" do
       input = parse(gustwave_form.text_field(:title, size: :lg, html: { size: 20 }, placeholder: "p")).find("input")
 

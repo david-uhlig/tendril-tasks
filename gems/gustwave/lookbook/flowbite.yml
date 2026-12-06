@@ -2009,9 +2009,9 @@ pages:
   forms/timepicker:
   - id: timepicker-default-example
     title: Default timepicker
-    status: blocked
-    needs: input-icon
-    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
+    status: previewed
+    preview: gustwave/form/input/time
+    note: The time input's leading-none is passed as a class. The clock is drawn in Form::Input's 20px visual box, so it is larger than Flowbite's 16px one, with the same centre.
   - id: timepicker-input-group-example
     title: Timepicker with icon
     status: previewed
@@ -2029,14 +2029,14 @@ pages:
     note: The select's square start corners and light start border (rounded-none rounded-e-lg border-s-0) are passed as classes, and so are the input's shrink-0 and leading-none. The corners join. The select is 30px wider than Flowbite's, because Gustwave's select keeps its 2.5rem chevron room (pe-10) and Flowbite's example doesn't have it.
   - id: timepicker-range-selector-example
     title: Timepicker range selector
-    status: blocked
-    needs: input-icon
-    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
+    status: previewed
+    preview: gustwave/form/input/time_range
+    note: The time inputs' leading-none is passed as a class. The clocks are drawn in Form::Input's 20px visual box, so they are larger than Flowbite's 16px ones, with the same centre.
   - id: timepicker-range-selector-dropdown-example
     title: Timerange with dropdown
-    status: blocked
-    needs: input-icon
-    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
+    status: previewed
+    preview: gustwave/dropdown/time_range
+    note: The menu's w-auto and p-3, and divide-y-0 against the generic menu's divider, are passed as classes, and so are the time inputs' leading-none and darker dark mode colors. Save time doesn't close the menu, which Flowbite does with a script of the example's own. The clocks are larger than Flowbite's, as in the default timepicker.
   - id: timepicker-range-selector-dropdown-example-6
     title: Timerange picker with toggle
     status: blocked
@@ -2052,9 +2052,9 @@ pages:
     needs: datepicker
   - id: timepicker-drawer-example
     title: Drawer with timepicker
-    status: blocked
-    needs: input-icon
-    note: Waits for an icon at the end of Form::Input, where Flowbite draws the clock.
+    status: previewed
+    preview: gustwave/drawer/timepicker
+    note: The drawer's w-96, the title's mb-6 and uppercase and the time inputs' leading-none are passed as classes. The toggle's accessible name is an aria-label, where Flowbite puts sr-only text in its label, and the tooltip sits after the field, where Flowbite puts it in the label. The clocks are larger than Flowbite's, as in the default timepicker.
   forms/toggle:
   - id: default-toggle-example
     title: Toggle example
