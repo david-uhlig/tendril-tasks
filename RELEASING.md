@@ -28,7 +28,7 @@ Only the latest minor version receives fixes, for bugs and security issues alike
 
 Fix on `main` first, then backport:
 
-1. Label the PR with `backport 0-7-stable` before merging it. Once it's merged, the [Backport workflow](.github/workflows/backport.yml) opens a PR against `0-7-stable` that cherry-picks the commit and copies its changelog entries. GitHub doesn't run CI for a PR the workflow opens, so the workflow starts it with `workflow_dispatch`. If the PR shows "no checks reported", run `gh workflow run ci.yml --ref fix/backport-123-to-0-7-stable` before merging it.
+1. Label the PR with `backport 0-7-stable` before merging it. Once it's merged, the [Backport workflow](.github/workflows/backport.yml) opens a PR against `0-7-stable` that cherry-picks the commit and copies its changelog entries.
 2. For a label added after the merge, run `gh workflow run backport.yml -f pr=123`.
 3. If the cherry-pick conflicts, the workflow comments on the PR instead. Backport by hand on a branch off `0-7-stable`, using `bin/release` of a `main` checkout:
 
