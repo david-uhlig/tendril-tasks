@@ -12,6 +12,7 @@ module Gustwave
       #   - +generic+ (any HTML markup)
       #   - +divider+ (Divider)
       #   - +dropdown+ (Dropdown)
+      #   - +checkbox+, +radio+ and +toggle+ (InlineField with that control)
       # - +footer+ (any HTML markup)
       #
       # Block content renders after the list items and before the footer. Blank block content,
@@ -26,11 +27,33 @@ module Gustwave
 
         part :list_item, "flex items-center gap-1.5 w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white whitespace-nowrap"
 
+        # The items of the list, each in an +<li>+.
+        #
+        # * +generic+: any block.
+        # * +link+: a Gustwave::Dropdowns::MenuItems::LinkButton.
+        # * +divider+: a Gustwave::Dropdowns::MenuItems::Divider.
+        # * +dropdown+: a submenu, a Gustwave::Dropdowns::MenuItems::Dropdown.
+        # * +checkbox+, +radio+ and +toggle+: a
+        #   Gustwave::Dropdowns::MenuItems::InlineField with a
+        #   Gustwave::Form::Checkbox, Gustwave::Form::Radio or
+        #   Gustwave::Form::Toggle. Like the form builder's +check_box+, they
+        #   take the field's keywords (+label+, +helper_text+, +validation+,
+        #   +validation_message+), the item's +background_hover+ and the part
+        #   options of the field's +row+, +control_cell+ and +text+. Every
+        #   other keyword is the control's, so +class+, +html+ and the other
+        #   HTML attributes go to the +<input>+. The block receives the item.
+        #
+        #   <% menu.with_item_checkbox(label: "Email digest", checked: true) %>
+        #   <% menu.with_item_radio(:plan, form: f, value: "company", helper_text: "Billed per seat.") %>
+        #   <% menu.with_item_toggle(:mentions, form: f, size: :sm, background_hover: false) %>
         renders_many_extensible :items, types: {
           generic: ->(&block) { capture(&block) },
           link: Gustwave::Dropdowns::MenuItems::LinkButton,
           divider: Gustwave::Dropdowns::MenuItems::Divider,
-          dropdown: Gustwave::Dropdowns::MenuItems::Dropdown
+          dropdown: Gustwave::Dropdowns::MenuItems::Dropdown,
+          checkbox: ->(attribute = nil, form: nil, **options) { control_item(:checkbox, attribute, form:, **options) },
+          radio: ->(attribute = nil, form: nil, **options) { control_item(:radio, attribute, form:, **options) },
+          toggle: ->(attribute = nil, form: nil, **options) { control_item(:toggle, attribute, form:, **options) }
         }
 
         # @param id [String] the id attribute for the dropdown menu. Must match the id attribute called by the triggering element.
@@ -61,6 +84,15 @@ module Gustwave
           content_tag list_tag, **list_config do
             safe_join([ items.map { |element| tag.li { element.to_s } } ])
           end
+        end
+
+        # A menu item with a form control of the given type, the item's
+        # keywords for the item and the others for the control
+        def control_item(type, attribute, form:, **options)
+          keywords = Gustwave::Dropdowns::MenuItems::InlineField::ITEM_KEYWORDS
+          item = Gustwave::Dropdowns::MenuItems::InlineField.new(attribute, form:, **options.slice(*keywords))
+          item.public_send(:"with_control_#{type}", **options.except(*keywords))
+          item
         end
 
         def flex_grow(text = nil, &block)
