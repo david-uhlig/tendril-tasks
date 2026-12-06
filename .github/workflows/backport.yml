@@ -20,8 +20,7 @@ on:
         type: number
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   backport:
@@ -40,9 +39,23 @@ jobs:
         with:
           ruby-version: .ruby-version
 
+      # Pushes and opens the PR with the app token, not the built-in one:
+      # GitHub starts no workflows for events the built-in token causes, so
+      # CI would never run on the PR.
+      # Workflow write access lets it backport changes to .github/workflows.
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }} # zizmor: ignore[secrets-outside-env]
+          permission-contents: write
+          permission-pull-requests: write
+          permission-workflows: write
+
       - name: Open the backport PRs
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPO: ${{ github.repository }}
           PR: ${{ inputs.pr }}
           BEFORE: ${{ github.event.before }}
