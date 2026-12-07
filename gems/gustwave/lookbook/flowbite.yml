@@ -8,28 +8,33 @@ pages:
   components/accordion:
   - id: default-accordion-example
     title: Default accordion
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/default
+    note: Titles that wrap align with text-start, where Flowbite's rtl:text-right leaves them centered in left-to-right pages. The first panel has no dark:bg-gray-900, which only Flowbite's first panel has, and the last panel always drops its top border. The open state is rendered on the server, so nothing changes when the script loads.
   - id: accordion-always-open-example
     title: Always open
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/always_open
   - id: accordion-color-options-example
     title: Color options
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/color
+    note: The hover background and focus ring colors are classes on each item.
   - id: accordion-flush-example
     title: Flush accordion
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/divided
+    note: 'Flowbite calls this look flush; it is style: :divided.'
   - id: accordion-arrow-style-example
     title: Arrow style
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/arrow_style
+    note: 'Flowbite titles its third item "without arrow rotation", but its arrow rotates, so the preview titles it after what it does.'
   - id: accordion-nesting-example
     title: Nesting accordions
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/nesting
+    note: The nested accordion uses h3 headings, where Flowbite repeats h2.
   components/alerts:
   - id: default-alert-example
     title: Default alert
@@ -344,8 +349,8 @@ pages:
     title: Card full width tabs
     status: partial
     preview: gustwave/card/full_width_tabs
-    needs: accordion
-    note: The FAQ tab lists its answers without an accordion, and phones keep the tabs instead of Flowbite's select, which needs form.
+    needs: tabs-select
+    note: Phones keep the tabs instead of Flowbite's select, which isn't wired to the tabs in Flowbite either; a select that switches tabs would be a Tabs feature.
   - id: card-list-example
     title: Card with list
     status: previewed
@@ -2039,9 +2044,9 @@ pages:
     note: The menu's w-auto and p-3, and divide-y-0 against the generic menu's divider, are passed as classes, and so are the time inputs' leading-none and darker dark mode colors. Save time doesn't close the menu, which Flowbite does with a script of the example's own. The clocks are larger than Flowbite's, and Firefox doubles them, as in the default timepicker.
   - id: timepicker-range-selector-dropdown-example-6
     title: Timerange picker with toggle
-    status: blocked
-    needs: collapse
-    note: Waits for a collapse that shows the time fields.
+    status: previewed
+    preview: gustwave/collapse/time_range
+    note: The grid of the time fields is on an element inside the collapse, since a display class on it would replace its hidden. The toggle gets aria-controls and aria-expanded, which Flowbite leaves out. The clocks are larger than Flowbite's, and Firefox doubles them, as in the default timepicker.
   - id: timepicker-inline-example
     title: Inline timepicker buttons
     status: blocked

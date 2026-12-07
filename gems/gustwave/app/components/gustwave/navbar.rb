@@ -157,8 +157,7 @@ module Gustwave
         tag.li { render(dropdown, &block) }
       end,
       mega_menu_toggle: ->(text = nil, **options, &block) do
-        wiring = { data: { collapse_toggle: mega_menu_id }, aria: { controls: mega_menu_id, expanded: false } }
-        attributes = attributes_for(:item_button, configure_html_attributes(options, **wiring))
+        attributes = attributes_for(:item_button, Gustwave::Collapse.trigger_options(mega_menu_id, **options))
         attributes = attributes_for(:mega_menu_toggle, attributes).merge(id: next_mega_menu_toggle_id)
         button = Gustwave::Buttons::Inline.new(text, color: :none, size: :none, **attributes)
         button.with_trailing_visual_icon(:chevron_down_compact, class: classes(:mega_menu_chevron))
@@ -201,10 +200,7 @@ module Gustwave
       # With only the toggle inside, the empty container would keep the menu
       # from the end of the row on wide screens, where the toggle is hidden.
       @actions_config = attributes_for(:actions, actions? || always_collapsed? ? {} : { class: "md:hidden" })
-      @toggle = Gustwave::Buttons::Inline.new(sr_only(t(".open_main_menu")), color: :dark, **attributes_for(:toggle, {
-        data: { collapse_toggle: menu_id },
-        aria: { controls: menu_id, expanded: false }
-      }))
+      @toggle = Gustwave::Buttons::Inline.new(sr_only(t(".open_main_menu")), color: :dark, **attributes_for(:toggle, Gustwave::Collapse.trigger_options(menu_id)))
       @toggle.with_leading_visual_icon(:bars, stroke_width: 2, class: "h-7 w-7")
     end
 

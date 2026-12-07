@@ -1,0 +1,41 @@
+---
+status: alpha
+constructor:
+- 'id: (optional)'
+- 'always_open: (optional)'
+- 'style: (optional)'
+- 'heading_tag: (optional)'
+- 'active_class: (optional)'
+- 'inactive_class: (optional)'
+- "**options"
+options:
+  always_open:
+    default: 'false'
+  heading_tag:
+    default: h2
+    values:
+    - h1
+    - h2
+    - h3
+    - h4
+    - h5
+    - h6
+  style:
+    default: default
+    values:
+    - default
+    - divided
+parts:
+- active
+- inactive
+slots:
+  items:
+    many: true
+methods:
+- items
+- items?
+- with_item
+- with_item_content
+- with_items
+slot_builders:
+- build_slot_item
