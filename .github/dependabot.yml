@@ -1,6 +1,18 @@
 # Configures dependabot alerts and version updates.
 # For supported ecosystems, see https://docs.github.com/en/code-security/dependabot/ecosystems-supported-by-dependabot/supported-ecosystems-and-repositories
 version: 2
+
+# Groups that update a Ruby gem and its npm package in a single pull request.
+# See https://docs.github.com/en/code-security/dependabot/working-with-dependabot/configuring-multi-ecosystem-updates
+multi-ecosystem-groups:
+  # Herb updates may require bumping `version` in `.herb.yml`.
+  herb:
+    schedule:
+      interval: weekly
+  lexxy:
+    schedule:
+      interval: weekly
+
 updates:
   # Enables version updates for Ruby gems.
   # Monitors `Gemfile` and `Gemfile.lock` in the `root` directory.
@@ -9,6 +21,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    # Updated together with their npm packages, see the entries below.
+    ignore:
+      - dependency-name: "herb"
+      - dependency-name: "lexxy"
     # Note: creates individual PRs for non-matching dependencies. First match wins.
     groups:
       # Temporarily group tailwind updates. Remove once updated to v4.
@@ -33,14 +49,46 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    # Updated together with their Ruby gems, see the entries below.
+    ignore:
+      - dependency-name: "@herb-tools/*"
+      - dependency-name: "@37signals/lexxy"
     groups:
-      # Herb updates may require bumping `version` in `.herb.yml`.
-      herb:
-        patterns:
-          - "@herb-tools/*"
       javascript:
         patterns:
           - "*"
+    cooldown:
+      default-days: 7
+
+  # Herb: the `herb` gem and the `@herb-tools/*` npm packages.
+  - package-ecosystem: bundler
+    directory: "/"
+    multi-ecosystem-group: herb
+    patterns:
+      - "herb"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: npm
+    directory: "/"
+    multi-ecosystem-group: herb
+    patterns:
+      - "@herb-tools/*"
+    cooldown:
+      default-days: 7
+
+  # Lexxy: the `lexxy` gem and the `@37signals/lexxy` npm package.
+  - package-ecosystem: bundler
+    directory: "/"
+    multi-ecosystem-group: lexxy
+    patterns:
+      - "lexxy"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: npm
+    directory: "/"
+    multi-ecosystem-group: lexxy
+    patterns:
+      - "@37signals/lexxy"
     cooldown:
       default-days: 7
 
