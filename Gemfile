@@ -51,7 +51,7 @@ gem "lexxy", "~> 1.0"
 
 # Create reusable, testable & encapsulated view components
 # See https://viewcomponent.org/
-gem "view_component", "~> 4.15"
+gem "view_component", "~> 4.25"
 
 # Flowbite components built with ViewComponent
 gem "gustwave", path: "gems/gustwave"
@@ -63,14 +63,14 @@ gem "cancancan"
 gem "anyway_config", "~> 2.7"
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.0"
+gem "image_processing", "~> 2.2"
 gem "ruby-vips", "~> 2.0"
 
 # Active Storage validations
 gem "active_storage_validations", "~> 4.1"
 
 # Notifications
-gem "noticed", "~> 3.0"
+gem "noticed", "~> 3.2"
 
 # ActiveJob Dashboard [https://github.com/rails/mission_control-jobs]
 gem "mission_control-jobs"
