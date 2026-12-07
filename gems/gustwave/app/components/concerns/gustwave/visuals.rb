@@ -3,8 +3,9 @@
 module Gustwave
   # Visuals, i.e. icons, images, SVGs, indicators and custom components, in
   # one of three slots (D7 in docs/design.md):
-  # - +leading_visuals+ and +trailing_visuals+, inline with the text on
-  #   either side, as in Gustwave::Buttons::Base and Gustwave::Badge.
+  # - +leading_visuals+ and +trailing_visuals+, on either side of the text or
+  #   the value, as in Gustwave::Buttons::Base, Gustwave::Badge and inside
+  #   Gustwave::Form::Input.
   # - +visuals+, placed by the component itself, e.g. a toast's icon.
   #
   # Including the concern declares the +visual+ part and the
@@ -26,6 +27,10 @@ module Gustwave
   # Leading and trailing visuals sit inline with the text, so declaring
   # either adds the +has_visual+ toggle, which makes the root inline-flex.
   # Call +select_options(has_visual: has_visual?)+ before rendering.
+  # +has_visual?+ is true for a visual on either side. A component whose
+  # classes depend on the side, like Gustwave::Form::Input's start padding,
+  # declares its own +has_visual+ toggle and selects it from
+  # +leading_visuals?+ or +trailing_visuals?+ instead.
   #
   # Icons default to the outline theme. A component whose Flowbite pattern
   # uses solid icons sets it, so the slot and an +icon:+ shorthand agree:

@@ -70,21 +70,37 @@ module Gustwave
         render_with_template
       end
 
-      # The input's options side by side, for trying out how they combine.
+      # A time input with a clock at its end, drawn over the time input's own picker button, so a click on the clock
+      # opens the picker.
+      def time
+        render_with_template
+      end
+
+      # Two time inputs side by side for the start and the end of a time range, each with a clock at its end.
+      def time_range
+        render_with_template
+      end
+
+      # The input's options side by side, for trying out how they combine. +dir+ renders it right to left.
       # @param type select { choices: [text, email, password, number, url, tel, search, date, time, datetime_local, month, week] }
       # @param size select { choices: [sm, md, lg] }
       # @param validation select { choices: [none, success, error] }
       # @param icon select { choices: [none, envelope, search, users, profile_card] }
+      # @param trailing_icon select { choices: [none, clock, calendar_month] }
       # @param trailing_action select { choices: [none, button] }
+      # @param dir select { choices: [ltr, rtl] }
       # @param disabled toggle
       # @param placeholder text
-      def playground(type: :text, size: :md, validation: :none, icon: :none, trailing_action: :none, disabled: false, placeholder: "Task title")
+      def playground(type: :text, size: :md, validation: :none, icon: :none, trailing_icon: :none, trailing_action: :none,
+                     dir: :ltr, disabled: false, placeholder: "Task title")
         render_with_template(locals: {
           type: type.to_sym,
           size: size.to_sym,
           validation: validation.to_sym,
           icon: (icon.to_sym unless icon.to_s == "none"),
+          trailing_icon: (trailing_icon.to_sym unless trailing_icon.to_s == "none"),
           trailing_action: (trailing_action.to_sym unless trailing_action.to_s == "none"),
+          dir: dir.to_s == "rtl" ? "rtl" : "ltr",
           disabled: ActiveModel::Type::Boolean.new.cast(disabled),
           placeholder: placeholder
         })

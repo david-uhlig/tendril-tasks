@@ -79,6 +79,7 @@ module Gustwave
       end
 
       # A time input with a "Duration" dropdown at its end, whose menu lists three durations.
+      # @display min_height 300px
       def time_duration
         render_with_template
       end

@@ -7,6 +7,7 @@ constructor:
 - 'size: (optional)'
 - 'validation: (optional)'
 - 'icon: (optional)'
+- 'trailing_icon: (optional)'
 - "**options"
 options:
   size:
@@ -46,6 +47,7 @@ parts:
 - action_button
 - icon_container
 - input
+- trailing_icon_container
 - visual
 - wrapper
 slots:
@@ -63,6 +65,14 @@ slots:
     - button
     - generic
     - renderable
+  trailing_visuals:
+    many: true
+    types:
+    - icon
+    - image
+    - indicator
+    - renderable
+    - svg
 methods:
 - apply_slot_context
 - disabled?
@@ -71,6 +81,8 @@ methods:
 - leading_visuals?
 - trailing_action
 - trailing_action?
+- trailing_visuals
+- trailing_visuals?
 - with_leading_visual
 - with_leading_visual_content
 - with_leading_visual_icon
@@ -92,6 +104,19 @@ methods:
 - with_trailing_action_generic_content
 - with_trailing_action_renderable
 - with_trailing_action_renderable_content
+- with_trailing_visual
+- with_trailing_visual_content
+- with_trailing_visual_icon
+- with_trailing_visual_icon_content
+- with_trailing_visual_image
+- with_trailing_visual_image_content
+- with_trailing_visual_indicator
+- with_trailing_visual_indicator_content
+- with_trailing_visual_renderable
+- with_trailing_visual_renderable_content
+- with_trailing_visual_svg
+- with_trailing_visual_svg_content
+- with_trailing_visuals
 class_methods:
 - renders_visuals
 - visual_icon_theme
@@ -105,3 +130,8 @@ slot_builders:
 - build_slot_trailing_action_button
 - build_slot_trailing_action_generic
 - build_slot_trailing_action_renderable
+- build_slot_trailing_visual_icon
+- build_slot_trailing_visual_image
+- build_slot_trailing_visual_indicator
+- build_slot_trailing_visual_renderable
+- build_slot_trailing_visual_svg

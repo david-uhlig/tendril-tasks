@@ -124,6 +124,215 @@ icon size=:lg validation=:error:
   dark:border-red-500 dark:placeholder-red-500 dark:text-red-500 focus:border-red-500
   focus:ring-red-500 p-4 placeholder-red-700 ps-10 rounded-lg text-base text-red-900
   w-full'
+trailing_icon size=:sm validation=:none:
+- 'div: relative'
+- 'input type="time": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  focus:border-blue-500 focus:ring-blue-500 p-2 rounded-lg text-gray-900 text-xs w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:sm validation=:success:
+- 'div: relative'
+- 'input type="time": bg-green-50 block border border-green-500 dark:bg-gray-700 dark:border-green-500
+  dark:placeholder-green-500 dark:text-green-400 focus:border-green-500 focus:ring-green-500
+  p-2 placeholder-green-700 rounded-lg text-green-900 text-xs w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:sm validation=:error:
+- 'div: relative'
+- 'input aria-invalid="true" type="time": bg-red-50 block border border-red-500 dark:bg-gray-700
+  dark:border-red-500 dark:placeholder-red-500 dark:text-red-500 focus:border-red-500
+  focus:ring-red-500 p-2 placeholder-red-700 rounded-lg text-red-900 text-xs w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:md validation=:none:
+- 'div: relative'
+- 'input type="time": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  focus:border-blue-500 focus:ring-blue-500 p-2.5 rounded-lg text-gray-900 text-sm
+  w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:md validation=:success:
+- 'div: relative'
+- 'input type="time": bg-green-50 block border border-green-500 dark:bg-gray-700 dark:border-green-500
+  dark:placeholder-green-500 dark:text-green-400 focus:border-green-500 focus:ring-green-500
+  p-2.5 placeholder-green-700 rounded-lg text-green-900 text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:md validation=:error:
+- 'div: relative'
+- 'input aria-invalid="true" type="time": bg-red-50 block border border-red-500 dark:bg-gray-700
+  dark:border-red-500 dark:placeholder-red-500 dark:text-red-500 focus:border-red-500
+  focus:ring-red-500 p-2.5 placeholder-red-700 rounded-lg text-red-900 text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:lg validation=:none:
+- 'div: relative'
+- 'input type="time": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  focus:border-blue-500 focus:ring-blue-500 p-4 rounded-lg text-base text-gray-900
+  w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:lg validation=:success:
+- 'div: relative'
+- 'input type="time": bg-green-50 block border border-green-500 dark:bg-gray-700 dark:border-green-500
+  dark:placeholder-green-500 dark:text-green-400 focus:border-green-500 focus:ring-green-500
+  p-4 placeholder-green-700 rounded-lg text-base text-green-900 w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon size=:lg validation=:error:
+- 'div: relative'
+- 'input aria-invalid="true" type="time": bg-red-50 block border border-red-500 dark:bg-gray-700
+  dark:border-red-500 dark:placeholder-red-500 dark:text-red-500 focus:border-red-500
+  focus:ring-red-500 p-4 placeholder-red-700 rounded-lg text-base text-red-900 w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon_disabled validation=:none disabled=true:
+- 'div: relative'
+- 'input disabled="disabled" type="time": bg-gray-100 block border border-gray-300
+  cursor-not-allowed dark:bg-gray-700 dark:border-gray-600 dark:focus:border-blue-500
+  dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-gray-400 focus:border-blue-500
+  focus:ring-blue-500 p-2.5 rounded-lg text-gray-900 text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon_disabled validation=:success disabled=true:
+- 'div: relative'
+- 'input disabled="disabled" type="time": bg-green-50 block border border-green-500
+  cursor-not-allowed dark:bg-gray-700 dark:border-green-500 dark:placeholder-green-500
+  dark:text-green-400 focus:border-green-500 focus:ring-green-500 p-2.5 placeholder-green-700
+  rounded-lg text-green-900 text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+trailing_icon_disabled validation=:error disabled=true:
+- 'div: relative'
+- 'input aria-invalid="true" disabled="disabled" type="time": bg-red-50 block border
+  border-red-500 cursor-not-allowed dark:bg-gray-700 dark:border-red-500 dark:placeholder-red-500
+  dark:text-red-500 focus:border-red-500 focus:ring-red-500 p-2.5 placeholder-red-700
+  rounded-lg text-red-900 text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+both_icons size=:sm:
+- 'div: relative'
+- 'div: absolute flex inset-y-0 items-center pointer-events-none ps-3.5 start-0'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path
+- path
+- 'input type="text": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  focus:border-blue-500 focus:ring-blue-500 p-2 ps-10 rounded-lg text-gray-900 text-xs
+  w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+both_icons size=:md:
+- 'div: relative'
+- 'div: absolute flex inset-y-0 items-center pointer-events-none ps-3.5 start-0'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path
+- path
+- 'input type="text": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  focus:border-blue-500 focus:ring-blue-500 p-2.5 ps-10 rounded-lg text-gray-900 text-sm
+  w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+both_icons size=:lg:
+- 'div: relative'
+- 'div: absolute flex inset-y-0 items-center pointer-events-none ps-3.5 start-0'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path
+- path
+- 'input type="text": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  focus:border-blue-500 focus:ring-blue-500 p-4 ps-10 rounded-lg text-base text-gray-900
+  w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+joined_trailing_icon joined=:start:
+- 'div: flex-1 min-w-0 relative'
+- 'input type="time": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  flex-1 focus:border-blue-500 focus:ring-blue-500 min-w-0 p-2.5 rounded-e-lg rounded-none
+  text-gray-900 text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+joined_trailing_icon joined=:end:
+- 'div: flex-1 min-w-0 relative'
+- 'input type="time": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  flex-1 focus:border-blue-500 focus:ring-blue-500 min-w-0 p-2.5 rounded-none rounded-s-lg
+  text-gray-900 text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
+joined_trailing_icon joined=:both:
+- 'div: flex-1 min-w-0 relative'
+- 'input type="time": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
+  dark:focus:border-blue-500 dark:focus:ring-blue-500 dark:placeholder-gray-400 dark:text-white
+  flex-1 focus:border-blue-500 focus:ring-blue-500 min-w-0 p-2.5 rounded-none text-gray-900
+  text-sm w-full'
+- 'div: absolute end-0 flex inset-y-0 items-center pe-3 pointer-events-none'
+- 'svg aria-hidden="true" fill="currentColor" height="24" viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg": -ms-0.5 dark:text-gray-400 h-5 text-gray-500
+  w-5'
+- path clip-rule="evenodd" fill-rule="evenodd"
 trailing_action size=:sm icon=nil:
 - 'div: relative'
 - 'input type="text": bg-gray-50 block border border-gray-300 dark:bg-gray-700 dark:border-gray-600
