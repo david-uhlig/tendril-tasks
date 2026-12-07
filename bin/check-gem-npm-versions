@@ -5,9 +5,14 @@
 # version in Gemfile.lock and package-lock.json. Lexxy's JavaScript comes from
 # the gem while its stylesheets come from the npm package, and Herb's Ruby and
 # npm tools should lint and format alike.
+#
+# Also warns, without failing, when `.herb.yml` was written for another Herb
+# version than the one installed: run `npx herb-lint --upgrade` and review
+# which new rules it enables or disables.
 
 require "bundler"
 require "json"
+require "yaml"
 
 ROOT = File.expand_path("..", __dir__)
 
@@ -29,6 +34,14 @@ mismatches = PAIRS.flat_map do |gem_name, package_names|
 
     "#{gem_name} #{gem_version} (Gemfile.lock) != #{package_name} #{package["version"]} (package-lock.json)"
   end
+end
+
+herb_version = gem_versions.fetch("herb")
+config_version = YAML.safe_load_file(File.join(ROOT, ".herb.yml")).fetch("version").to_s
+if config_version != herb_version
+  message = ".herb.yml is at version #{config_version} but Herb #{herb_version} is installed. " \
+    "Run `npx herb-lint --upgrade` and review which new rules it enables or disables."
+  warn(ENV["GITHUB_ACTIONS"] ? "::warning file=.herb.yml::#{message}" : "Warning: #{message}")
 end
 
 if mismatches.empty?
