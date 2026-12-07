@@ -18,8 +18,6 @@ While Tendril Tasks is at `0.x`:
 
 Only the latest minor version receives fixes, for bugs and security issues alike. Once `0.8.0` is out, `0-7-stable` receives nothing more.
 
-**Security exception:** when the latest minor version contains breaking changes, a fix for a critical or high severity vulnerability is also released for the previous minor version, so updating doesn't force a breaking change on anyone just to stay secure. This is a single patch release, not continued support.
-
 ## Changelog
 
 [CHANGELOG.md](CHANGELOG.md) follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and only lists changes that users and admins notice. Each PR adds its entries under `[Unreleased]`, in this order: Breaking Changes, Deprecated, Added, Changed, Removed, Fixed, Security.
