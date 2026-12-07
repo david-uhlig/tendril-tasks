@@ -647,7 +647,7 @@ DEPENDENCIES
   dotenv-rails
   factory_bot_rails
   gustwave!
-  herb (~> 0.11.1)
+  herb (= 0.11.1)
   hotwire-spark
   i18n-tasks (~> 1.0)
   image_processing (~> 2.0)
