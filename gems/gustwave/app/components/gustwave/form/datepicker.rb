@@ -15,6 +15,15 @@ module Gustwave
     # error. A bound datepicker raises for such a format, and renders the
     # attribute's date in its format.
     #
+    # The calendar speaks +I18n.locale+. Flowbite only ships English, so in
+    # any other locale the +gustwave--datepicker+ Stimulus controller
+    # registers a calendar locale built from the +date.day_names+,
+    # +date.abbr_day_names+, +date.month_names+ and +date.abbr_month_names+
+    # translations, e.g. from rails-i18n, and the component's own "Today",
+    # "Clear" and first day of the week. A locale missing any of these four
+    # keeps the English calendar. A datepicker without an ID gets one, which
+    # the controller needs to find Flowbite's calendar.
+    #
     # Examples:
     #
     # Binds the datepicker to a date attribute, with a format that Rails reads
@@ -40,6 +49,13 @@ module Gustwave
       # The tokens of flowbite-datepicker's formats.
       FORMAT_TOKENS = /dd?|DD?|mm?|MM?|yy?(?:yy)?/
       FORMAT_NAME_TOKENS = %w[D DD M MM].freeze
+
+      # The Stimulus controller that gives the calendar a locale other than English.
+      CONTROLLER = "gustwave--datepicker"
+      # The locale Flowbite's calendar ships with, which needs no controller.
+      BUILT_IN_LANGUAGE = "en"
+      # The date translations a calendar locale is built from.
+      DATE_NAME_KEYS = %i[day_names abbr_day_names month_names abbr_month_names].freeze
 
       # The parts of the numeric tokens, in the order a Rails date reads them.
       TOKEN_PARTS = { "d" => :day, "dd" => :day, "m" => :month, "mm" => :month, "yyyy" => :year }.freeze
@@ -109,7 +125,37 @@ module Gustwave
         options = @input_options.reject { |name, _| datepicker_attribute?(name) }
         date = bound_date_value if bound? && !@options.key?(:value)
         options[:value] = date if date
-        options.merge(datepicker_attributes)
+        options = options.merge(datepicker_attributes)
+        locale = calendar_locale
+        return options unless locale
+
+        options[:id] = generate_random_id(prefix: "datepicker") if !bound? && options[:id].blank?
+        options = merge_data_tokens(options, controller: CONTROLLER)
+        options[:data][:"#{CONTROLLER}-locale-value"] = locale.to_json
+        options.merge("datepicker-language" => calendar_language)
+      end
+
+      def calendar_language = I18n.locale.to_s
+
+      # The calendar locale of +I18n.locale+, in flowbite-datepicker's shape,
+      # or +nil+ for English and for locales without all four lists of day
+      # and month names.
+      def calendar_locale
+        return if calendar_language == BUILT_IN_LANGUAGE
+
+        names = DATE_NAME_KEYS.index_with { |key| I18n.t("date.#{key}", default: nil) }
+        return unless names.values.all?(Array)
+
+        {
+          days: names[:day_names],
+          daysShort: names[:abbr_day_names],
+          daysMin: names[:abbr_day_names].map { |name| name.first(2) },
+          months: names[:month_names].compact,
+          monthsShort: names[:abbr_month_names].compact,
+          today: t(".today"),
+          clear: t(".clear"),
+          weekStart: t(".week_start")
+        }
       end
 
       def datepicker_attribute?(name)

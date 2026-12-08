@@ -27,6 +27,12 @@ module Gustwave
         render_with_template(locals: { event: })
       end
 
+      # A datepicker rendered in German. The calendar shows German day and month names, starts its weeks on Monday and
+      # labels its buttons "Heute" and "Löschen". The names come from the app's date translations, e.g. rails-i18n.
+      def german
+        render_with_template
+      end
+
       # The calendar closes as soon as a day is picked.
       def autohide
         render_with_template
