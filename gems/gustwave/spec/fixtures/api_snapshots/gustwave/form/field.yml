@@ -22,6 +22,7 @@ slots:
   control:
     many: false
     types:
+    - datepicker
     - dropzone
     - file_input
     - input
@@ -47,6 +48,8 @@ methods:
 - validation_message?
 - with_control
 - with_control_content
+- with_control_datepicker
+- with_control_datepicker_content
 - with_control_dropzone
 - with_control_dropzone_content
 - with_control_file_input
@@ -72,6 +75,7 @@ methods:
 - with_validation_message
 - with_validation_message_content
 slot_builders:
+- build_slot_control_datepicker
 - build_slot_control_dropzone
 - build_slot_control_file_input
 - build_slot_control_input

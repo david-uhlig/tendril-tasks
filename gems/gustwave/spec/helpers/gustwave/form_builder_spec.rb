@@ -228,6 +228,30 @@ RSpec.describe Gustwave::FormBuilder, type: :component do
     end
   end
 
+  describe "#datepicker" do
+    it "renders a field with a datepicker, its label and its helper text" do
+      html = parse(gustwave_form.datepicker(:due_on, label: "Due", helper_text: "Pick a day"))
+
+      expect(html).to have_css("label[for='task_due_on']", text: "Due")
+      expect(html).to have_css("input[datepicker][type='text'][name='task[due_on]'][id='task_due_on'][datepicker-format='yyyy-mm-dd']")
+      expect(html).to have_css("p#task_due_on_helper_text", text: "Pick a day")
+    end
+
+    it "sends the datepicker's settings to the control and the rest to the input" do
+      html = parse(gustwave_form.datepicker(:due_on, buttons: true, autohide: true, placeholder: "Day"))
+
+      expect(html).to have_css("input[datepicker-buttons][datepicker-autohide][placeholder='Day']")
+      expect(html).not_to have_css("input[datepicker-autoselect-today]")
+    end
+
+    it "keeps date_field as the browser's own date input" do
+      html = parse(gustwave_form.date_field(:due_on))
+
+      expect(html).to have_css("input[type='date'][name='task[due_on]']")
+      expect(html).not_to have_css("input[datepicker]")
+    end
+  end
+
   describe "#range_field" do
     it "renders a field with a range" do
       html = parse(gustwave_form.range_field(:progress))

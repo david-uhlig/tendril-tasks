@@ -502,44 +502,47 @@ pages:
   components/datepicker:
   - id: default-datepicker-example
     title: Datepicker example
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/default
+    note: The default format is yyyy-mm-dd instead of Flowbite's mm/dd/yyyy, because Rails reads mm/dd/yyyy as day first. The other datepicker previews keep this default.
   - id: datepicker-inline-example
     title: Inline datepicker
     status: blocked
-    needs: datepicker
+    needs: inline-datepicker
   - id: datepicker-range-example
     title: Date range picker
     status: blocked
-    needs: datepicker
+    needs: date-range-picker
   - id: datepicker-autohide-example
     title: Options > Autohide
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/autohide
   - id: datepicker-action-example
     title: Options > Action buttons
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/action_buttons
   - id: datepicker-date-format-example
     title: Options > Date format
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/date_format
   - id: datepicker-max-min-example
     title: Options > Max and min dates
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/min_max_dates
+    note: The limits are relative to today, from today until three months from now, instead of Flowbite's fixed past dates, so the example stays selectable. They are written as yyyy-mm-dd.
   - id: datepicker-orientation-example
     title: Options > Orientation
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/orientation
   - id: datepicker-title-example
     title: Options > Title
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/title
   - id: timepicker-default-example
     title: Timepicker
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/input/time
+    note: The time input's leading-none is passed as a class. The clock is drawn in Form::Input's 20px visual box, so it is larger than Flowbite's 16px one, with the same centre. In Firefox the time input shows its own clock as well, as in Flowbite.
   components/device-mockups:
   - id: default-mockup
     title: Default mockup
@@ -587,8 +590,9 @@ pages:
     preview: gustwave/drawer/contact_form
   - id: drawer-form-example
     title: Form elements
-    status: partial
-    needs: datepicker
+    status: previewed
+    preview: gustwave/drawer/event_form
+    note: The heading's mb-6 and uppercase are passed as classes, and its calendar icon is 16px where Flowbite's is 14px.
   - id: drawer-placement-left-example
     title: Placement > Left drawer
     status: previewed
@@ -717,7 +721,7 @@ pages:
   - id: dropdown-datepicker-example
     title: Dropdown datepicker
     status: blocked
-    needs: datepicker
+    needs: date-range-picker
   - id: dropdown-sizes-example
     title: Sizes
     status: previewed
@@ -1803,8 +1807,8 @@ pages:
     note: The menu items are buttons. The dropdown's start border and the input's 2px light end divider are classes.
   - id: zip-code-number-input-7
     title: Credit card input
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/card_expiration
   - id: zip-code-number-input-8
     title: Pin code input
     status: blocked
@@ -2050,11 +2054,11 @@ pages:
   - id: timepicker-inline-example
     title: Inline timepicker buttons
     status: blocked
-    needs: datepicker
+    needs: inline-datepicker
   - id: timepicker-modal-example
     title: Modal with timepicker
     status: blocked
-    needs: datepicker
+    needs: inline-datepicker
   - id: timepicker-drawer-example
     title: Drawer with timepicker
     status: previewed

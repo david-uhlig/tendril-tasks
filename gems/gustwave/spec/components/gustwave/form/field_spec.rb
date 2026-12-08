@@ -445,6 +445,17 @@ RSpec.describe Gustwave::Form::Field, type: :component do
     end
   end
 
+  describe "a datepicker control" do
+    it "binds a datepicker to the attribute, with the label's for matching its id" do
+      render_field(:due_on, form: form_builder) { |field| field.with_control_datepicker(autohide: true) }
+
+      expect(label[:for]).to eq(input[:id])
+      expect(input[:type]).to eq("text")
+      expect(input["datepicker"]).not_to be_nil
+      expect(input["datepicker-autohide"]).not_to be_nil
+    end
+  end
+
   describe "a range control" do
     def range_input
       page.find("input[type='range']")
