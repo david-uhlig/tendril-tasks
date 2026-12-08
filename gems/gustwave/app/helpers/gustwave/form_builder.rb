@@ -222,6 +222,20 @@ module Gustwave
       render_field(attribute, :dropzone, options, &block)
     end
 
+    # Renders a field with a Gustwave::Form::Datepicker. There is no Rails helper
+    # of this name; +date_field+ still renders the browser's own date input.
+    #
+    # @param attribute [Symbol, String] the attribute.
+    # @param options [Hash] +label+, +helper_text+, +validation+ and +validation_message+ go to the field,
+    #   the datepicker's +autohide+, +buttons+, +autoselect_today+, +format+, +min_date+, +max_date+,
+    #   +orientation+ and +title+, +size+, +icon+ and +trailing_icon+ to the datepicker, and the rest are
+    #   the HTML attributes of the +<input>+.
+    # @yield [field] the field, to set its slots.
+    # @return [ActiveSupport::SafeBuffer]
+    def datepicker(attribute, options = {}, &block)
+      render_field(attribute, :datepicker, options, &block)
+    end
+
     # Renders a field with a Gustwave::Form::Range. +size+ is Gustwave's, so
     # the HTML attribute goes in +html:+.
     #
