@@ -11,13 +11,21 @@ import { Controller } from "@hotwired/stimulus"
  *   only exposes its own wrapper. The controller reaches the list through the wrapper's
  *   `getDatepickerInstance().constructor`, which Flowbite doesn't document. Check it after a Flowbite
  *   upgrade: if it is gone, the controller warns and the calendar stays English.
- * - Flowbite starts calendars on `turbo:load` and `turbo:frame-load`, before or after this controller
- *   connects. A calendar that started before the locale was registered is switched with `setOptions`;
- *   one that starts later finds the locale and comes up in it.
+ * - Flowbite starts calendars on Turbo events, before or after this controller connects: Chrome
+ *   tends to connect controllers after `turbo:load`, Firefox before it. A calendar that started
+ *   before the locale was registered is switched with `setOptions`; one that starts later finds the
+ *   locale and comes up in it.
+ * - While it waits, the controller listens on `window`, like Flowbite. The events reach `document`
+ *   first, so a listener there would run before Flowbite has started the calendar, find none, and
+ *   leave it English. On `window`, Flowbite's listeners come first, because it adds them when its
+ *   module loads, before any controller connects.
  *
  * Usage:
  * - Added by Gustwave::Form::Datepicker.
  */
+// The events after which Flowbite, or the app's own `initFlowbite()` call, has started calendars.
+const START_EVENTS = ["turbo:load", "turbo:frame-load", "turbo:render", "turbo:after-stream-render"]
+
 export default class extends Controller {
   static values = { locale: Object }
 
@@ -28,8 +36,7 @@ export default class extends Controller {
     this.apply = this.apply.bind(this)
     if (this.apply()) return
 
-    document.addEventListener("turbo:load", this.apply)
-    document.addEventListener("turbo:frame-load", this.apply)
+    START_EVENTS.forEach((event) => window.addEventListener(event, this.apply))
   }
 
   disconnect() {
@@ -73,7 +80,6 @@ export default class extends Controller {
   }
 
   stopWaiting() {
-    document.removeEventListener("turbo:load", this.apply)
-    document.removeEventListener("turbo:frame-load", this.apply)
+    START_EVENTS.forEach((event) => window.removeEventListener(event, this.apply))
   }
 }
