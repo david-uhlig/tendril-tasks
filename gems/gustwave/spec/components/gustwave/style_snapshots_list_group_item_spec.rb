@@ -14,6 +14,10 @@ RSpec.describe "Gustwave::ListGroup::Item style snapshot", type: :component do
       Gustwave::ListGroup::Item.new("Profile").tap { |item| item.apply_slot_context(list_position:) }
     end
 
+    group :orientation, orientation: %i[vertical horizontal], list_position: %i[only first middle last] do |orientation:, list_position:|
+      Gustwave::ListGroup::Item.new("Profile").tap { |item| item.apply_slot_context(list_position:, orientation:) }
+    end
+
     group :icon, tag: %i[a button] do |**args|
       Gustwave::ListGroup::Item.new("Profile", icon: :user_circle, **args)
     end

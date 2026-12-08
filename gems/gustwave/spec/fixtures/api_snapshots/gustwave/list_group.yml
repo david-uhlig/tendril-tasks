@@ -1,7 +1,14 @@
 ---
 status: alpha
 constructor:
+- 'orientation: (optional)'
 - "**options"
+options:
+  orientation:
+    default: vertical
+    values:
+    - vertical
+    - horizontal
 slots:
   items:
     many: true

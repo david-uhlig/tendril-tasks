@@ -1668,9 +1668,9 @@ pages:
     note: The items are a ListGroup's, without their padding, so the label fills the row. The checkboxes' darker dark mode classes for the list's background are passed as classes.
   - id: checkbox-horizontal-list-example
     title: Horizontal list group
-    status: feature_gap
-    needs: list-group
-    note: ListGroup has no horizontal layout. The checkboxes in the items are covered by the vertical list group.
+    status: previewed
+    preview: gustwave/form/checkbox/horizontal_list_group
+    note: The items are a horizontal ListGroup's, without their padding, so the label fills the row. The checkboxes' darker dark mode classes for the list's background are passed as classes.
   - id: checkbox-dropdown-example
     title: Checkbox dropdown
     status: previewed
@@ -1892,9 +1892,9 @@ pages:
     note: The items are a ListGroup's, without their padding, so the label fills the row. The radios' darker dark mode classes for the list's background are passed as classes.
   - id: radio-horizontal-list-example
     title: Horizontal list group
-    status: feature_gap
-    needs: list-group
-    note: ListGroup has no horizontal layout. The radios in the items are covered by the vertical list group.
+    status: previewed
+    preview: gustwave/form/radio/horizontal_list_group
+    note: The items are a horizontal ListGroup's, without their padding, so the label fills the row. The radios' darker dark mode classes for the list's background are passed as classes.
   - id: radio-dropdown-example
     title: Radio in dropdown
     status: previewed
