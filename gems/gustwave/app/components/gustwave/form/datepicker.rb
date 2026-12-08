@@ -1,0 +1,176 @@
+# frozen_string_literal: true
+
+module Gustwave
+  module Form
+    # Use Datepicker to let the user pick a date from a calendar in a text
+    # input. It is an Input with Flowbite's datepicker attached: the calendar
+    # opens on the input, and picking a date writes it into the input. The
+    # calendar needs Flowbite's JavaScript, which the turbo bundle starts on
+    # +turbo:load+.
+    #
+    # <b>Keep the default format, +yyyy-mm-dd+, for Rails date attributes.</b>
+    # Flowbite's own default, +mm/dd/yyyy+, is read by Rails' date type as
+    # day/month/year: a date whose day is above 12 is lost, and one whose day
+    # is 12 or below is saved with day and month swapped. Neither raises an
+    # error. A bound datepicker raises for such a format, and renders the
+    # attribute's date in its format.
+    #
+    # Examples:
+    #
+    # Binds the datepicker to a date attribute, with a format that Rails reads
+    # as a day, month and year:
+    #
+    #   <%= render Gustwave::Form::Datepicker.new(:starts_on, form: f, format: "dd.mm.yyyy", min_date: Date.current) %>
+    #
+    # Renders a datepicker without a form builder, with a value in its format
+    # and the "Today" and "Clear" buttons:
+    #
+    #   <%= render Gustwave::Form::Datepicker.new(name: "starts_on", id: "starts_on", value: "2026-12-24", buttons: true) %>
+    #
+    # Renders a datepicker without the calendar icon of its input:
+    #
+    #   <%= render Gustwave::Form::Datepicker.new(:starts_on, form: f, icon: nil) %>
+    #
+    # @status alpha
+    class Datepicker < Input
+      # The format Flowbite's own datepicker reads when none is given is
+      # +mm/dd/yyyy+, which Rails misreads, so the component uses this one.
+      DEFAULT_FORMAT = "yyyy-mm-dd"
+
+      # The tokens of flowbite-datepicker's formats.
+      FORMAT_TOKENS = /dd?|DD?|mm?|MM?|yy?(?:yy)?/
+      FORMAT_NAME_TOKENS = %w[D DD M MM].freeze
+
+      # The parts of the numeric tokens, in the order a Rails date reads them.
+      TOKEN_PARTS = { "d" => :day, "dd" => :day, "m" => :month, "mm" => :month, "yyyy" => :year }.freeze
+      RAILS_SAFE_ORDERS = [ %i[year month day], %i[day month year] ].freeze
+      private_constant :FORMAT_TOKENS, :FORMAT_NAME_TOKENS, :TOKEN_PARTS, :RAILS_SAFE_ORDERS
+
+      option :type, default: :text, values: %i[text], internal: true
+      derive :helper, from: :type, values: { text: :text_field }
+
+      option :orientation, default: :bottom, values: %i[
+        auto top bottom left right top_left top_right bottom_left bottom_right
+      ]
+
+      # @param attribute [Symbol, String, nil] the attribute the input is bound to. Needs +form:+.
+      # @param form [ActionView::Helpers::FormBuilder, nil] the form builder the input is bound to.
+      # @param size [Symbol, nil] the input's size: +:sm+, +:md+ or +:lg+.
+      # @param validation [Symbol, nil] the validation state: +:none+, +:success+ or +:error+. Bound inputs with errors default to +:error+.
+      # @param autohide [Boolean] whether the calendar closes once a date is picked. Defaults to +false+.
+      # @param buttons [Boolean] whether the calendar shows the "Today" and "Clear" buttons. Defaults to +false+.
+      # @param autoselect_today [Boolean] whether the "Today" button picks today, instead of only showing it. Only valid with +buttons: true+. Defaults to +false+.
+      # @param format [String] the date format, e.g. <tt>"yyyy-mm-dd"</tt>. Defaults to +yyyy-mm-dd+. A bound datepicker needs a format Rails reads as a date, see the class docs.
+      # @param min_date [String, Date, Time, nil] the first date that can be picked. Dates are formatted with +format+.
+      # @param max_date [String, Date, Time, nil] the last date that can be picked. Dates are formatted with +format+.
+      # @param orientation [Symbol] where the calendar opens, relative to the input: +:auto+, +:top+, +:bottom+, +:left+, +:right+, +:top_left+, +:top_right+, +:bottom_left+ or +:bottom_right+. Defaults to +:bottom+.
+      # @param title [String, nil] a title shown above the calendar.
+      # @param icon [Symbol, nil] the name of the icon shown at the input's start. Defaults to +:calendar_month+; +nil+ shows none.
+      # @param trailing_icon [Symbol, nil] the name of an icon shown at the input's end.
+      # @param options [Hash] the HTML attributes of the +<input>+. Attributes named +datepicker+ or +datepicker-*+ are replaced by the datepicker's own.
+      # @raise [ArgumentError] for an +attribute+ without +form+, for +autoselect_today+ without +buttons+ in strict mode, and for a bound datepicker whose +format+ Rails can't read as a date.
+      def initialize(attribute = nil, form: nil, size: DEFAULT, validation: DEFAULT, autohide: false, buttons: false,
+                     autoselect_today: false, format: DEFAULT_FORMAT, min_date: nil, max_date: nil, orientation: DEFAULT,
+                     title: nil, icon: :calendar_month, trailing_icon: nil, **options)
+        super(attribute, form:, type: :text, size:, validation:, icon:, trailing_icon:, **options)
+        @autohide = ActiveModel::Type::Boolean.new.cast(autohide) == true
+        @buttons = ActiveModel::Type::Boolean.new.cast(buttons) == true
+        @autoselect_today = ActiveModel::Type::Boolean.new.cast(autoselect_today) == true
+        if @autoselect_today && !@buttons
+          raise ArgumentError, "Gustwave::Form::Datepicker's autoselect_today needs buttons: true" if Gustwave.strict?
+
+          @autoselect_today = false
+        end
+        @format = format.presence || DEFAULT_FORMAT
+        @min_date = format_date(min_date)
+        @max_date = format_date(max_date)
+        @title = title.presence
+        select_options(orientation:)
+      end
+
+      # @return [void]
+      def before_render
+        super
+        if bound? && !rails_safe_format?
+          raise ArgumentError, "Gustwave::Form::Datepicker is bound to #{bound_attribute.inspect} with the format #{@format.inspect}, " \
+                               "which Rails' date type would misread. Use numeric day, month and year tokens in year-month-day " \
+                               "or day-month-year order, e.g. \"yyyy-mm-dd\" or \"dd.mm.yyyy\"."
+        end
+
+        @input_options = datepicker_input_options
+      end
+
+      private
+
+      # The input's HTML attributes with the datepicker's own. A caller's
+      # datepicker attributes are replaced, and a bound input without a
+      # +value:+ shows the attribute's date in the datepicker's format.
+      def datepicker_input_options
+        options = @input_options.reject { |name, _| datepicker_attribute?(name) }
+        date = bound_date_value if bound? && !@options.key?(:value)
+        options[:value] = date if date
+        options.merge(datepicker_attributes)
+      end
+
+      def datepicker_attribute?(name)
+        name = name.to_s
+        name == "datepicker" || name.start_with?("datepicker-")
+      end
+
+      # The attributes Flowbite reads from the input. Flowbite only checks
+      # whether a flag is present, so a flag that is off is left out: even
+      # "false" would turn it on.
+      def datepicker_attributes
+        orientation = option_value(:orientation)
+        {
+          "datepicker" => "",
+          "datepicker-autohide" => (@autohide ? "" : nil),
+          "datepicker-buttons" => (@buttons ? "" : nil),
+          "datepicker-autoselect-today" => (@autoselect_today ? "" : nil),
+          "datepicker-format" => @format,
+          "datepicker-min-date" => @min_date,
+          "datepicker-max-date" => @max_date,
+          "datepicker-orientation" => (orientation.to_s.tr("_", " ") unless orientation == :bottom),
+          "datepicker-title" => @title
+        }.compact
+      end
+
+      # Flowbite reads a date in the datepicker's format, and Rails' date
+      # type reads the numeric tokens of day, month and year in year-month-day
+      # or day-month-year order, so the format must have exactly those.
+      def rails_safe_format?
+        parts = @format.scan(FORMAT_TOKENS).map { |token| TOKEN_PARTS[token] }
+        RAILS_SAFE_ORDERS.include?(parts)
+      end
+
+      def bound_date_value
+        object = bound_form.object
+        return unless object.respond_to?(bound_attribute)
+
+        value = object.public_send(bound_attribute)
+        format_date(value) if value.respond_to?(:strftime)
+      end
+
+      # Formats a Date or Time with the datepicker's format. Strings pass
+      # through, and blank values become +nil+.
+      def format_date(value)
+        return value.presence unless value.respond_to?(:strftime)
+
+        @format.gsub(FORMAT_TOKENS) do |token|
+          case token
+          when "d" then value.day.to_s
+          when "dd" then value.day.to_s.rjust(2, "0")
+          when "m" then value.month.to_s
+          when "mm" then value.month.to_s.rjust(2, "0")
+          when "y" then value.year.to_s
+          when "yy" then value.year.to_s.rjust(2, "0").last(2)
+          when "yyyy" then value.year.to_s.rjust(4, "0")
+          else
+            raise ArgumentError, "Gustwave::Form::Datepicker can't format a #{value.class} with the format #{@format.inspect}: " \
+                                 "the day and month names of #{FORMAT_NAME_TOKENS.join(", ")} need a locale. Pass the date as a String."
+          end
+        end
+      end
+    end
+  end
+end
