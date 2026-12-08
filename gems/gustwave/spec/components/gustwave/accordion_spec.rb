@@ -46,9 +46,9 @@ RSpec.describe Gustwave::Accordion, type: :component do
     end
   end
 
-  describe "always_open" do
+  describe "multiple" do
     it "keeps several items open" do
-      render_items(always_open: true, open: [ true, false, true ])
+      render_items(multiple: true, open: [ true, false, true ])
 
       expect(page).to have_css("#acc[data-accordion=open]")
       expect(page).to have_css("button[aria-expanded=true]", count: 2)
@@ -57,7 +57,7 @@ RSpec.describe Gustwave::Accordion, type: :component do
       expect(page).to have_css("#acc-body-2.hidden")
     end
 
-    it "opens only the first item asking to be in an accordion that isn't always_open" do
+    it "opens only the first item asking to be without multiple" do
       render_items(open: [ false, true, true ])
 
       expect(page).to have_css("button[aria-expanded=true]", count: 1)

@@ -9,7 +9,7 @@ module Gustwave
   # +open+ is +true+, and its id is +id+.
   #
   #   render Gustwave::Collapse.new(id: "details") do |collapse|
-  #     collapse.with_trigger_generic { "Details" }
+  #     collapse.with_trigger { "Details" }
   #     tag.p("Acme ships on Friday.")
   #   end
   #
@@ -18,7 +18,7 @@ module Gustwave
   # Put layout classes on an element inside the block instead.
   #
   #   render Gustwave::Collapse.new(id: "times") do |collapse|
-  #     collapse.with_trigger_generic { "Times" }
+  #     collapse.with_trigger { "Times" }
   #     tag.div(class: "grid grid-cols-2 gap-4") { safe_join([ start_time, end_time ]) }
   #   end
   #
@@ -35,46 +35,30 @@ module Gustwave
     # Whether the block is shown on load.
     toggle :open, off: "hidden"
 
-    # Use the +trigger+ slot, with +with_trigger_generic+ or +with_trigger_component+, to render the button that
-    # toggles the block. Without it, the block has no trigger of its own: render one elsewhere with
-    # +trigger_options+.
-    #
-    # The generic trigger type, +with_trigger_generic+, takes any block as the content of a
-    # <tt>button</tt> of type +button+, and HTML attributes for that button.
-    #
-    # === Example
-    # Renders the trigger as a plain button:
+    # The button that toggles the block, with its block as the content of a
+    # <tt>button</tt> of type +button+. Its options are HTML attributes of that
+    # button, merged with the wiring. Without it, the block has no trigger of
+    # its own: render one elsewhere with +trigger_options+.
     #
     #   <%= render Gustwave::Collapse.new do |collapse| %>
-    #     <% collapse.with_trigger_generic(class: "underline") { "Show details" } %>
+    #     <% collapse.with_trigger(class: "underline") { "Show details" } %>
     #     Details for Acme.
     #   <% end %>
     #
-    # The +with_trigger_component+ setter renders any component as the trigger. The collapse merges its
-    # wiring into the component's options, so the component has to put its HTML attributes on the element
-    # that toggles. It defaults to Gustwave::Buttons::Inline.
+    # To use a component as the trigger, render it right before the collapse
+    # with +trigger_options+, which gives the same markup:
     #
-    # === Example
-    # Renders the trigger as a text button with a trailing icon:
-    #
-    #   <%= render Gustwave::Collapse.new do |collapse| %>
-    #     <% collapse.with_trigger_component("Show details", component: Gustwave::Buttons::Inline, color: :none, size: :none) do |button| %>
-    #       <% button.with_trailing_visual_icon :chevron_down %>
-    #     <% end %>
+    #   <%= render Gustwave::Buttons::Inline.new("Show details", **Gustwave::Collapse.trigger_options("details")) do |button| %>
+    #     <% button.with_trailing_visual_icon :chevron_down %>
+    #   <% end %>
+    #   <%= render Gustwave::Collapse.new(id: "details") do %>
     #     Details for Acme.
     #   <% end %>
     #
-    # @param options [Hash] HTML attributes for the trigger element, merged with the wiring (+generic+); HTML attributes and the component's own keywords (+component+).
-    # @param args [Array] the arguments to pass to the component (+component+).
-    # @param component [Class] the component to render as the trigger (+component+). Defaults to Gustwave::Buttons::Inline.
-    renders_one_extensible :trigger, types: {
-      generic: ->(**options, &block) {
-        config = configure_html_attributes(options, type: "button", **trigger_options)
-        tag.button(**config) { capture(&block) if block }
-      },
-      component: ->(*args, component: Gustwave::Buttons::Inline, **options) {
-        component.new(*args, **configure_html_attributes(options, **trigger_options))
-      }
+    # @param options [Hash] HTML attributes of the trigger button, merged with the wiring.
+    renders_one_extensible :trigger, ->(**options, &block) {
+      config = configure_html_attributes(options, type: "button", **trigger_options)
+      tag.button(**config) { capture(&block) if block }
     }
 
     # @param id [String, nil] the id of the block, which the triggers target. Generated when blank.

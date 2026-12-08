@@ -10,9 +10,6 @@ options:
 slots:
   trigger:
     many: false
-    types:
-    - component
-    - generic
 methods:
 - id
 - open?
@@ -20,13 +17,8 @@ methods:
 - trigger?
 - trigger_options
 - with_trigger
-- with_trigger_component
-- with_trigger_component_content
 - with_trigger_content
-- with_trigger_generic
-- with_trigger_generic_content
 class_methods:
 - trigger_options
 slot_builders:
-- build_slot_trigger_component
-- build_slot_trigger_generic
+- build_slot_trigger

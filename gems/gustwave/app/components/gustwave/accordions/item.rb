@@ -93,8 +93,8 @@ module Gustwave
       }
 
       # Whether the item is open when it's rendered. The accordion decides which
-      # items open: only the first one asking to be, unless it's +always_open+.
-      # A closed item points its arrow down.
+      # items open: only the first one asking to be, or all of them when it's
+      # +multiple+. A closed item points its arrow down.
       toggle :open, off: { arrow: "rotate-180" }
 
       # The panel of the item, shown while the item is open. Its options are
@@ -136,7 +136,7 @@ module Gustwave
       end
 
       # @param text [String, nil] the title of the item. Takes precedence over block content.
-      # @param open [Boolean] whether the item is open. In an accordion that isn't +always_open+ only the first item given +open: true+ is.
+      # @param open [Boolean] whether the item is open. Unless the accordion is +multiple+, only the first item given +open: true+ is.
       # @param arrow [Symbol, nil] the icon of the arrow, a shorthand for the +arrow+ slot. Defaults to +:chevron_up_compact+. Pass +nil+ for no arrow.
       # @param options [Hash] additional HTML attributes of the button.
       def initialize(text = nil, open: false, arrow: :chevron_up_compact, **options)

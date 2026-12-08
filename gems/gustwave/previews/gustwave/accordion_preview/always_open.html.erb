@@ -1,4 +1,4 @@
-<%= render Gustwave::Accordion.new(always_open: true) do |accordion| %>
+<%= render Gustwave::Accordion.new(multiple: true) do |accordion| %>
   <% accordion.with_item("What is Gustwave?", open: true) do |item| %>
     <% item.with_leading_visual_icon(:question_circle, theme: :solid) %>
 

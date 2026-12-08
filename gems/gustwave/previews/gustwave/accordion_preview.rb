@@ -5,7 +5,7 @@ module Gustwave
       render_with_template
     end
 
-    # With +always_open+ the items stay open until you close them yourself.
+    # With +multiple+ the items stay open until you close them yourself.
     # Each title starts with an icon.
     def always_open
       render_with_template
@@ -34,11 +34,11 @@ module Gustwave
       render_with_template
     end
 
-    # @param always_open toggle
+    # @param multiple toggle
     # @param style select { choices: [default, divided] }
     # @param heading_tag select { choices: [h1, h2, h3, h4, h5, h6] }
-    def playground(always_open: false, style: :default, heading_tag: :h2)
-      render_with_template(locals: { always_open:, style: style.to_sym, heading_tag: heading_tag.to_sym })
+    def playground(multiple: false, style: :default, heading_tag: :h2)
+      render_with_template(locals: { multiple:, style: style.to_sym, heading_tag: heading_tag.to_sym })
     end
   end
 end

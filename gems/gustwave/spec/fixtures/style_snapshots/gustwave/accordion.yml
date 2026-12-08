@@ -1,5 +1,5 @@
 ---
-look style=:default always_open=false:
+look style=:default multiple=false:
 - div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
   text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
   id="accordion"
@@ -39,7 +39,7 @@ look style=:default always_open=false:
 - path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
 - 'div aria-labelledby="accordion-heading-3" id="accordion-body-3": hidden'
 - 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
-look style=:default always_open=true:
+look style=:default multiple=true:
 - div data-accordion="open" data-active-classes="bg-gray-100 dark:bg-gray-800 text-gray-900
   dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400" id="accordion"
 - h2 id="accordion-heading-1"
@@ -78,7 +78,7 @@ look style=:default always_open=true:
 - path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
 - 'div aria-labelledby="accordion-heading-3" id="accordion-body-3": hidden'
 - 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
-look style=:divided always_open=false:
+look style=:divided multiple=false:
 - div data-accordion="collapse" data-active-classes="bg-white dark:bg-gray-900 text-gray-900
   dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400" id="accordion"
 - h2 id="accordion-heading-1"
@@ -114,7 +114,7 @@ look style=:divided always_open=false:
 - path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
 - 'div aria-labelledby="accordion-heading-3" id="accordion-body-3": hidden'
 - 'div: border-b border-gray-200 dark:border-gray-700 py-5'
-look style=:divided always_open=true:
+look style=:divided multiple=true:
 - div data-accordion="open" data-active-classes="bg-white dark:bg-gray-900 text-gray-900
   dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400" id="accordion"
 - h2 id="accordion-heading-1"

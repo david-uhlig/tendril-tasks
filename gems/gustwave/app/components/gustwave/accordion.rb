@@ -14,10 +14,10 @@ module Gustwave
   #     <% end %>
   #   <% end %>
   #
-  # Opening an item closes the others, unless the accordion is +always_open+.
-  # Then the items open and close on their own:
+  # Opening an item closes the others. With +multiple+, several items can be
+  # open at once, and each opens and closes on its own:
   #
-  #   <%= render Gustwave::Accordion.new(always_open: true) do |accordion| %>
+  #   <%= render Gustwave::Accordion.new(multiple: true) do |accordion| %>
   #     <% accordion.with_item("What is Acme?", open: true) { |item| item.with_panel { "Acme is a company." } } %>
   #     <% accordion.with_item("Where is Acme?", open: true) { |item| item.with_panel { "Acme is in the desert." } } %>
   #   <% end %>
@@ -31,8 +31,8 @@ module Gustwave
   #   <% end %>
   #
   # The server renders the items' state: the first item given +open: true+ is
-  # open in an accordion that isn't +always_open+, every item given it in one
-  # that is. Flowbite's JavaScript opens and closes the items from there.
+  # open, or with +multiple+ every item given it. Flowbite's JavaScript opens
+  # and closes the items from there.
   #
   # === Active and inactive classes
   #
@@ -52,7 +52,7 @@ module Gustwave
     option :heading_tag, default: :h2, values: %i[h1 h2 h3 h4 h5 h6]
 
     # Lets several items be open at once. Opening an item closes the others otherwise.
-    toggle :always_open
+    toggle :multiple
 
     # The classes of the open and closed items' buttons for each +style+. A
     # +style+ also sets the classes of the items, see Gustwave::Accordions::Item.
@@ -81,19 +81,19 @@ module Gustwave
     }
 
     # @param id [String, nil] the id of the root element, which the ids of the items derive from. Defaults to a random id.
-    # @param always_open [Boolean] whether several items can be open at once. Defaults to +false+: opening an item closes the others.
+    # @param multiple [Boolean] whether several items can be open at once. Defaults to +false+: opening an item closes the others.
     # @param style [Symbol] the look of the accordion. Defaults to +:default+, a box. Valid values are +:default+ and +:divided+, plain lines between the items.
     # @param heading_tag [Symbol] the element around each item's button, i.e. its heading level. Defaults to +:h2+. Valid values are +:h1+ to +:h6+.
     # @param active_class [String, nil] classes of the open item's button that replace the style's, e.g. +"bg-blue-100 text-blue-600"+. They win conflicts with the style's classes.
     # @param inactive_class [String, nil] classes of the closed items' buttons that replace the style's. They win conflicts with the style's classes.
     # @param options [Hash] additional HTML attributes of the root element.
-    def initialize(id: nil, always_open: false, style: DEFAULT, heading_tag: DEFAULT, active_class: nil, inactive_class: nil, **options)
+    def initialize(id: nil, multiple: false, style: DEFAULT, heading_tag: DEFAULT, active_class: nil, inactive_class: nil, **options)
       @id = id || generate_random_id(prefix: "accordion")
       @active_class = active_class
       @inactive_class = inactive_class
       @options = options
 
-      select_options(always_open:, style:, heading_tag:)
+      select_options(multiple:, style:, heading_tag:)
     end
 
     def before_render
@@ -126,7 +126,7 @@ module Gustwave
     # Every item that asks to be open when several can be, else the first.
     def open_indexes
       requested = items.each_index.select { |index| items[index].open? }
-      option_value(:always_open) ? requested : requested.first(1)
+      option_value(:multiple) ? requested : requested.first(1)
     end
 
     # :only for a single item, otherwise :first, :middle or :last
@@ -140,7 +140,7 @@ module Gustwave
 
     def root_attributes
       data = (@options[:data] || {}).merge(
-        accordion: option_value(:always_open) ? "open" : "collapse",
+        accordion: option_value(:multiple) ? "open" : "collapse",
         "active-classes": @active_classes,
         "inactive-classes": @inactive_classes
       )

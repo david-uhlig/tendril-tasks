@@ -7,7 +7,7 @@ RSpec.describe "Gustwave::Collapse style snapshot", type: :component do
 
   style_snapshot "Gustwave::Collapse" do
     slots = lambda do |collapse|
-      collapse.with_trigger_generic { "Details" }
+      collapse.with_trigger { "Details" }
     end
 
     group :look, content: "Acme details", slots:, open: [ true, false ] do |**args|

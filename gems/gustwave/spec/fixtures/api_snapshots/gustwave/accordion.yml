@@ -2,15 +2,13 @@
 status: alpha
 constructor:
 - 'id: (optional)'
-- 'always_open: (optional)'
+- 'multiple: (optional)'
 - 'style: (optional)'
 - 'heading_tag: (optional)'
 - 'active_class: (optional)'
 - 'inactive_class: (optional)'
 - "**options"
 options:
-  always_open:
-    default: 'false'
   heading_tag:
     default: h2
     values:
@@ -20,6 +18,8 @@ options:
     - h4
     - h5
     - h6
+  multiple:
+    default: 'false'
   style:
     default: default
     values:

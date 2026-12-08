@@ -6,7 +6,7 @@ RSpec.describe "Gustwave::Accordion style snapshot", type: :component do
   self.style_snapshot_dir = File.expand_path("../../fixtures/style_snapshots", __dir__)
 
   style_snapshot "Gustwave::Accordion" do
-    group :look, style: %i[default divided], always_open: [ false, true ],
+    group :look, style: %i[default divided], multiple: [ false, true ],
           slots: ->(accordion) {
             accordion.with_item("First", open: true) { |item| item.with_panel { "First content" } }
             accordion.with_item("Second", open: true) { |item| item.with_panel { "Second content" } }

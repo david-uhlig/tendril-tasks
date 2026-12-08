@@ -1,4 +1,4 @@
-<%= render Gustwave::Accordion.new(always_open:, style:, heading_tag:) do |accordion| %>
+<%= render Gustwave::Accordion.new(multiple:, style:, heading_tag:) do |accordion| %>
   <% accordion.with_item("What is Gustwave?", open: true) do |item| %>
     <% item.with_panel do %>
       <%= render Gustwave::Paragraph.new("Gustwave is an open-source library of ViewComponents built on top of Tailwind CSS, including buttons, dropdowns, modals, navbars and more.", class: "mb-2") %>

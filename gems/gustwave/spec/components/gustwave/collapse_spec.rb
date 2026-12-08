@@ -39,9 +39,9 @@ RSpec.describe Gustwave::Collapse, type: :component do
   end
 
   describe "trigger" do
-    it "renders a generic trigger as a button wired to the target, right before it" do
+    it "renders the trigger as a button wired to the target, right before it" do
       render_inline(described_class.new(id: "details")) do |collapse|
-        collapse.with_trigger_generic { "Show" }
+        collapse.with_trigger { "Show" }
         "Acme details"
       end
 
@@ -50,53 +50,25 @@ RSpec.describe Gustwave::Collapse, type: :component do
       expect(Nokogiri::HTML.fragment(rendered_content).children.map(&:name)).to eq %w[button div]
     end
 
-    it "merges the attributes of a generic trigger with the wiring" do
+    it "merges the attributes of the trigger with the wiring" do
       render_inline(described_class.new(id: "details")) do |collapse|
-        collapse.with_trigger_generic(class: "underline", data: { x: "1" }, aria: { label: "Toggle" }) { "Show" }
+        collapse.with_trigger(class: "underline", data: { x: "1" }, aria: { label: "Toggle" }) { "Show" }
       end
 
       expect(page).to have_selector("button.underline[data-x='1'][data-collapse-toggle='details'][aria-label='Toggle'][aria-controls='details']")
     end
 
-    it "lets a generic trigger replace its type" do
-      render_inline(described_class.new(id: "details")) { |collapse| collapse.with_trigger_generic(type: "submit") { "Show" } }
+    it "lets the trigger replace its type" do
+      render_inline(described_class.new(id: "details")) { |collapse| collapse.with_trigger(type: "submit") { "Show" } }
 
       expect(page).to have_selector("button[type='submit']")
     end
 
-    it "renders a component trigger, Buttons::Inline by default" do
-      render_inline(described_class.new(id: "details")) { |collapse| collapse.with_trigger_component("Show", class: "underline") }
-
-      expect(page).to have_selector("button.underline[data-collapse-toggle='details'][aria-controls='details'][aria-expanded='false']", text: "Show")
-    end
-
-    it "renders another component as the trigger with the wiring merged into its options" do
-      render_inline(described_class.new(id: "details")) do |collapse|
-        collapse.with_trigger_component("Show", component: Gustwave::Buttons::Default, color: :none, size: :none, data: { x: "1" })
-      end
-
-      expect(page).to have_selector("button[data-x='1'][data-collapse-toggle='details'][aria-controls='details']", text: "Show")
-    end
-
-    it "passes the block of a component trigger on as its content" do
-      render_inline(described_class.new(id: "details")) do |collapse|
-        collapse.with_trigger_component(component: Gustwave::Buttons::Inline) { "Show" }
-      end
-
-      expect(page).to have_selector("button[data-collapse-toggle='details']", text: "Show")
-    end
-
-    it "marks a generic trigger expanded when the collapse is open" do
-      render_inline(described_class.new(id: "details", open: true)) { |collapse| collapse.with_trigger_generic { "Hide" } }
+    it "marks the trigger expanded when the collapse is open" do
+      render_inline(described_class.new(id: "details", open: true)) { |collapse| collapse.with_trigger { "Hide" } }
 
       expect(page).to have_selector("button[aria-expanded='true']")
       expect(page).to have_no_selector("div#details.hidden")
-    end
-
-    it "marks a component trigger expanded when the collapse is open" do
-      render_inline(described_class.new(id: "details", open: true)) { |collapse| collapse.with_trigger_component("Hide") }
-
-      expect(page).to have_selector("button[aria-expanded='true']")
     end
   end
 
