@@ -197,4 +197,142 @@ RSpec.describe Gustwave::Form::Datepicker, type: :component do
       expect(input["aria-invalid"]).to be_nil
     end
   end
+
+  describe "the default format" do
+    after { I18n.reload! }
+
+    def render_in_german(date_format, component = described_class.new)
+      I18n.backend.store_translations(:de, date: { formats: { default: date_format } })
+      I18n.with_locale(:de) { render_inline(component) }
+    end
+
+    it "is yyyy-mm-dd for English" do
+      render_inline(described_class.new)
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "follows the locale's date format" do
+      render_in_german("%d.%m.%Y")
+
+      expect(input["datepicker-format"]).to eq("dd.mm.yyyy")
+    end
+
+    it "keeps unpadded days and months" do
+      render_in_german("%-d.%-m.%Y")
+
+      expect(input["datepicker-format"]).to eq("d.m.yyyy")
+    end
+
+    it "renders a bound date in the locale's format" do
+      render_in_german("%d.%m.%Y", described_class.new(:due_on, form: form_builder(task(due_on: Date.new(2026, 12, 24)))))
+
+      expect(input[:value]).to eq("24.12.2026")
+    end
+
+    it "is yyyy-mm-dd for a locale format Rails misreads" do
+      render_in_german("%m/%d/%Y")
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "is yyyy-mm-dd for a locale format with a month name" do
+      render_in_german("%d. %B %Y")
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "is yyyy-mm-dd for a locale format with a two-digit year" do
+      render_in_german("%d.%m.%y")
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "gives way to the caller's format" do
+      render_in_german("%d.%m.%Y", described_class.new(format: "yyyy-mm-dd"))
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+  end
+
+  describe "the calendar's locale" do
+    # The fixture keeps the German names out of this file, which the spell
+    # checker reads as English.
+    let(:german_dates) { YAML.load_file(File.expand_path("../../../fixtures/locales/de_dates.yml", __dir__)).fetch("de").deep_symbolize_keys }
+    let(:names) { german_dates[:date] }
+
+    def locale_value
+      JSON.parse(input["data-gustwave--datepicker-locale-value"])
+    end
+
+    after { I18n.reload! }
+
+    it "leaves English to Flowbite, without a controller" do
+      render_inline(described_class.new)
+
+      expect(input["datepicker-language"]).to be_nil
+      expect(input["data-controller"]).to be_nil
+      expect(input[:id]).to be_nil
+    end
+
+    context "with German day and month names" do
+      before { I18n.backend.store_translations(:de, german_dates) }
+
+      it "renders the language and the controller" do
+        I18n.with_locale(:de) { render_inline(described_class.new(id: "starts_on")) }
+
+        expect(input["datepicker-language"]).to eq("de")
+        expect(input["data-controller"]).to eq("gustwave--datepicker")
+        expect(input[:id]).to eq("starts_on")
+      end
+
+      it "renders the locale from the date translations and its own" do
+        I18n.with_locale(:de) { render_inline(described_class.new) }
+
+        expect(locale_value).to eq(
+          "days" => names[:day_names],
+          "daysShort" => names[:abbr_day_names],
+          "daysMin" => names[:abbr_day_names].map { _1.first(2) },
+          "months" => names[:month_names].compact,
+          "monthsShort" => names[:abbr_month_names].compact,
+          "today" => "Heute",
+          "clear" => "Löschen",
+          "weekStart" => 1
+        )
+      end
+
+      it "keeps the caller's controllers" do
+        I18n.with_locale(:de) { render_inline(described_class.new(data: { controller: "acme" })) }
+
+        expect(input["data-controller"]).to eq("acme gustwave--datepicker")
+      end
+
+      it "gives an input without an ID one, for the controller to find the calendar" do
+        I18n.with_locale(:de) { render_inline(described_class.new) }
+
+        expect(input[:id]).to match(/\Adatepicker-[a-z0-9]{8}\z/)
+      end
+
+      it "keeps the ID of a bound input" do
+        I18n.with_locale(:de) { render_inline(described_class.new(:due_on, form: form_builder(task))) }
+
+        expect(input[:id]).to eq("task_due_on")
+      end
+    end
+
+    it "keeps the English calendar for a locale without day names" do
+      I18n.with_locale(:de) { render_inline(described_class.new) }
+
+      expect(input["datepicker-language"]).to be_nil
+      expect(input["data-controller"]).to be_nil
+    end
+
+    it "keeps the English calendar for a locale missing one list of names" do
+      I18n.backend.store_translations(:de, date: german_dates[:date].except(:abbr_day_names))
+
+      I18n.with_locale(:de) { render_inline(described_class.new) }
+
+      expect(input["datepicker-language"]).to be_nil
+    end
+  end
 end
