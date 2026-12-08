@@ -592,7 +592,7 @@ pages:
     title: Form elements
     status: previewed
     preview: gustwave/drawer/event_form
-    note: The heading's mb-6 and uppercase are passed as classes, and its calendar icon is 16px where Flowbite's is 14px. The search's Add button has no user-plus icon, since a trailing action button takes text only.
+    note: The heading's mb-6 and uppercase are passed as classes, and its calendar icon is 16px where Flowbite's is 14px.
   - id: drawer-placement-left-example
     title: Placement > Left drawer
     status: previewed

@@ -17,12 +17,12 @@
     <% end %>
 
     <%= render Gustwave::Form::Field.new(class: "mb-6") do |field| %>
-      <% field.with_control_renderable(Gustwave::Form::Datepicker.new(id: "event-date", placeholder: "Select date", autohide: true, buttons: true, aria: { label: "Date" })) %>
+      <% field.with_control_datepicker(id: "event-date", placeholder: "Select date", autohide: true, buttons: true, aria: { label: "Date" }) %>
     <% end %>
 
     <div class="mb-4">
       <%= render Gustwave::Form::Input.new(type: :search, id: "guests", placeholder: "Add guest email", required: true, aria: { label: "Invite guests" }) do |input| %>
-        <% input.with_trailing_action_button("Add", type: :button) %>
+        <% input.with_trailing_action_button("Add", type: :button) { |button| button.with_leading_visual_icon(:user_add) } %>
       <% end %>
     </div>
 
