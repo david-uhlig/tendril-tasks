@@ -224,6 +224,7 @@ Gustwave has the following controls built in:
 | `Gustwave::Form::Textarea` | A multi-line text field |
 | `Gustwave::Form::RichTextarea` | A rich text editor, Lexxy or Trix, in a frame with its toolbar |
 | `Gustwave::Form::FileInput` | A file input that picks files to upload |
+| `Gustwave::Form::Dropzone` | A box that picks files to upload, by click or by dropping them on it |
 | `Gustwave::Form::Select` | A drop-down list, or with `multiple` a list box |
 | `Gustwave::Form::Toggle` | A checkbox shown as a switch, for a yes or no answer |
 | `Gustwave::Form::Checkbox` | A checkbox, for a yes or no answer or one of several options |

@@ -1708,9 +1708,9 @@ pages:
     preview: gustwave/form/file_input/sizes
   - id: file-upload-dropzone-example
     title: Dropzone
-    status: blocked
-    needs: dropzone
-    note: A styled label around a hidden file input, a pattern of its own that waits for a dropzone component.
+    status: previewed
+    preview: gustwave/form/dropzone/default
+    note: The box is a <div> with the file input laid transparently over it, where Flowbite has a <label> around a hidden input, so the input keeps keyboard focus, takes dropped files without JavaScript and isn't a second label inside a field. The outer flex wrapper is left out, since the box is w-full.
   forms/floating-label:
   - id: default-floating-label-example
     title: Floating label example
