@@ -43,7 +43,7 @@ module Gustwave
       # The change event of the input, which lists the chosen files.
       CHANGE_ACTION = "change->gustwave--dropzone#showFiles"
 
-      # The box around the input, the root element, with the classes shared by every size and validation state
+      # The box around the input, the root element, with the classes shared by every validation state
       part :wrapper, "relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer"
 
       # The content of the box: the visuals, the prompt, the block and the chosen files
@@ -146,7 +146,7 @@ module Gustwave
         options.merge(aria: aria.merge(describedby: [ aria[:describedby], @body_id ].compact_blank.join(" ")))
       end
 
-      # @return [ActiveSupport::SafeBuffer] the prompt, with its block of text.
+      # @return [ActiveSupport::SafeBuffer] the prompt, from the translations.
       def prompt_element
         tag.p(t(".prompt_html"), **attributes_for(:prompt, @prompt_options))
       end
