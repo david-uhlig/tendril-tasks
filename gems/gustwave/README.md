@@ -221,6 +221,7 @@ Gustwave has the following controls built in:
 | Component | Renders |
 |---|---|
 | `Gustwave::Form::Input` | A single-line input field, e.g. for text, an email address or a date |
+| `Gustwave::Form::Datepicker` | A text input that opens a calendar to pick a date, through Flowbite's JavaScript |
 | `Gustwave::Form::Textarea` | A multi-line text field |
 | `Gustwave::Form::RichTextarea` | A rich text editor, Lexxy or Trix, in a frame with its toolbar |
 | `Gustwave::Form::FileInput` | A file input that picks files to upload |
