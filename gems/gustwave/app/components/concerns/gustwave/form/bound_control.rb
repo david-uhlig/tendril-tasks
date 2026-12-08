@@ -267,6 +267,18 @@ module Gustwave
 
         form.class.new(form.object_name, ErrorlessObject.new(form.object), helpers, form.options)
       end
+
+      # The options of an unbound file input with +direct_upload+ turned into
+      # Rails' +data-direct-upload-url+, as +file_field+ does for a bound one.
+      #
+      # @param options [Hash] the input's HTML attributes.
+      # @return [Hash] the attributes without +direct_upload+.
+      def direct_upload_options(options)
+        options = options.dup
+        return options unless options.delete(:direct_upload) && helpers.respond_to?(:rails_direct_uploads_url)
+
+        options.merge("data-direct-upload-url": helpers.rails_direct_uploads_url)
+      end
     end
   end
 end
