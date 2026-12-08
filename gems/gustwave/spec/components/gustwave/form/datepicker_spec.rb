@@ -198,6 +198,63 @@ RSpec.describe Gustwave::Form::Datepicker, type: :component do
     end
   end
 
+  describe "the default format" do
+    after { I18n.reload! }
+
+    def render_in_german(date_format, component = described_class.new)
+      I18n.backend.store_translations(:de, date: { formats: { default: date_format } })
+      I18n.with_locale(:de) { render_inline(component) }
+    end
+
+    it "is yyyy-mm-dd for English" do
+      render_inline(described_class.new)
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "follows the locale's date format" do
+      render_in_german("%d.%m.%Y")
+
+      expect(input["datepicker-format"]).to eq("dd.mm.yyyy")
+    end
+
+    it "keeps unpadded days and months" do
+      render_in_german("%-d.%-m.%Y")
+
+      expect(input["datepicker-format"]).to eq("d.m.yyyy")
+    end
+
+    it "renders a bound date in the locale's format" do
+      render_in_german("%d.%m.%Y", described_class.new(:due_on, form: form_builder(task(due_on: Date.new(2026, 12, 24)))))
+
+      expect(input[:value]).to eq("24.12.2026")
+    end
+
+    it "is yyyy-mm-dd for a locale format Rails misreads" do
+      render_in_german("%m/%d/%Y")
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "is yyyy-mm-dd for a locale format with a month name" do
+      render_in_german("%d. %B %Y")
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "is yyyy-mm-dd for a locale format with a two-digit year" do
+      render_in_german("%d.%m.%y")
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+
+    it "gives way to the caller's format" do
+      render_in_german("%d.%m.%Y", described_class.new(format: "yyyy-mm-dd"))
+
+      expect(input["datepicker-format"]).to eq("yyyy-mm-dd")
+    end
+  end
+
   describe "the calendar's locale" do
     # The fixture keeps the German names out of this file, which the spell
     # checker reads as English.

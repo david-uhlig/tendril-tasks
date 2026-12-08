@@ -8,12 +8,17 @@ module Gustwave
     # calendar needs Flowbite's JavaScript, which the turbo bundle starts on
     # +turbo:load+.
     #
-    # <b>Keep the default format, +yyyy-mm-dd+, for Rails date attributes.</b>
-    # Flowbite's own default, +mm/dd/yyyy+, is read by Rails' date type as
+    # <b>Rails date attributes need a format Rails reads back.</b> Flowbite's
+    # own default, +mm/dd/yyyy+, is read by Rails' date type as
     # day/month/year: a date whose day is above 12 is lost, and one whose day
     # is 12 or below is saved with day and month swapped. Neither raises an
     # error. A bound datepicker raises for such a format, and renders the
     # attribute's date in its format.
+    #
+    # The default format follows the locale's +date.formats.default+, e.g.
+    # +%d.%m.%Y+ becomes +dd.mm.yyyy+, when it has only numeric days, months
+    # and four-digit years in an order Rails reads back. Otherwise, e.g. for
+    # +%m/%d/%Y+, it is +yyyy-mm-dd+.
     #
     # The calendar speaks +I18n.locale+. Flowbite only ships English, so in
     # any other locale the +gustwave--datepicker+ Stimulus controller
@@ -43,8 +48,13 @@ module Gustwave
     # @status alpha
     class Datepicker < Input
       # The format Flowbite's own datepicker reads when none is given is
-      # +mm/dd/yyyy+, which Rails misreads, so the component uses this one.
+      # +mm/dd/yyyy+, which Rails misreads, so the component uses this one
+      # when the locale's date format isn't one Rails reads back.
       DEFAULT_FORMAT = "yyyy-mm-dd"
+
+      # The strftime directives of a locale's date format that have a
+      # flowbite-datepicker token.
+      STRFTIME_TOKENS = { "%d" => "dd", "%-d" => "d", "%e" => "d", "%m" => "mm", "%-m" => "m", "%Y" => "yyyy" }.freeze
 
       # The tokens of flowbite-datepicker's formats.
       FORMAT_TOKENS = /dd?|DD?|mm?|MM?|yy?(?:yy)?/
@@ -60,7 +70,7 @@ module Gustwave
       # The parts of the numeric tokens, in the order a Rails date reads them.
       TOKEN_PARTS = { "d" => :day, "dd" => :day, "m" => :month, "mm" => :month, "yyyy" => :year }.freeze
       RAILS_SAFE_ORDERS = [ %i[year month day], %i[day month year] ].freeze
-      private_constant :FORMAT_TOKENS, :FORMAT_NAME_TOKENS, :TOKEN_PARTS, :RAILS_SAFE_ORDERS
+      private_constant :FORMAT_TOKENS, :FORMAT_NAME_TOKENS, :TOKEN_PARTS, :RAILS_SAFE_ORDERS, :STRFTIME_TOKENS
 
       option :type, default: :text, values: %i[text], internal: true
       derive :helper, from: :type, values: { text: :text_field }
@@ -76,7 +86,7 @@ module Gustwave
       # @param autohide [Boolean] whether the calendar closes once a date is picked. Defaults to +false+.
       # @param buttons [Boolean] whether the calendar shows the "Today" and "Clear" buttons. Defaults to +false+.
       # @param autoselect_today [Boolean] whether the "Today" button picks today, instead of only showing it. Only valid with +buttons: true+. Defaults to +false+.
-      # @param format [String] the date format, e.g. <tt>"yyyy-mm-dd"</tt>. Defaults to +yyyy-mm-dd+. A bound datepicker needs a format Rails reads as a date, see the class docs.
+      # @param format [String] the date format, e.g. <tt>"yyyy-mm-dd"</tt>. Defaults to the locale's +date.formats.default+ when Rails reads it back, otherwise +yyyy-mm-dd+. A bound datepicker needs a format Rails reads as a date, see the class docs.
       # @param min_date [String, Date, Time, nil] the first date that can be picked. Dates are formatted with +format+.
       # @param max_date [String, Date, Time, nil] the last date that can be picked. Dates are formatted with +format+.
       # @param orientation [Symbol] where the calendar opens, relative to the input: +:auto+, +:top+, +:bottom+, +:left+, +:right+, +:top_left+, +:top_right+, +:bottom_left+ or +:bottom_right+. Defaults to +:bottom+.
@@ -86,7 +96,7 @@ module Gustwave
       # @param options [Hash] the HTML attributes of the +<input>+. Attributes named +datepicker+ or +datepicker-*+ are replaced by the datepicker's own.
       # @raise [ArgumentError] for an +attribute+ without +form+, for +autoselect_today+ without +buttons+ in strict mode, and for a bound datepicker whose +format+ Rails can't read as a date.
       def initialize(attribute = nil, form: nil, size: DEFAULT, validation: DEFAULT, autohide: false, buttons: false,
-                     autoselect_today: false, format: DEFAULT_FORMAT, min_date: nil, max_date: nil, orientation: DEFAULT,
+                     autoselect_today: false, format: nil, min_date: nil, max_date: nil, orientation: DEFAULT,
                      title: nil, icon: :calendar_month, trailing_icon: nil, **options)
         super(attribute, form:, type: :text, size:, validation:, icon:, trailing_icon:, **options)
         @autohide = ActiveModel::Type::Boolean.new.cast(autohide) == true
@@ -97,9 +107,9 @@ module Gustwave
 
           @autoselect_today = false
         end
-        @format = format.presence || DEFAULT_FORMAT
-        @min_date = format_date(min_date)
-        @max_date = format_date(max_date)
+        @given_format = format.presence
+        @given_min_date = min_date
+        @given_max_date = max_date
         @title = title.presence
         select_options(orientation:)
       end
@@ -107,7 +117,11 @@ module Gustwave
       # @return [void]
       def before_render
         super
-        if bound? && !rails_safe_format?
+        # Resolved at render time, so the default follows the locale the page renders in.
+        @format = @given_format || locale_format
+        @min_date = format_date(@given_min_date)
+        @max_date = format_date(@given_max_date)
+        if bound? && !rails_safe_format?(@format)
           raise ArgumentError, "Gustwave::Form::Datepicker is bound to #{bound_attribute.inspect} with the format #{@format.inspect}, " \
                                "which Rails' date type would misread. Use numeric day, month and year tokens in year-month-day " \
                                "or day-month-year order, e.g. \"yyyy-mm-dd\" or \"dd.mm.yyyy\"."
@@ -184,9 +198,23 @@ module Gustwave
       # Flowbite reads a date in the datepicker's format, and Rails' date
       # type reads the numeric tokens of day, month and year in year-month-day
       # or day-month-year order, so the format must have exactly those.
-      def rails_safe_format?
-        parts = @format.scan(FORMAT_TOKENS).map { |token| TOKEN_PARTS[token] }
+      def rails_safe_format?(format)
+        parts = format.scan(FORMAT_TOKENS).map { |token| TOKEN_PARTS[token] }
         RAILS_SAFE_ORDERS.include?(parts)
+      end
+
+      # The locale's +date.formats.default+ in flowbite-datepicker's tokens,
+      # or DEFAULT_FORMAT when it has a directive without a token, e.g. a
+      # month name, or isn't in an order Rails reads back.
+      def locale_format
+        strftime = I18n.t("date.formats.default", default: nil)
+        return DEFAULT_FORMAT unless strftime.is_a?(String)
+
+        directives = strftime.scan(/%-?[[:alpha:]]/)
+        return DEFAULT_FORMAT unless directives.all? { |directive| STRFTIME_TOKENS.key?(directive) }
+
+        format = strftime.gsub(/%-?[[:alpha:]]/, STRFTIME_TOKENS)
+        rails_safe_format?(format) ? format : DEFAULT_FORMAT
       end
 
       def bound_date_value
