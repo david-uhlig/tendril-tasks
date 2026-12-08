@@ -1,0 +1,245 @@
+---
+look style=:default position=:only open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 rounded-t-xl
+  text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+look style=:default position=:only open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100
+  items-center justify-between p-5 rounded-t-xl text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+look style=:default position=:first open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 rounded-t-xl
+  text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+look style=:default position=:first open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border border-b-0 border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100
+  items-center justify-between p-5 rounded-t-xl text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+look style=:default position=:middle open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-gray-900
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+look style=:default position=:middle open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border border-b-0 border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100
+  items-center justify-between p-5 text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+look style=:default position=:last open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-gray-900
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+look style=:default position=:last open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100
+  items-center justify-between p-5 text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+look style=:divided position=:only open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border-b border-gray-200 dark:border-gray-700 flex font-medium
+  gap-3 items-center justify-between py-5 text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided position=:only open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border-b border-gray-200 dark:border-gray-700 flex font-medium gap-3
+  items-center justify-between py-5 text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided position=:first open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border-b border-gray-200 dark:border-gray-700 flex font-medium
+  gap-3 items-center justify-between py-5 text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided position=:first open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border-b border-gray-200 dark:border-gray-700 flex font-medium gap-3
+  items-center justify-between py-5 text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided position=:middle open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border-b border-gray-200 dark:border-gray-700 flex font-medium
+  gap-3 items-center justify-between py-5 text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided position=:middle open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border-b border-gray-200 dark:border-gray-700 flex font-medium gap-3
+  items-center justify-between py-5 text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided position=:last open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border-b border-gray-200 dark:border-gray-700 flex font-medium
+  gap-3 items-center justify-between py-5 text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="heading" id="body"
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided position=:last open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border-b border-gray-200 dark:border-gray-700 flex font-medium gap-3
+  items-center justify-between py-5 text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+parts arrow=:chevron_up_compact open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 rounded-t-xl
+  text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  h-5 shrink-0 w-5'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": bg-gray-50'
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5 text-sm'
+parts arrow=:chevron_up_compact open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border border-b-0 border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100
+  items-center justify-between p-5 rounded-t-xl text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  h-5 shrink-0 w-5'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": bg-gray-50 hidden'
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5 text-sm'
+parts arrow=nil open=true:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="true" data-accordion-target="#body"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 rounded-t-xl
+  text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  h-5 shrink-0 w-5'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": bg-gray-50'
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5 text-sm'
+parts arrow=nil open=false:
+- h2 id="heading"
+- 'button aria-controls="body" aria-expanded="false" data-accordion-target="#body"
+  type="button": border border-b-0 border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 flex focus:ring-4 focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100
+  items-center justify-between p-5 rounded-t-xl text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  h-5 shrink-0 w-5'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="heading" id="body": bg-gray-50 hidden'
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5 text-sm'

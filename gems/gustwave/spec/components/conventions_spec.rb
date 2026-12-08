@@ -124,6 +124,10 @@ RSpec.describe "Component conventions" do
   known_violations = {}
 
   exceptions = {
+    "Gustwave::Accordion" => {
+      "class_keyword: active_class" => "State classes Flowbite's JavaScript swaps on an opened item's button (D5, D30).",
+      "class_keyword: inactive_class" => "State classes Flowbite's JavaScript swaps on a closed item's button (D5, D30)."
+    },
     "Gustwave::Dropdown" => {
       "icon_keyword: icon" => "Shorthand for the default trigger; the trigger slot's generic and component types render any visual.",
       "icon_keyword: trailing_icon" => "Shorthand for the default trigger; the trigger slot's generic and component types render any visual."

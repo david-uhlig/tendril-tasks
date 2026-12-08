@@ -1,0 +1,390 @@
+---
+look style=:default multiple=false:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="false" data-accordion-target="#accordion-body-2"
+  type="button": border border-b-0 border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-gray-500
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-2" id="accordion-body-2": hidden'
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-3"
+- 'button aria-controls="accordion-body-3" aria-expanded="false" data-accordion-target="#accordion-body-3"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-gray-500
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-3" id="accordion-body-3": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+look style=:default multiple=true:
+- div data-accordion="open" data-active-classes="bg-gray-100 dark:bg-gray-800 text-gray-900
+  dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400" id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="true" data-accordion-target="#accordion-body-2"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-2" id="accordion-body-2"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-3"
+- 'button aria-controls="accordion-body-3" aria-expanded="false" data-accordion-target="#accordion-body-3"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-gray-500
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-3" id="accordion-body-3": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+look style=:divided multiple=false:
+- div data-accordion="collapse" data-active-classes="bg-white dark:bg-gray-900 text-gray-900
+  dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400" id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-700
+  dark:text-white flex font-medium gap-3 items-center justify-between py-5 text-gray-900
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="false" data-accordion-target="#accordion-body-2"
+  type="button": border-b border-gray-200 dark:border-gray-700 dark:text-gray-400
+  flex font-medium gap-3 items-center justify-between py-5 text-gray-500 text-start
+  w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-2" id="accordion-body-2": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+- h2 id="accordion-heading-3"
+- 'button aria-controls="accordion-body-3" aria-expanded="false" data-accordion-target="#accordion-body-3"
+  type="button": border-b border-gray-200 dark:border-gray-700 dark:text-gray-400
+  flex font-medium gap-3 items-center justify-between py-5 text-gray-500 text-start
+  w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-3" id="accordion-body-3": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+look style=:divided multiple=true:
+- div data-accordion="open" data-active-classes="bg-white dark:bg-gray-900 text-gray-900
+  dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400" id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-700
+  dark:text-white flex font-medium gap-3 items-center justify-between py-5 text-gray-900
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="true" data-accordion-target="#accordion-body-2"
+  type="button": bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-700
+  dark:text-white flex font-medium gap-3 items-center justify-between py-5 text-gray-900
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-2" id="accordion-body-2"
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+- h2 id="accordion-heading-3"
+- 'button aria-controls="accordion-body-3" aria-expanded="false" data-accordion-target="#accordion-body-3"
+  type="button": border-b border-gray-200 dark:border-gray-700 dark:text-gray-400
+  flex font-medium gap-3 items-center justify-between py-5 text-gray-500 text-start
+  w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-3" id="accordion-body-3": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+single style=:default:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="false" data-accordion-target="#accordion-body-1"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 rounded-t-xl
+  text-gray-500 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-1" id="accordion-body-1": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+single style=:divided:
+- div data-accordion="collapse" data-active-classes="bg-white dark:bg-gray-900 text-gray-900
+  dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400" id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="false" data-accordion-target="#accordion-body-1"
+  type="button": border-b border-gray-200 dark:border-gray-700 dark:text-gray-400
+  flex font-medium gap-3 items-center justify-between py-5 text-gray-500 text-start
+  w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-1" id="accordion-body-1": hidden'
+- 'div: border-b border-gray-200 dark:border-gray-700 py-5'
+heading_tag heading_tag=:h1:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h1 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+heading_tag heading_tag=:h2:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+heading_tag heading_tag=:h3:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h3 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+heading_tag heading_tag=:h4:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h4 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+heading_tag heading_tag=:h5:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h5 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+heading_tag heading_tag=:h6:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h6 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+state_classes active_class=nil inactive_class=nil:
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="false" data-accordion-target="#accordion-body-2"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-gray-500
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-2" id="accordion-body-2": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+state_classes active_class=nil inactive_class="text-slate-500":
+- div data-accordion="collapse" data-active-classes="bg-gray-100 dark:bg-gray-800
+  text-gray-900 dark:text-white" data-inactive-classes="dark:text-gray-400 text-slate-500"
+  id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-gray-100 border border-b-0 border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-gray-900 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="false" data-accordion-target="#accordion-body-2"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-slate-500
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-2" id="accordion-body-2": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+state_classes active_class="bg-blue-100 text-blue-600" inactive_class=nil:
+- div data-accordion="collapse" data-active-classes="dark:bg-gray-800 dark:text-white
+  bg-blue-100 text-blue-600" data-inactive-classes="text-gray-500 dark:text-gray-400"
+  id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-blue-100 border border-b-0 border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-blue-600 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="false" data-accordion-target="#accordion-body-2"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-gray-500
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-2" id="accordion-body-2": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'
+state_classes active_class="bg-blue-100 text-blue-600" inactive_class="text-slate-500":
+- div data-accordion="collapse" data-active-classes="dark:bg-gray-800 dark:text-white
+  bg-blue-100 text-blue-600" data-inactive-classes="dark:text-gray-400 text-slate-500"
+  id="accordion"
+- h2 id="accordion-heading-1"
+- 'button aria-controls="accordion-body-1" aria-expanded="true" data-accordion-target="#accordion-body-1"
+  type="button": bg-blue-100 border border-b-0 border-gray-200 dark:bg-gray-800 dark:border-gray-700
+  dark:focus:ring-gray-800 dark:hover:bg-gray-800 dark:text-white flex focus:ring-4
+  focus:ring-gray-200 font-medium gap-3 hover:bg-gray-100 items-center justify-between
+  p-5 rounded-t-xl text-blue-600 text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- div aria-labelledby="accordion-heading-1" id="accordion-body-1"
+- 'div: border border-b-0 border-gray-200 dark:border-gray-700 p-5'
+- h2 id="accordion-heading-2"
+- 'button aria-controls="accordion-body-2" aria-expanded="false" data-accordion-target="#accordion-body-2"
+  type="button": border border-b border-gray-200 dark:border-gray-700 dark:focus:ring-gray-800
+  dark:hover:bg-gray-800 dark:text-gray-400 flex focus:ring-4 focus:ring-gray-200
+  font-medium gap-3 hover:bg-gray-100 items-center justify-between p-5 text-slate-500
+  text-start w-full'
+- span
+- 'svg aria-hidden="true" data-accordion-icon="true" fill="none" height="6" viewBox="0
+  0 10 6" width="10" xmlns="http://www.w3.org/2000/svg": h-3 rotate-180 shrink-0 w-3'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'div aria-labelledby="accordion-heading-2" id="accordion-body-2": hidden'
+- 'div: border border-b border-gray-200 border-t-0 dark:border-gray-700 p-5'

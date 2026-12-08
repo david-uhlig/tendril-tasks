@@ -9,9 +9,9 @@ RSpec.describe "The Flowbite manifest" do
   statuses = %w[previewed composable tailwind feature_gap partial blocked out_of_scope].freeze
   # Missing components and features that examples are waiting for.
   needs = %w[
-    accordion blockquote bottom-navigation breadcrumb carousel chat-bubble checkbox clipboard collapse datepicker
+    blockquote bottom-navigation breadcrumb carousel chat-bubble checkbox clipboard datepicker
     dropdown-item dropzone floating-label input-counter input-group input-icon list list-group pin-input progress
-    rating search-input sidebar skeleton speed-dial-menu video
+    rating search-input sidebar skeleton speed-dial-menu tabs-select video
   ].freeze
   keys = %w[id title status preview params needs note].freeze
 
