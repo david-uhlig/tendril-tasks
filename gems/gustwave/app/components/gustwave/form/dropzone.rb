@@ -22,8 +22,8 @@ module Gustwave
     # without JavaScript, and in a field the field's label stays the only label.
     #
     # The +gustwave--dropzone+ Stimulus controller highlights the box while
-    # files are dragged over it and lists the chosen file names. With a bound
-    # attribute, +direct_upload: true+ works as on Rails' +file_field+.
+    # files are dragged over it and lists the chosen file names.
+    # +direct_upload: true+ works as on Rails' +file_field+, bound or not.
     #
     # +options+ are the attributes of the +<input>+, so the box's size goes in
     # +wrapper_options:+, e.g. <tt>wrapper_options: { class: "h-48" }</tt>.
@@ -168,7 +168,7 @@ module Gustwave
           bound_form.multipart = true
           render_bound_element(:file_field, bound_form, bound_attribute, @input_options)
         else
-          tag.input(**@input_options, type: :file)
+          tag.input(**direct_upload_options(@input_options), type: :file)
         end
       end
     end

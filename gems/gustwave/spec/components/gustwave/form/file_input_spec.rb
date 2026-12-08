@@ -114,6 +114,27 @@ RSpec.describe Gustwave::Form::FileInput, type: :component do
     it "raises for an attribute without a form" do
       expect { described_class.new(:avatar) }.to raise_error(ArgumentError, /Gustwave::Form::FileInput needs `form:`/)
     end
+
+    it "turns direct_upload: true into Active Storage's direct upload URL, without a direct_upload attribute" do
+      render_inline(described_class.new(name: "avatar", direct_upload: true))
+
+      expect(file_input["data-direct-upload-url"]).to end_with("/rails/active_storage/direct_uploads")
+      expect(file_input[:direct_upload]).to be_nil
+    end
+
+    it "keeps the data attributes next to the direct upload URL" do
+      render_inline(described_class.new(name: "avatar", direct_upload: true, data: { a: 1 }))
+
+      expect(file_input["data-a"]).to eq("1")
+      expect(file_input["data-direct-upload-url"]).to end_with("/rails/active_storage/direct_uploads")
+    end
+
+    it "adds neither the URL nor a direct_upload attribute for direct_upload: false" do
+      render_inline(described_class.new(name: "avatar", direct_upload: false))
+
+      expect(file_input[:"data-direct-upload-url"]).to be_nil
+      expect(file_input[:direct_upload]).to be_nil
+    end
   end
 
   describe "with a form" do
@@ -144,6 +165,13 @@ RSpec.describe Gustwave::Form::FileInput, type: :component do
 
       expect(page).to have_css("input[type='file']#task_title[name='task[title]']")
       expect(page).to have_no_css("label")
+    end
+
+    it "passes direct_upload on as Rails' file_field does" do
+      render_inline(described_class.new(:title, form: form_builder, direct_upload: true))
+
+      expect(file_input["data-direct-upload-url"]).to end_with("/rails/active_storage/direct_uploads")
+      expect(file_input[:direct_upload]).to be_nil
     end
 
     it "follows the builder's index and namespace" do

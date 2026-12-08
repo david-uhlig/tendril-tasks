@@ -200,6 +200,23 @@ RSpec.describe Gustwave::Form::Dropzone, type: :component do
     end
   end
 
+  describe "without a form" do
+    it "turns direct_upload: true into Active Storage's direct upload URL, and keeps the controller's target" do
+      render_inline(described_class.new(name: "files", direct_upload: true))
+
+      expect(file_input["data-direct-upload-url"]).to end_with("/rails/active_storage/direct_uploads")
+      expect(file_input[:direct_upload]).to be_nil
+      expect(file_input["data-gustwave--dropzone-target"]).to eq("input")
+    end
+
+    it "adds neither the URL nor a direct_upload attribute for direct_upload: false" do
+      render_inline(described_class.new(name: "files", direct_upload: false))
+
+      expect(file_input[:"data-direct-upload-url"]).to be_nil
+      expect(file_input[:direct_upload]).to be_nil
+    end
+  end
+
   describe "bound" do
     it "names a multiple input as a list and marks the form as multipart" do
       form = form_builder
