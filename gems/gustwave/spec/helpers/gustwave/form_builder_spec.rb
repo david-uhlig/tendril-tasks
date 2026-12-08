@@ -217,6 +217,17 @@ RSpec.describe Gustwave::FormBuilder, type: :component do
     end
   end
 
+  describe "#dropzone" do
+    it "renders a field with a dropzone, its label and its helper text" do
+      html = parse(gustwave_form.dropzone(:title, label: "Attachments", helper_text: "Up to 10 MB"))
+
+      expect(html).to have_css("label[for='task_title']", text: "Attachments")
+      expect(html).to have_css("div[data-controller='gustwave--dropzone'] input[type='file'][name='task[title]'][id='task_title']")
+      expect(html).to have_css("p#task_title_helper_text", text: "Up to 10 MB")
+      expect(html.find("input")["aria-describedby"]).to start_with("task_title_helper_text ")
+    end
+  end
+
   describe "#range_field" do
     it "renders a field with a range" do
       html = parse(gustwave_form.range_field(:progress))

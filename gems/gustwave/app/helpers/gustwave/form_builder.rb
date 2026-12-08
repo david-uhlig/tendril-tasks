@@ -5,7 +5,7 @@ module Gustwave
   # field and select helpers as Gustwave::Form::Field with a
   # Gustwave::Form::Input, Gustwave::Form::Textarea,
   # Gustwave::Form::RichTextarea, Gustwave::Form::FileInput,
-  # Gustwave::Form::Range or Gustwave::Form::Select. A form opts in with
+  # Gustwave::Form::Dropzone, Gustwave::Form::Range or Gustwave::Form::Select. A form opts in with
   # +builder:+. Gustwave never sets +default_form_builder+ (D10 in
   # docs/design.md).
   #
@@ -207,6 +207,19 @@ module Gustwave
     # @return [ActiveSupport::SafeBuffer]
     def file_field(attribute, options = {}, &block)
       render_field(attribute, :file_input, options, &block)
+    end
+
+    # Renders a field with a Gustwave::Form::Dropzone. There is no Rails helper
+    # of this name; it takes the options of +file_field+.
+    #
+    # @param attribute [Symbol, String] the attribute.
+    # @param options [Hash] +label+, +helper_text+, +validation+ and +validation_message+ go to the field,
+    #   +icon+, +wrapper_options+, +prompt_options+ and +files_options+ to the dropzone, and the rest are the
+    #   HTML attributes of the +<input>+, e.g. +multiple+, +accept+ and +direct_upload+.
+    # @yield [field] the field, to set its slots.
+    # @return [ActiveSupport::SafeBuffer]
+    def dropzone(attribute, options = {}, &block)
+      render_field(attribute, :dropzone, options, &block)
     end
 
     # Renders a field with a Gustwave::Form::Range. +size+ is Gustwave's, so
