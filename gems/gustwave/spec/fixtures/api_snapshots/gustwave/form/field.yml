@@ -25,6 +25,7 @@ slots:
     - datepicker
     - dropzone
     - file_input
+    - inline_datepicker
     - input
     - input_group
     - range
@@ -54,6 +55,8 @@ methods:
 - with_control_dropzone_content
 - with_control_file_input
 - with_control_file_input_content
+- with_control_inline_datepicker
+- with_control_inline_datepicker_content
 - with_control_input
 - with_control_input_content
 - with_control_input_group
@@ -78,6 +81,7 @@ slot_builders:
 - build_slot_control_datepicker
 - build_slot_control_dropzone
 - build_slot_control_file_input
+- build_slot_control_inline_datepicker
 - build_slot_control_input
 - build_slot_control_input_group
 - build_slot_control_range

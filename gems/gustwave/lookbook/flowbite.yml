@@ -507,8 +507,9 @@ pages:
     note: The default format is yyyy-mm-dd instead of Flowbite's mm/dd/yyyy, because Rails reads mm/dd/yyyy as day first. The other datepicker previews keep this default.
   - id: datepicker-inline-example
     title: Inline datepicker
-    status: blocked
-    needs: inline-datepicker
+    status: previewed
+    preview: gustwave/form/inline_datepicker/default
+    note: The data-date is written as yyyy-mm-dd instead of Flowbite's mm/dd/yyyy, because Rails reads mm/dd/yyyy as day first. The calendar is a role="group" named by an aria-label, which Flowbite leaves out.
   - id: datepicker-range-example
     title: Date range picker
     status: blocked
@@ -2053,12 +2054,14 @@ pages:
     note: The grid of the time fields is on an element inside the collapse, since a display class on it would replace its hidden. The toggle gets aria-controls and aria-expanded, which Flowbite leaves out. The clocks are larger than Flowbite's, and Firefox doubles them, as in the default timepicker.
   - id: timepicker-inline-example
     title: Inline timepicker buttons
-    status: blocked
-    needs: inline-datepicker
+    status: previewed
+    preview: gustwave/form/inline_datepicker/time_slots
+    note: The toggle gets aria-controls and aria-expanded, which Flowbite leaves out, and it is Gustwave::Buttons::Default in its alternative color rather than Flowbite's button classes. The id is on the collapse's div and the grid is on a ul inside it, since a display class on the collapse would replace its hidden. The date heading is static text, as in Flowbite, so it doesn't follow the calendar. The sr-only label beside the toggle is left out, since it labels no control. The +4 is a button rather than a link to #, and the icons and profile photos are Gustwave's, with a volunteer orientation as the event instead of Flowbite's placeholder.
   - id: timepicker-modal-example
     title: Modal with timepicker
-    status: blocked
-    needs: inline-datepicker
+    status: previewed
+    preview: gustwave/modal/timepicker
+    note: The modal is Gustwave's :sm size, max-w-md, where Flowbite uses max-w-[23rem]. Flowbite's datepicker-autoselect-today is left out, since it only acts on a Today button and this calendar shows none. The times' heading is a div with Flowbite's classes rather than a label, since a label that points at nothing is an accessibility problem. The time radios carry Form::Radio's classes, which the hidden class hides, and the buttons are Gustwave::Buttons::Default, with Discard closing the modal.
   - id: timepicker-drawer-example
     title: Drawer with timepicker
     status: previewed

@@ -1,0 +1,27 @@
+---
+status: alpha
+constructor:
+- attribute (optional)
+- 'form: (optional)'
+- 'validation: (optional)'
+- 'buttons: (optional)'
+- 'autoselect_today: (optional)'
+- 'min_date: (optional)'
+- 'max_date: (optional)'
+- 'title: (optional)'
+- 'calendar_options: (optional)'
+- "**options"
+options:
+  validation:
+    default: none
+    values:
+    - none
+    - success
+    - error
+parts:
+- calendar
+methods:
+- apply_slot_context
+- disabled?
+- html_id
+- labelable?

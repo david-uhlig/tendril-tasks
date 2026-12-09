@@ -456,6 +456,18 @@ RSpec.describe Gustwave::Form::Field, type: :component do
     end
   end
 
+  describe "an inline datepicker control" do
+    it "renders the calendar labelled by the label's ID, since the label has no for" do
+      render_field(:due_on, form: form_builder) { |field| field.with_control_inline_datepicker(buttons: true) }
+
+      calendar = page.find("div[role='group'][inline-datepicker]")
+      expect(label[:for]).to be_nil
+      expect(label[:id]).to be_present
+      expect(calendar["aria-labelledby"]).to eq(label[:id])
+      expect(calendar["datepicker-buttons"]).not_to be_nil
+    end
+  end
+
   describe "a range control" do
     def range_input
       page.find("input[type='range']")
@@ -580,6 +592,76 @@ RSpec.describe Gustwave::Form::Field, type: :component do
 
       expect(page).to have_css("label", text: "Plan")
       expect(page).to have_css("span", text: "plain")
+    end
+  end
+
+  describe "a control a label can't point at" do
+    # A group in a <div>: not labelable, so the label gets an ID and names it
+    # as labelled_by, and the group puts both IDs into its ARIA attributes.
+    let(:group_class) do
+      stub_const("UnlabelableGroup", Class.new(ViewComponent::Base) do
+        def labelable? = false
+        def html_id = nil
+
+        def apply_slot_context(labelled_by: nil, described_by: nil, **)
+          @labelled_by = labelled_by
+          @described_by = described_by
+        end
+
+        def call
+          tag.div(role: "group", aria: { labelledby: @labelled_by, describedby: @described_by })
+        end
+      end)
+    end
+
+    def group = page.find("div[role='group']")
+
+    it "gives the label an ID and no for, and names it as the group's labelled_by" do
+      render_inline(described_class.new(label: "Event date", helper_text: "Pick a day.")) do |field|
+        field.with_control_renderable(group_class.new)
+      end
+
+      expect(label.text).to eq("Event date")
+      expect(label[:for]).to be_nil
+      expect(label[:id]).to end_with("-label")
+      expect(group["aria-labelledby"]).to eq(label[:id])
+      expect(group["aria-describedby"]).to eq(page.find("p")[:id])
+    end
+
+    it "names a bound field's label by the field ID" do
+      render_inline(described_class.new(:title, form: form_builder, label: "Event date")) do |field|
+        field.with_control_renderable(group_class.new)
+      end
+
+      expect(label[:id]).to eq("task_title_label")
+      expect(label[:for]).to be_nil
+      expect(group["aria-labelledby"]).to eq("task_title_label")
+    end
+
+    it "passes no labelled_by without a label" do
+      render_inline(described_class.new(label: false, helper_text: "Help")) do |field|
+        field.with_control_renderable(group_class.new)
+      end
+
+      expect(page).to have_no_css("label")
+      expect(group["aria-labelledby"]).to be_nil
+    end
+
+    it "names the label the caller gave an id" do
+      render_inline(described_class.new) do |field|
+        field.with_label("Event date", id: "custom")
+        field.with_control_renderable(group_class.new)
+      end
+
+      expect(label[:id]).to eq("custom")
+      expect(group["aria-labelledby"]).to eq("custom")
+    end
+
+    it "keeps for and no label ID for an input" do
+      render_field(:title, form: form_builder)
+
+      expect(label[:for]).to eq("task_title")
+      expect(label[:id]).to be_nil
     end
   end
 
