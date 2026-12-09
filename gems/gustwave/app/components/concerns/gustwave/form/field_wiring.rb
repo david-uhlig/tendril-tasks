@@ -31,6 +31,14 @@ module Gustwave
     # by default: the group renders them once, with
     # Gustwave::Form::Fieldset or Gustwave::Form::ValidationMessage. A
     # +validation_message+ of the field's own is still rendered.
+    #
+    # === Controls a label can't point at
+    #
+    # A control whose element isn't labelable, like a calendar in a +<div>+
+    # with a hidden input, defines +labelable?+ returning +false+. The field
+    # then gives the label an ID instead of +for+, and passes that ID to the
+    # control as +labelled_by:+, which the control puts into
+    # +aria-labelledby+. Clicking such a label does nothing.
     module FieldWiring
       extend ActiveSupport::Concern
 
@@ -168,6 +176,36 @@ module Gustwave
         Gustwave::Form::BoundControl.error_sentence(@form, @attribute)
       end
 
+      # Whether a <label for> can point at the control. Every control can,
+      # unless it says otherwise with +labelable?+, like
+      # Gustwave::Form::InlineDatepicker, whose element is a <div>.
+      def labelable_control?
+        control = wired_control
+        if control.respond_to?(:labelable?)
+          control.labelable?
+        else
+          true
+        end
+      end
+
+      # The ID the label's +for+ points at: the control's own ID, which a
+      # control may only know once rendered, otherwise the field's.
+      def label_target_id(control)
+        if control
+          (control.html_id.presence if control.respond_to?(:html_id)) || @control_id
+        else
+          (@control_id if bound?)
+        end
+      end
+
+      # The ID of the label, which a control that isn't labelable names as
+      # +labelled_by+. +nil+ while no label is rendered.
+      def label_id
+        return unless @label_content
+
+        @label_content.options[:id] || text_id(:label)
+      end
+
       # Ties the control to the field: binding, ID, validation state and the
       # IDs of the helper text and message that are rendered.
       def wire_control
@@ -180,14 +218,16 @@ module Gustwave
         @control_id = explicit || (@form.field_id(@attribute) if bound?) || @control_id
 
         if control.respond_to?(:apply_slot_context)
-          control.apply_slot_context(slot: :control, **control_context, described_by:)
+          context = { described_by: }
+          context[:labelled_by] = label_id unless labelable_control?
+          control.apply_slot_context(slot: :control, **control_context, **context)
         end
 
         # Render the control before the label's +for+ is read: a control that
         # builds its own control while rendering, like an input group, knows
         # the ID the caller gave it only then.
         control_element if respond_to?(:control)
-        @label_for = control ? (control.html_id.presence if control.respond_to?(:html_id)) || @control_id : (@control_id if bound?)
+        @label_for = (label_target_id(control) if labelable_control?)
       end
 
       # The IDs of the helper text and the message that are rendered, for
@@ -221,7 +261,8 @@ module Gustwave
       def label_element
         return unless @label_content
 
-        options = attributes_for(:label, { for: @label_for.presence }.compact.merge(@label_content.options))
+        target = labelable_control? ? { for: @label_for.presence } : { id: label_id }
+        options = attributes_for(:label, target.compact.merge(@label_content.options))
         tag.label(@label_content.text, **options)
       end
 

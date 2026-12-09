@@ -222,6 +222,7 @@ Gustwave has the following controls built in:
 |---|---|
 | `Gustwave::Form::Input` | A single-line input field, e.g. for text, an email address or a date |
 | `Gustwave::Form::Datepicker` | A text input that opens a calendar to pick a date, through Flowbite's JavaScript |
+| `Gustwave::Form::InlineDatepicker` | A calendar that's always shown, which picks a date into a hidden field, through Flowbite's JavaScript |
 | `Gustwave::Form::Textarea` | A multi-line text field |
 | `Gustwave::Form::RichTextarea` | A rich text editor, Lexxy or Trix, in a frame with its toolbar |
 | `Gustwave::Form::FileInput` | A file input that picks files to upload |
@@ -235,6 +236,21 @@ Gustwave has the following controls built in:
 
 > [!NOTE] 
 > A control has no visible label, so make sure to give it an accessible name, e.g. with `aria: { label: … }`.
+
+#### Inline datepicker
+
+`Gustwave::Form::InlineDatepicker` shows Flowbite's calendar, always open, and writes the picked date into a hidden field as yyyy-mm-dd, which Rails reads unambiguously; the days can't be picked with the keyboard yet, so only the buttons and the month switch are focusable.
+
+```erb
+<%= form_with model: @task, builder: Gustwave::FormBuilder do |f| %>
+  <%= f.inline_datepicker :starts_on, buttons: true, min_date: Date.current %>
+<% end %>
+
+<%= form_with model: @task do |f| %>
+  <%# `calendar_options:` styles the calendar, and `aria:` names it, as it has no visible label %>
+  <%= render Gustwave::Form::InlineDatepicker.new(:starts_on, form: f, buttons: true, calendar_options: { class: "[&>div>div]:shadow-none", aria: { label: "Start date" } }) %>
+<% end %>
+```
 
 ### Fields
 

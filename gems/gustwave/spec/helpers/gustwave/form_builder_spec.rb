@@ -252,6 +252,35 @@ RSpec.describe Gustwave::FormBuilder, type: :component do
     end
   end
 
+  describe "#inline_datepicker" do
+    it "renders a field with an inline datepicker, its label and its helper text" do
+      html = parse(gustwave_form.inline_datepicker(:due_on, label: "Due", helper_text: "Pick a day"))
+      calendar = html.find("div[role='group'][inline-datepicker]")
+
+      expect(html).to have_css("label", text: "Due")
+      expect(html).not_to have_css("label[for]")
+      expect(calendar["aria-labelledby"]).to eq(html.find("label")[:id])
+      expect(calendar["aria-describedby"]).to eq("task_due_on_helper_text")
+      expect(html).to have_css("p#task_due_on_helper_text", text: "Pick a day")
+      expect(html).to have_css("input[type='hidden'][name='task[due_on]'][id='task_due_on']", visible: :all)
+    end
+
+    it "writes the bound date as an ISO value into the hidden input" do
+      html = parse(gustwave_form(task(due_on: Date.new(2026, 12, 24))).inline_datepicker(:due_on))
+
+      expect(html).to have_css("input[type='hidden'][name='task[due_on]'][value='2026-12-24']", visible: :all)
+      expect(html).to have_css("div[role='group'][data-date='2026-12-24']")
+    end
+
+    it "sends the calendar's settings to the calendar and the rest to the hidden input" do
+      html = parse(gustwave_form.inline_datepicker(:due_on, buttons: true, title: "Due", placeholder: "Day"))
+
+      expect(html).to have_css("div[role='group'][datepicker-buttons]")
+      expect(html).to have_css("input[type='hidden'][placeholder='Day']", visible: :all)
+      expect(html).not_to have_css("div[datepicker-autoselect-today]")
+    end
+  end
+
   describe "#range_field" do
     it "renders a field with a range" do
       html = parse(gustwave_form.range_field(:progress))

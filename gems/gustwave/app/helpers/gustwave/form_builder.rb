@@ -235,6 +235,19 @@ module Gustwave
       render_field(attribute, :datepicker, options, &block)
     end
 
+    # Renders a field with a Gustwave::Form::InlineDatepicker: an always-visible
+    # calendar that writes the picked date as +yyyy-mm-dd+ into a hidden field.
+    #
+    # @param attribute [Symbol, String] the attribute.
+    # @param options [Hash] +label+, +helper_text+, +validation+ and +validation_message+ go to the field,
+    #   +buttons+, +autoselect_today+, +min_date+, +max_date+, +title+ and +calendar_options+ to the calendar,
+    #   and the rest are the HTML attributes of the hidden +<input>+.
+    # @yield [field] the field, to set its slots.
+    # @return [ActiveSupport::SafeBuffer]
+    def inline_datepicker(attribute, options = {}, &block)
+      render_field(attribute, :inline_datepicker, options, &block)
+    end
+
     # Renders a field with a Gustwave::Form::Range. +size+ is Gustwave's, so
     # the HTML attribute goes in +html:+.
     #

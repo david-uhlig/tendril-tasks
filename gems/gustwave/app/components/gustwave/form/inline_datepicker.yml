@@ -1,0 +1,10 @@
+en:
+  today: "Today"
+  clear: "Clear"
+  # The calendar's first day of the week: 0 is Sunday, 1 is Monday.
+  week_start: 0
+
+de:
+  today: "Heute"
+  clear: "Löschen"
+  week_start: 1

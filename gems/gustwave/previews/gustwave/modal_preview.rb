@@ -66,5 +66,12 @@ module Gustwave
     def placement
       render_with_template
     end
+
+    # A modal to schedule an appointment: a calendar to pick the day, a grid of times to pick from, and Save and
+    # Discard buttons.
+    # @display min_height 880px
+    def timepicker
+      render_with_template
+    end
   end
 end

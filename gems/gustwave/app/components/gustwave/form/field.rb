@@ -66,6 +66,7 @@ module Gustwave
       #
       # * +input+: a Gustwave::Form::Input, built with the given arguments.
       # * +datepicker+: a Gustwave::Form::Datepicker, built with the given arguments.
+      # * +inline_datepicker+: a Gustwave::Form::InlineDatepicker, built with the given arguments.
       # * +textarea+: a Gustwave::Form::Textarea, built with the given arguments.
       # * +select+: a Gustwave::Form::Select, built with the given arguments.
       # * +input_group+: a Gustwave::Form::InputGroup, built with the given arguments. It passes the context to its own control.
@@ -79,6 +80,7 @@ module Gustwave
       #
       #   <% field.with_control_input(type: :email, icon: :envelope) %>
       #   <% field.with_control_datepicker(autohide: true) %>
+      #   <% field.with_control_inline_datepicker(buttons: true) %>
       #   <% field.with_control_textarea(rows: 4) %>
       #   <% field.with_control_select(choices: @countries, prompt: "Choose a country") %>
       #   <% field.with_control_input_group { |group| group.with_leading_addon_text("@"); group.with_control_input } %>
@@ -90,6 +92,7 @@ module Gustwave
       renders_one_extensible :control, types: {
         input: ->(*args, **options) { Gustwave::Form::Input.new(*args, **options) },
         datepicker: ->(*args, **options) { Gustwave::Form::Datepicker.new(*args, **options) },
+        inline_datepicker: ->(*args, **options) { Gustwave::Form::InlineDatepicker.new(*args, **options) },
         textarea: ->(*args, **options) { Gustwave::Form::Textarea.new(*args, **options) },
         select: ->(*args, **options) { Gustwave::Form::Select.new(*args, **options) },
         input_group: ->(*args, **options) { Gustwave::Form::InputGroup.new(*args, **options) },
