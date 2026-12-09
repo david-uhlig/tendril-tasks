@@ -7,7 +7,7 @@ module Gustwave
     #
     # *Binding.* A control renders its element through a Rails form builder,
     # so the name, ID, value, type casting, nested attributes, +index+ and
-    # +namespace+ behave as in any Rails form (D9 in docs/design.md).
+    # +namespace+ behave as in any Rails form.
     #
     # *Wiring.* It implements +apply_slot_context+, +html_id+ and +disabled?+,
     # so a field can bind the control, give it its ID and validation state,
@@ -18,8 +18,7 @@ module Gustwave
     # attribute has errors, as Gustwave::Form::Field and
     # Gustwave::Form::ValidationMessage do, so it sets +aria-invalid+ also on
     # its own. The control's own +validation+ wins, then the state a parent
-    # passes through +apply_slot_context+, then the attribute's errors (D17
-    # in docs/design.md). The default is picked before the control's own
+    # passes through +apply_slot_context+, then the attribute's errors. The default is picked before the control's own
     # +before_render+, once the context is known.
     #
     # *Looks.* It holds the classes of the validation states and of a

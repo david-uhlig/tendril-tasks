@@ -26,7 +26,7 @@ Compare all examples on the page, not just the first. For each piece of markup, 
 
 Write the proposal down: class names; each constructor; options with their values and defaults; slots with their types; parts; and for every Flowbite example, whether it becomes a preview, is composable or Tailwind-only, or still needs something.
 
-**When working with a person, show them the proposal and wait for approval before writing code.** If a rule in `docs/design.md` doesn't fit, say so and ask. Don't work around it, and don't invent a new shape for something it covers.
+**When working with a person, show them the proposal and wait for approval before writing code.** If a rule in `docs/design.md` doesn't fit, check `docs/decisions.md` for why it is as it is, then say so and ask. Don't work around it, and don't invent a new shape for something it covers.
 
 ## 3. Build
 
@@ -69,7 +69,7 @@ Don't edit `lookbook/pages/flowbite/`; it's generated.
 Then report:
 - the components and their API;
 - each Flowbite example's coverage status;
-- any judgement call `docs/design.md` didn't settle, proposed as a new entry under its Decisions.
+- any judgement call `docs/design.md` didn't settle, proposed as a new entry in `docs/decisions.md`.
 
 ## Changing an existing component
 

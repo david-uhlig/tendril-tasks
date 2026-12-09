@@ -1,6 +1,6 @@
 # Gustwave
 
-Gustwave implements Flowbite's open source UI components as ViewComponents for Rails. `README.md` documents how to use it. `docs/design.md` documents how components are designed.
+Gustwave implements Flowbite's open source UI components as ViewComponents for Rails. `README.md` documents how to use it. `docs/design.md` documents how components are designed, and `docs/decisions.md` why.
 
 Gustwave is built against Flowbite 3.x. `lookbook/flowbite.yml` pins the exact docs version, currently 3.1.2. Take markup, classes and `data-*` attributes from Flowbite's docs at that version, not from memory or another version.
 
@@ -27,7 +27,7 @@ The short version:
 
 To turn a Flowbite pattern into a component, or to cover more of a Flowbite page with an existing one, follow the `extract-flowbite-component` skill in `.claude/skills/`.
 
-If a rule doesn't fit your case, stop and ask rather than working around it. A change to a rule belongs in `docs/design.md`, and a settled question gets a new entry under its Decisions.
+If a rule doesn't fit your case, stop and ask rather than working around it. Check `docs/decisions.md` first: it may already have ruled out what you have in mind. A change to a rule belongs in `docs/design.md`, and a settled question gets a new entry in `docs/decisions.md`.
 
 ## Layout
 
