@@ -46,7 +46,7 @@ Run from this directory:
 - `bundle exec rspec` for all specs, or `bundle exec rspec spec/components/gustwave/card_spec.rb` for one file.
 - `bundle exec rubocop` for lint.
 
-In Claude Code, hooks in `.claude/hooks/` at the repository root enforce part of this section: RuboCop runs on every Ruby file you edit, the gem's specs run before you finish and block it while they fail, and snapshot updates, edits to `spec/components/conventions_spec.rb` and changes to a `@status` wait for the user's approval. The rules below still apply in full.
+In Claude Code, hooks in `.claude/hooks/` at the repository root enforce part of this section: RuboCop runs on every Ruby file you edit, the gem's specs run before you finish and block it while they fail, and `gustwave-guard.py` refuses a snapshot update while no component source changed, hand edits of snapshot fixtures, edits to `spec/components/conventions_spec.rb` that do more than remove known violations or exceptions, and a changed `@status` the user didn't ask for. When it refuses something you think is needed, carry on with the rest and ask the user in your final message. The rules below still apply in full.
 
 When a change to a component's classes is intended, update its style snapshot as described in `Gustwave::Test::StyleSnapshots`.
 
