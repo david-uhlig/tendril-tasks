@@ -17,6 +17,11 @@ Rails.application.configure do
   # loading is working properly before deploying your code.
   config.eager_load = ENV["CI"].present?
 
+  # Writing every query and render to log/test.log, and checking its size for
+  # rotation on each write, costs about 14% of the suite's time. Set
+  # RAILS_LOG_LEVEL=debug to log everything while debugging a spec.
+  config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "warn")
+
   # Configure public file server for tests with cache-control for performance.
   config.public_file_server.headers = { "cache-control" => "public, max-age=3600" }
 

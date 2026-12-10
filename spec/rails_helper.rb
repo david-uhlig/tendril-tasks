@@ -12,6 +12,7 @@ require 'rspec/rails'
 
 # Require all spec files that are present in the spec/support folder
 Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }
+require "test_prof/recipes/rspec/let_it_be"
 
 # ViewComponent helpers
 require "view_component/test_helpers"
