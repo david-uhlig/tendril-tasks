@@ -7,13 +7,15 @@ RSpec.describe Ability, type: :model do
   subject(:ability) { described_class.new(user) }
 
   # The ability captures the current time when it is built. Frozen, so that
-  # records created later in an example share it.
-  before { freeze_time }
+  # records created later share it. The shared records are created once, so
+  # they take that instant from `now`.
+  let_it_be(:now) { Time.current.change(usec: 0) }
+  before { travel_to(now) }
 
-  let(:published_project) do
-    create(:project, published_at: 1.day.ago, tasks: [ create(:task, published_at: 1.day.ago) ])
+  let_it_be(:published_project) do
+    create(:project, published_at: now - 1.day, tasks: [ create(:task, published_at: now - 1.day) ])
   end
-  let(:published_task) { published_project.tasks.first }
+  let_it_be(:published_task) { published_project.tasks.first }
 
   context "when guest" do
     let(:user) { nil }
@@ -25,7 +27,7 @@ RSpec.describe Ability, type: :model do
   end
 
   context "when user" do
-    let(:user) { create(:user) }
+    let_it_be(:user) { create(:user) }
 
     it { is_expected.to be_able_to(:read, Page) }
     it { is_expected.not_to be_able_to(:manage, Page) }
@@ -125,17 +127,17 @@ RSpec.describe Ability, type: :model do
     # The read rules must agree with the `publicly_visible` scopes that list
     # projects and tasks, including at the publishing instant.
     describe "agreement with the publicly_visible scopes" do
-      let!(:projects) do
+      let_it_be(:projects) do
         [
           published_project,
-          create(:project, published_at: 1.day.ago, tasks: [ create(:task, :not_published) ]),
-          create(:project, :not_published, tasks: [ create(:task, published_at: 1.day.ago) ]),
-          create(:project, published_at: Time.zone.now, tasks: [ create(:task, published_at: 1.day.ago) ]),
-          create(:project, published_at: 1.day.ago, tasks: [ create(:task, published_at: Time.zone.now) ]),
-          create(:project, published_at: 1.day.from_now, tasks: [ create(:task, published_at: 1.day.ago) ])
+          create(:project, published_at: now - 1.day, tasks: [ create(:task, :not_published) ]),
+          create(:project, :not_published, tasks: [ create(:task, published_at: now - 1.day) ]),
+          create(:project, published_at: now, tasks: [ create(:task, published_at: now - 1.day) ]),
+          create(:project, published_at: now - 1.day, tasks: [ create(:task, published_at: now) ]),
+          create(:project, published_at: now + 1.day, tasks: [ create(:task, published_at: now - 1.day) ])
         ]
       end
-      let(:tasks) { projects.flat_map(&:tasks) }
+      let_it_be(:tasks) { projects.flat_map(&:tasks) }
 
       it "can read exactly the publicly visible projects" do
         visible = Project.publicly_visible.to_a
@@ -156,7 +158,7 @@ RSpec.describe Ability, type: :model do
   end
 
   context "when editor" do
-    let(:user) { create(:user, :editor) }
+    let_it_be(:user) { create(:user, :editor) }
 
     it { is_expected.to be_able_to(:manage, Project) }
     it { is_expected.to be_able_to(:manage, Task) }
@@ -168,7 +170,7 @@ RSpec.describe Ability, type: :model do
   end
 
   context "when admin" do
-    let(:user) { create(:user, :admin) }
+    let_it_be(:user) { create(:user, :admin) }
 
     it { is_expected.to be_able_to(:manage, Project) }
     it { is_expected.to be_able_to(:manage, Task) }

@@ -3,6 +3,7 @@
 require "fileutils"
 require "open3"
 require "securerandom"
+require "stringio"
 require "vips"
 
 RSpec.describe "bin/visual-diff" do
@@ -29,7 +30,34 @@ RSpec.describe "bin/visual-diff" do
     image.write_to_file(File.join(root, label, name))
   end
 
+  # Starting a Ruby process per example is slow, so most examples load the
+  # script in this process and mimic what Ruby does when it ends: `abort` exits
+  # with 1 and an uncaught error prints its message and exits with 1.
   def run_script(*args)
+    argv = [ before_label, after_label, *args ]
+    original_argv = ARGV.dup
+    original_stdout = $stdout
+    original_stderr = $stderr
+    $stdout = $stderr = StringIO.new
+    exitstatus = 0
+    begin
+      ARGV.replace(argv)
+      load script, true
+    rescue SystemExit => e
+      exitstatus = e.status
+    rescue StandardError => e
+      $stderr.puts e.message
+      exitstatus = 1
+    ensure
+      output = $stdout.string
+      $stdout = original_stdout
+      $stderr = original_stderr
+      ARGV.replace(original_argv)
+    end
+    [ output, instance_double(Process::Status, exitstatus:, success?: exitstatus.zero?) ]
+  end
+
+  def run_script_as_subprocess(*args)
     output, status = Open3.capture2e(script, before_label, after_label, *args)
     [ output.force_encoding(Encoding::UTF_8), status ]
   end
@@ -150,6 +178,19 @@ RSpec.describe "bin/visual-diff" do
     output, status = run_script("--fuzz=5")
 
     expect(status).not_to be_success
+    expect(output).to include("--fuzz")
+  end
+
+  it "runs as a command that exits with the right status and output" do
+    write_png(before_label, solid(20, 10, [ 10, 20, 30 ]))
+    write_png(after_label, solid(20, 10, [ 10, 20, 30 ]))
+
+    output, status = run_script_as_subprocess
+    expect(status).to be_success
+    expect(output).to include("0 changed, 1 unchanged")
+
+    output, status = run_script_as_subprocess("--fuzz=5")
+    expect(status.exitstatus).to eq(1)
     expect(output).to include("--fuzz")
   end
 end

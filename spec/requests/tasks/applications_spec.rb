@@ -3,8 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Tasks::Application", type: :request do
-  let(:user) { create(:user) }
-  let(:task) { create(:task, :published, :with_published_project) }
+  let_it_be(:user) { create(:user) }
+  let_it_be(:task) { create(:task, :published, :with_published_project) }
 
   describe "POST /tasks/:task_id/application" do
     it "requires authentication" do

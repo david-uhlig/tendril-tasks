@@ -83,6 +83,10 @@ RSpec.configure do |config|
     end
   end
 
+  # rspec-rails only resets CurrentAttributes in typed example groups, so
+  # cached values like `Current.singleton_records` would leak into untyped ones.
+  config.before { Current.reset }
+
   # Devise sign-in helpers
   # https://github.com/heartcombo/devise#integration-tests
   config.include Devise::Test::IntegrationHelpers, type: :request
