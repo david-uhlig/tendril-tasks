@@ -1,12 +1,12 @@
 require "rails_helper"
 
 RSpec.describe TendrilTasks::Dashboard::Application, type: :component do
-  let(:user) { create(:user) }
+  let(:user) { build_stubbed(:user) }
   let(:task) do
-    create(:task, :published, :with_published_project,
+    build_stubbed(:task, :published, :with_published_project,
            title: "Water the plants")
   end
-  let(:application) { create(:task_application, user: user, task: task, comment: "I can do it on Mondays") }
+  let(:application) { build_stubbed(:task_application, user: user, task: task, comment: "I can do it on Mondays") }
 
   it "links the title to the task and is not greyed out when the task is visible" do
     render_inline(described_class.new(application))
@@ -31,7 +31,7 @@ RSpec.describe TendrilTasks::Dashboard::Application, type: :component do
 
   context "when the task is not published" do
     let(:task) do
-      create(:task, :not_published, :with_published_project, title: "Water the plants")
+      build_stubbed(:task, :not_published, :with_published_project, title: "Water the plants")
     end
 
     it "shows the title without a link and greys out the application" do
@@ -52,7 +52,7 @@ RSpec.describe TendrilTasks::Dashboard::Application, type: :component do
 
   context "when the task's project is not published" do
     let(:task) do
-      create(:task, :published, :with_unpublished_project, title: "Water the plants")
+      build_stubbed(:task, :published, :with_unpublished_project, title: "Water the plants")
     end
 
     it "shows the title without a link and greys out the application" do

@@ -12,6 +12,7 @@ require 'rspec/rails'
 
 # Require all spec files that are present in the spec/support folder
 Dir[Rails.root.join('spec/support/**/*.rb')].each { |f| require f }
+require "test_prof/recipes/rspec/let_it_be"
 
 # ViewComponent helpers
 require "view_component/test_helpers"
@@ -81,6 +82,10 @@ RSpec.configure do |config|
       adapter.performed_jobs.clear
     end
   end
+
+  # rspec-rails only resets CurrentAttributes in typed example groups, so
+  # cached values like `Current.singleton_records` would leak into untyped ones.
+  config.before { Current.reset }
 
   # Devise sign-in helpers
   # https://github.com/heartcombo/devise#integration-tests

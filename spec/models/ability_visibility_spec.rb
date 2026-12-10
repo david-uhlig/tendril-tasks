@@ -8,24 +8,26 @@ RSpec.describe "Ability visibility", type: :model do
   subject(:ability) { Ability.new(user) }
 
   # Frozen so that the ability, the scopes and the records share one instant.
-  before { freeze_time }
+  # The records are created once, so they take that instant from `now`.
+  let_it_be(:now) { Time.current.change(usec: 0) }
+  before { travel_to(now) }
 
-  let!(:published_project) { create(:project, published_at: 1.day.ago) }
-  let!(:unpublished_project) { create(:project, :not_published) }
-  let!(:future_project) { create(:project, published_at: 1.day.from_now) }
-  let!(:published_now_project) { create(:project, published_at: Time.zone.now) }
-  let!(:project_without_published_tasks) { create(:project, published_at: 1.day.ago) }
+  let_it_be(:published_project) { create(:project, published_at: now - 1.day) }
+  let_it_be(:unpublished_project) { create(:project, :not_published) }
+  let_it_be(:future_project) { create(:project, published_at: now + 1.day) }
+  let_it_be(:published_now_project) { create(:project, published_at: now) }
+  let_it_be(:project_without_published_tasks) { create(:project, published_at: now - 1.day) }
 
-  let!(:published_task) { create(:task, published_at: 1.day.ago, project: published_project) }
-  let!(:second_published_task) { create(:task, published_at: 2.days.ago, project: published_project) }
-  let!(:unpublished_task) { create(:task, :not_published, project: published_project) }
-  let!(:future_task) { create(:task, published_at: 1.day.from_now, project: published_project) }
-  let!(:published_now_task) { create(:task, published_at: Time.zone.now, project: published_project) }
-  let!(:task_in_unpublished_project) { create(:task, published_at: 1.day.ago, project: unpublished_project) }
-  let!(:task_in_future_project) { create(:task, published_at: 1.day.ago, project: future_project) }
-  let!(:task_in_published_now_project) { create(:task, published_at: 1.day.ago, project: published_now_project) }
-  let!(:unpublished_task_in_unpublished_project) { create(:task, :not_published, project: unpublished_project) }
-  let!(:unpublished_task_without_published_tasks) do
+  let_it_be(:published_task) { create(:task, published_at: now - 1.day, project: published_project) }
+  let_it_be(:second_published_task) { create(:task, published_at: now - 2.days, project: published_project) }
+  let_it_be(:unpublished_task) { create(:task, :not_published, project: published_project) }
+  let_it_be(:future_task) { create(:task, published_at: now + 1.day, project: published_project) }
+  let_it_be(:published_now_task) { create(:task, published_at: now, project: published_project) }
+  let_it_be(:task_in_unpublished_project) { create(:task, published_at: now - 1.day, project: unpublished_project) }
+  let_it_be(:task_in_future_project) { create(:task, published_at: now - 1.day, project: future_project) }
+  let_it_be(:task_in_published_now_project) { create(:task, published_at: now - 1.day, project: published_now_project) }
+  let_it_be(:unpublished_task_in_unpublished_project) { create(:task, :not_published, project: unpublished_project) }
+  let_it_be(:unpublished_task_without_published_tasks) do
     create(:task, :not_published, project: project_without_published_tasks)
   end
 

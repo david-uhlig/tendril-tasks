@@ -1,3 +1,7 @@
+# Hashes the password once, not once per user: bcrypt's minimum cost makes
+# every hash slow, and many specs create users through associations.
+FACTORY_PASSWORD_DIGEST = Devise::Encryptor.digest(User, "password")
+
 FactoryBot.define do
   sequence(:email) { |n| "user#{n}@example.com" }
   sequence(:uid) { |n| "uid#{n}" }
@@ -5,7 +9,7 @@ FactoryBot.define do
 
   factory :user do
     email
-    password { "password" }
+    encrypted_password { FACTORY_PASSWORD_DIGEST }
     provider { "rocketchat" }
     uid
     name { "John Smith" }
