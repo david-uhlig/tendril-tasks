@@ -144,6 +144,16 @@ jobs:
       - name: Install npm package dependencies
         run: npm ci
 
+      # parallel_tests splits the spec files by the runtimes of the last run, so
+      # the processes finish together. Each run records new ones through
+      # `.rspec_parallel`; without a cached log it splits by file size.
+      - name: Restore spec runtimes
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tmp/parallel_runtime_rspec.log
+          key: spec-runtimes-${{ github.run_id }}
+          restore-keys: spec-runtimes-
+
       - name: Run tests
         env:
           RAILS_ENV: test
