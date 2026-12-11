@@ -140,6 +140,45 @@ RSpec.describe Gustwave::Timeline, type: :component do
 
       expect(page).to have_selector("li > span.bg-blue-100.-start-3")
     end
+
+    it "renders any component as a marker" do
+      render_inline(described_class.new(orientation: :horizontal)) do |timeline|
+        timeline.with_item do |item|
+          item.with_marker_renderable Gustwave::Indicator.new(color: :blue)
+          "Event"
+        end
+      end
+
+      expect(page).to have_selector("li > div.h-6 > span.w-6.bg-blue-100 > span.bg-blue-600.rounded-full.h-3")
+      expect(page).not_to have_selector("li div[aria-hidden='true']")
+    end
+  end
+
+  describe "connector" do
+    it "merges connector_options into the line after a horizontal item" do
+      render_inline(described_class.new(orientation: :horizontal)) do |timeline|
+        timeline.with_item(connector_options: { class: "flex bg-blue-600", data: { kind: "done" } }) { "Event" }
+      end
+
+      expect(page).to have_selector("li > div.h-6 > div.flex.sm\\:flex.bg-blue-600.h-0\\.5[data-kind='done']")
+      expect(page).not_to have_selector("div.h-0\\.5.hidden")
+      expect(page).not_to have_selector("div.h-0\\.5.bg-gray-200")
+    end
+
+    it "hides the line at every width with classes" do
+      render_inline(described_class.new(orientation: :horizontal)) do |timeline|
+        timeline.with_item(connector_options: { class: "hidden sm:hidden" }) { "Event" }
+      end
+
+      expect(page).to have_selector("div.h-0\\.5.hidden.sm\\:hidden", visible: :all)
+      expect(page).not_to have_selector("div.h-0\\.5.sm\\:flex", visible: :all)
+    end
+
+    it "keeps the line's default classes without connector_options" do
+      render_inline(described_class.new(orientation: :horizontal)) { |timeline| timeline.with_item { "Event" } }
+
+      expect(page).to have_selector("div.hidden.sm\\:flex.bg-gray-200.h-0\\.5", visible: :all)
+    end
   end
 
   describe "items" do
