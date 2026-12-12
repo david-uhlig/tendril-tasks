@@ -134,6 +134,14 @@ GEM
       bigdecimal
       rexml
     crass (1.0.9)
+    cruise (0.3.0)
+    cruise (0.3.0-aarch64-linux-gnu)
+    cruise (0.3.0-aarch64-linux-musl)
+    cruise (0.3.0-arm-linux-gnu)
+    cruise (0.3.0-arm64-darwin)
+    cruise (0.3.0-x86_64-darwin)
+    cruise (0.3.0-x86_64-linux-gnu)
+    cruise (0.3.0-x86_64-linux-musl)
     css_parser (3.5.0)
       addressable
       base64
@@ -451,6 +459,11 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
+    reactionview (0.6.2)
+      actionview (>= 7.0)
+      cruise (>= 0.3.0)
+      herb (>= 0.11.3)
+      websocket (~> 1.2)
     redcarpet (3.6.1)
     regexp_parser (2.13.4)
     reline (0.7.0)
@@ -676,6 +689,7 @@ DEPENDENCIES
   propshaft
   puma (>= 7.0)
   rails (~> 8.1.2)
+  reactionview (~> 0.6.2)
   rspec-ai-formatter
   rspec-rails (~> 8.0)
   rubocop-rails-omakase
