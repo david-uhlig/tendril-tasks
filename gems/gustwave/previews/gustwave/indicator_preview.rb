@@ -33,6 +33,12 @@ module Gustwave
       render_with_template
     end
 
+    # Steps of a form in a horizontal Timeline: a check on each finished step,
+    # or an indicator inside each step's marker. The last step has no line.
+    def stepper
+      render_with_template
+    end
+
     # A pulsing pill while a card loads.
     def loading
       render_with_template

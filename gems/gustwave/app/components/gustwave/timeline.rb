@@ -21,7 +21,8 @@ module Gustwave
   # === Markers
   #
   # An item without a marker shows a dot. Set an icon or an image as its marker
-  # with +with_marker_icon+ or +with_marker_image+:
+  # with +with_marker_icon+ or +with_marker_image+, or any other component,
+  # like a Gustwave::Indicator, with +with_marker_renderable+:
   #
   #   <%= render Gustwave::Timeline.new do |timeline| %>
   #     <% timeline.with_item do |item| %>
@@ -63,6 +64,20 @@ module Gustwave
   #     <% timeline.with_item do |item| %>
   #       <% item.with_marker_icon :calendar_month %>
   #       <%= render Gustwave::Heading.new("Acme Library v1.0.0", tag: :h3, size: :xs, class: "text-lg font-semibold") %>
+  #     <% end %>
+  #   <% end %>
+  #
+  # Restyle the line after an item with +connector_options+, e.g. to keep
+  # the items in a row on small screens and end the line at the last item:
+  #
+  #   <%= render Gustwave::Timeline.new(orientation: :horizontal, class: "flex") do |timeline| %>
+  #     <% timeline.with_item(connector_options: { class: "flex" }) do |item| %>
+  #       <% item.with_marker_renderable Gustwave::Indicator.new(color: :blue) %>
+  #       Personal info
+  #     <% end %>
+  #     <% timeline.with_item(connector_options: { class: "hidden sm:hidden" }) do |item| %>
+  #       <% item.with_marker_renderable Gustwave::Indicator.new(color: :dark) %>
+  #       Confirmation
   #     <% end %>
   #   <% end %>
   #
@@ -132,10 +147,12 @@ module Gustwave
 
       # @param orientation [Symbol] +:vertical+ (default) or +:horizontal+. Set by Gustwave::Timeline.
       # @param marker_options [Hash] HTML attributes for the element around the marker, or for the dot. Its +class+ merges with the default classes.
+      # @param connector_options [Hash] HTML attributes for the line after a horizontal item. Its +class+ merges with the default classes.
       # @param options [Hash] HTML attributes for the +<li>+ element.
-      def initialize(orientation: DEFAULT, marker_options: {}, **options)
+      def initialize(orientation: DEFAULT, marker_options: {}, connector_options: {}, **options)
         select_options(orientation:)
         @marker_options = marker_options
+        @connector_options = connector_options
         @options = options
       end
 
@@ -157,19 +174,19 @@ module Gustwave
 
       def horizontal
         safe_join([
-          tag.div(safe_join([ marker_or_dot, tag.div(class: classes(:connector)) ]), class: classes(:track)),
+          tag.div(safe_join([ marker_or_dot, tag.div(**part_attributes(:connector, @connector_options)) ]), class: classes(:track)),
           tag.div(content, class: classes(:content))
         ])
       end
 
       def marker_or_dot
-        return tag.span(marker, **marker_attributes(:marker)) if marker?
+        return tag.span(marker, **part_attributes(:marker, @marker_options)) if marker?
 
-        tag.div(**marker_attributes(:dot), aria: { hidden: true })
+        tag.div(**part_attributes(:dot, @marker_options), aria: { hidden: true })
       end
 
-      def marker_attributes(part)
-        @marker_options.merge(class: merge_classes(classes(part), @marker_options[:class]))
+      def part_attributes(part, options)
+        options.merge(class: merge_classes(classes(part), options[:class]))
       end
     end
   end
