@@ -3,23 +3,17 @@ require "rails_helper"
 RSpec.describe "Lookbook's Flowbite coverage", type: :request do
   let(:coverage) { Gustwave::FlowbiteCoverage.current }
 
+  # Rendering the overview is slow, so one request serves all expectations.
   describe "the overview" do
-    before do
+    it "is the landing page, with the computed totals, page links and ranked gaps", :aggregate_failures do
       get "/lookbook/pages"
       follow_redirect!
-    end
 
-    it "is the landing page, with the computed totals" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("<strong>#{coverage.possible_count}</strong>")
       expect(response.body).to include(coverage.in_scope_count.to_s)
-    end
-
-    it "links to a page, also one with a hyphen in its name" do
+      # A page with a hyphen in its name
       expect(response.body).to include("/lookbook/pages/flowbite/components/device_mockups")
-    end
-
-    it "ranks what is missing" do
       expect(response.body).to include(coverage.gaps.first[:need])
     end
   end

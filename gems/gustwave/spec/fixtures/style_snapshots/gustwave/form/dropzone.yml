@@ -1,0 +1,117 @@
+---
+look validation=:none:
+- 'div data-action="dragenter->gustwave--dropzone#dragEnter dragleave->gustwave--dropzone#dragLeave
+  drop->gustwave--dropzone#drop" data-controller="gustwave--dropzone": bg-gray-50
+  border-2 border-dashed border-gray-300 cursor-pointer dark:bg-gray-700 dark:border-gray-600
+  dark:data-dragover:bg-gray-600 dark:data-dragover:border-gray-500 dark:has-focus-visible:border-blue-500
+  dark:hover:bg-gray-600 dark:hover:border-gray-500 data-dragover:bg-gray-100 flex
+  flex-col h-64 has-focus-visible:border-blue-500 has-focus-visible:ring-2 has-focus-visible:ring-blue-500
+  hover:bg-gray-100 items-center justify-center relative rounded-lg w-full'
+- 'div id="dropzone-description-r0000001": flex flex-col items-center justify-center
+  pb-6 pt-5'
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  dark:text-gray-400 h-8 mb-4 text-gray-500 w-8'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'p: [&_strong]:font-semibold dark:text-gray-400 mb-2 text-gray-500 text-sm'
+- strong
+- 'p aria-live="polite" data-gustwave--dropzone-target="files": dark:text-white empty:mt-0
+  font-medium mt-2 text-gray-900 text-sm'
+- 'input aria-describedby="dropzone-description-r0000001" data-action="change->gustwave--dropzone#showFiles"
+  data-gustwave--dropzone-target="input" type="file": absolute cursor-pointer disabled:cursor-not-allowed
+  h-full inset-0 opacity-0 w-full'
+look validation=:success:
+- 'div data-action="dragenter->gustwave--dropzone#dragEnter dragleave->gustwave--dropzone#dragLeave
+  drop->gustwave--dropzone#drop" data-controller="gustwave--dropzone": bg-green-50
+  border-2 border-dashed border-green-500 cursor-pointer dark:bg-gray-700 dark:border-green-500
+  dark:data-dragover:bg-gray-600 dark:hover:bg-gray-600 data-dragover:bg-green-100
+  flex flex-col h-64 has-focus-visible:ring-2 has-focus-visible:ring-green-500 hover:bg-green-100
+  items-center justify-center relative rounded-lg w-full'
+- 'div id="dropzone-description-r0000001": flex flex-col items-center justify-center
+  pb-6 pt-5'
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  dark:text-gray-400 h-8 mb-4 text-gray-500 w-8'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'p: [&_strong]:font-semibold dark:text-gray-400 mb-2 text-gray-500 text-sm'
+- strong
+- 'p aria-live="polite" data-gustwave--dropzone-target="files": dark:text-white empty:mt-0
+  font-medium mt-2 text-gray-900 text-sm'
+- 'input aria-describedby="dropzone-description-r0000001" data-action="change->gustwave--dropzone#showFiles"
+  data-gustwave--dropzone-target="input" type="file": absolute cursor-pointer disabled:cursor-not-allowed
+  h-full inset-0 opacity-0 w-full'
+look validation=:error:
+- 'div data-action="dragenter->gustwave--dropzone#dragEnter dragleave->gustwave--dropzone#dragLeave
+  drop->gustwave--dropzone#drop" data-controller="gustwave--dropzone": bg-red-50 border-2
+  border-dashed border-red-500 cursor-pointer dark:bg-gray-700 dark:border-red-500
+  dark:data-dragover:bg-gray-600 dark:hover:bg-gray-600 data-dragover:bg-red-100 flex
+  flex-col h-64 has-focus-visible:ring-2 has-focus-visible:ring-red-500 hover:bg-red-100
+  items-center justify-center relative rounded-lg w-full'
+- 'div id="dropzone-description-r0000001": flex flex-col items-center justify-center
+  pb-6 pt-5'
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  dark:text-gray-400 h-8 mb-4 text-gray-500 w-8'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'p: [&_strong]:font-semibold dark:text-gray-400 mb-2 text-gray-500 text-sm'
+- strong
+- 'p aria-live="polite" data-gustwave--dropzone-target="files": dark:text-white empty:mt-0
+  font-medium mt-2 text-gray-900 text-sm'
+- 'input aria-describedby="dropzone-description-r0000001" aria-invalid="true" data-action="change->gustwave--dropzone#showFiles"
+  data-gustwave--dropzone-target="input" type="file": absolute cursor-pointer disabled:cursor-not-allowed
+  h-full inset-0 opacity-0 w-full'
+disabled validation=:none disabled=true:
+- 'div data-action="dragenter->gustwave--dropzone#dragEnter dragleave->gustwave--dropzone#dragLeave
+  drop->gustwave--dropzone#drop" data-controller="gustwave--dropzone": bg-gray-100
+  border-2 border-dashed border-gray-300 cursor-not-allowed dark:bg-gray-700 dark:border-gray-600
+  dark:data-dragover:bg-gray-700 dark:data-dragover:border-gray-600 dark:has-focus-visible:border-blue-500
+  dark:hover:bg-gray-700 dark:hover:border-gray-600 data-dragover:bg-gray-100 flex
+  flex-col h-64 has-focus-visible:border-blue-500 has-focus-visible:ring-2 has-focus-visible:ring-blue-500
+  hover:bg-gray-100 items-center justify-center relative rounded-lg w-full'
+- 'div id="dropzone-description-r0000001": flex flex-col items-center justify-center
+  pb-6 pt-5'
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  dark:text-gray-400 h-8 mb-4 text-gray-500 w-8'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'p: [&_strong]:font-semibold dark:text-gray-400 mb-2 text-gray-500 text-sm'
+- strong
+- 'p aria-live="polite" data-gustwave--dropzone-target="files": dark:text-white empty:mt-0
+  font-medium mt-2 text-gray-900 text-sm'
+- 'input aria-describedby="dropzone-description-r0000001" data-action="change->gustwave--dropzone#showFiles"
+  data-gustwave--dropzone-target="input" disabled="disabled" type="file": absolute
+  cursor-pointer disabled:cursor-not-allowed h-full inset-0 opacity-0 w-full'
+disabled validation=:success disabled=true:
+- 'div data-action="dragenter->gustwave--dropzone#dragEnter dragleave->gustwave--dropzone#dragLeave
+  drop->gustwave--dropzone#drop" data-controller="gustwave--dropzone": bg-green-50
+  border-2 border-dashed border-green-500 cursor-not-allowed dark:bg-gray-700 dark:border-green-500
+  dark:data-dragover:bg-gray-700 dark:hover:bg-gray-700 data-dragover:bg-green-50
+  flex flex-col h-64 has-focus-visible:ring-2 has-focus-visible:ring-green-500 hover:bg-green-50
+  items-center justify-center relative rounded-lg w-full'
+- 'div id="dropzone-description-r0000001": flex flex-col items-center justify-center
+  pb-6 pt-5'
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  dark:text-gray-400 h-8 mb-4 text-gray-500 w-8'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'p: [&_strong]:font-semibold dark:text-gray-400 mb-2 text-gray-500 text-sm'
+- strong
+- 'p aria-live="polite" data-gustwave--dropzone-target="files": dark:text-white empty:mt-0
+  font-medium mt-2 text-gray-900 text-sm'
+- 'input aria-describedby="dropzone-description-r0000001" data-action="change->gustwave--dropzone#showFiles"
+  data-gustwave--dropzone-target="input" disabled="disabled" type="file": absolute
+  cursor-pointer disabled:cursor-not-allowed h-full inset-0 opacity-0 w-full'
+disabled validation=:error disabled=true:
+- 'div data-action="dragenter->gustwave--dropzone#dragEnter dragleave->gustwave--dropzone#dragLeave
+  drop->gustwave--dropzone#drop" data-controller="gustwave--dropzone": bg-red-50 border-2
+  border-dashed border-red-500 cursor-not-allowed dark:bg-gray-700 dark:border-red-500
+  dark:data-dragover:bg-gray-700 dark:hover:bg-gray-700 data-dragover:bg-red-50 flex
+  flex-col h-64 has-focus-visible:ring-2 has-focus-visible:ring-red-500 hover:bg-red-50
+  items-center justify-center relative rounded-lg w-full'
+- 'div id="dropzone-description-r0000001": flex flex-col items-center justify-center
+  pb-6 pt-5'
+- 'svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg":
+  dark:text-gray-400 h-8 mb-4 text-gray-500 w-8'
+- path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+- 'p: [&_strong]:font-semibold dark:text-gray-400 mb-2 text-gray-500 text-sm'
+- strong
+- 'p aria-live="polite" data-gustwave--dropzone-target="files": dark:text-white empty:mt-0
+  font-medium mt-2 text-gray-900 text-sm'
+- 'input aria-describedby="dropzone-description-r0000001" aria-invalid="true" data-action="change->gustwave--dropzone#showFiles"
+  data-gustwave--dropzone-target="input" disabled="disabled" type="file": absolute
+  cursor-pointer disabled:cursor-not-allowed h-full inset-0 opacity-0 w-full'

@@ -17,7 +17,7 @@ RSpec.describe "API snapshots" do
     case status
     when "beta", "stable"
       "#{component.name}'s API changed, and it's #{status}. Adding is fine, but removing or renaming anything " \
-        "needs a deprecation one minor release first (D1). #{record} #{lifecycle}"
+        "needs a deprecation one minor release first. #{record} #{lifecycle}"
     when "deprecated"
       "#{component.name}'s API changed, but it's deprecated: leave its API alone until it's removed in the next " \
         "minor release. #{lifecycle}"

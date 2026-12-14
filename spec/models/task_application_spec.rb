@@ -3,8 +3,8 @@
 require "rails_helper"
 
 RSpec.describe TaskApplication, type: :model do
-  let(:user) { create(:user) }
-  let(:task) { create(:task) }
+  let_it_be(:user) { create(:user) }
+  let_it_be(:task) { create(:task) }
 
   describe "validations" do
     it "is valid with a task and user" do

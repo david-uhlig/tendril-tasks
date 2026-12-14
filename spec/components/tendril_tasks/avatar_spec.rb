@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe TendrilTasks::Avatar, type: :component do
-  let(:user) { create(:user, :with_avatar) }
+  let_it_be(:user) { create(:user, :with_avatar) }
 
   context "with default options" do
     before(:each) do

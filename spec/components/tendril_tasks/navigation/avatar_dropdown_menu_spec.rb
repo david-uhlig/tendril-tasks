@@ -1,10 +1,6 @@
 require "rails_helper"
 
 RSpec.describe TendrilTasks::Navigation::AvatarDropdownMenu, type: :component do
-  let(:user) do
-    create(:user, :with_avatar)
-  end
-
   context "as a visitor" do
     it "renders nothing" do
       render_inline(described_class.new)
@@ -48,7 +44,7 @@ RSpec.describe TendrilTasks::Navigation::AvatarDropdownMenu, type: :component do
   end
 
   context "as a user" do
-    let(:user) { create(:user, :with_avatar) }
+    let_it_be(:user) { create(:user, :with_avatar) }
 
     include_context "rendered for a signed-in user"
     it_behaves_like "a signed-in user's menu"
@@ -59,7 +55,7 @@ RSpec.describe TendrilTasks::Navigation::AvatarDropdownMenu, type: :component do
   end
 
   context "as an editor" do
-    let(:user) { create(:user, :editor, :with_avatar) }
+    let_it_be(:user) { create(:user, :editor, :with_avatar) }
 
     include_context "rendered for a signed-in user"
     it_behaves_like "a signed-in user's menu"
@@ -74,7 +70,7 @@ RSpec.describe TendrilTasks::Navigation::AvatarDropdownMenu, type: :component do
   end
 
   context "as an admin" do
-    let(:user) { create(:user, :admin, :with_avatar) }
+    let_it_be(:user) { create(:user, :admin, :with_avatar) }
 
     include_context "rendered for a signed-in user"
     it_behaves_like "a signed-in user's menu"

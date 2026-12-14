@@ -34,5 +34,13 @@ module Gustwave
     def timepicker
       render_with_template
     end
+
+    # A new event form: a title and a description, a date that opens a calendar with "Today" and "Clear" buttons and
+    # closes once a day is picked, a guest search with an "Add" button inside it, the guests' avatars, and a create
+    # button.
+    # @display min_height 840px
+    def event_form
+      render_with_template
+    end
   end
 end

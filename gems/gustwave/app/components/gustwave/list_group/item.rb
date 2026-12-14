@@ -41,6 +41,16 @@ module Gustwave
         first: "rounded-t-lg border-b border-gray-200 dark:border-gray-600",
         middle: "border-b border-gray-200 dark:border-gray-600",
         last: "rounded-b-lg"
+      }, unless: { horizontal: true }
+
+      # Flowbite's horizontal items have no rounding. Links' and buttons' hover and
+      # active backgrounds need it to stay inside the list's corners.
+      # Selected by Gustwave::ListGroup through +apply_slot_context+ for a horizontal list.
+      toggle :horizontal, per: :list_position, internal: true, values: {
+        only: "rounded-lg",
+        first: "rounded-t-lg border-b border-gray-200 dark:border-gray-600 sm:rounded-tr-none sm:rounded-bl-lg sm:border-b-0 sm:border-r",
+        middle: "border-b border-gray-200 dark:border-gray-600 sm:border-b-0 sm:border-r",
+        last: "rounded-b-lg sm:rounded-bl-none sm:rounded-tr-lg"
       }
 
       part :root, "w-full px-4 py-2"
@@ -85,9 +95,11 @@ module Gustwave
       #
       # @param list_position [Symbol, nil] +:only+, +:first+, +:middle+ or +:last+.
       # @param container [Symbol, nil] +:list+ inside a +ul+, or +:group+ inside a +div+. A text item becomes a +div+ in a group.
+      # @param orientation [Symbol, nil] +:vertical+ or +:horizontal+, the list's orientation.
       # @return [void]
-      def apply_slot_context(list_position: nil, container: nil, **)
+      def apply_slot_context(list_position: nil, container: nil, orientation: nil, **)
         select_options(list_position:) if list_position
+        select_options(horizontal: orientation == :horizontal) if orientation
         select_options(tag: :div) if container == :group && option_value(:tag) == :li
       end
 

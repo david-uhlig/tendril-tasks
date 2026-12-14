@@ -38,6 +38,62 @@ RSpec.describe Gustwave::ListGroup, type: :component do
     end
   end
 
+  context "with a horizontal list of text items" do
+    before(:each) do
+      render_inline(described_class.new(orientation: :horizontal)) do |list_group|
+        list_group.with_item_text("Profile")
+        list_group.with_item_text("Settings")
+        list_group.with_item_text("Download")
+      end
+    end
+
+    it "lays the list out in a row from the sm breakpoint" do
+      expect(rendered_content).to have_selector("ul.items-center.sm\\:flex")
+    end
+
+    it "stacks the items below sm with bottom borders and separates them with right borders from sm" do
+      expect(rendered_content).to have_selector("li.rounded-t-lg.border-b.sm\\:border-b-0.sm\\:border-r", text: "Profile")
+      expect(rendered_content).to have_selector("li.border-b.sm\\:border-b-0.sm\\:border-r", text: "Settings")
+    end
+
+    it "rounds the outer corners of the first and last items in each layout" do
+      expect(rendered_content).to have_selector("li.sm\\:rounded-tr-none.sm\\:rounded-bl-lg", text: "Profile")
+      expect(rendered_content).to have_selector("li.rounded-b-lg.sm\\:rounded-bl-none.sm\\:rounded-tr-lg", text: "Download")
+    end
+
+    it "gives the last item no bottom border" do
+      expect(rendered_content).to have_selector("li.rounded-b-lg", text: "Download")
+      expect(rendered_content).not_to have_selector("li.border-b", text: "Download")
+    end
+  end
+
+  context "with a vertical list of text items" do
+    it "does not add the horizontal classes to the items" do
+      render_inline(described_class.new) do |list_group|
+        list_group.with_item_text("Profile")
+        list_group.with_item_text("Settings")
+        list_group.with_item_text("Download")
+      end
+
+      expect(rendered_content).not_to have_selector("ul.sm\\:flex")
+      expect(rendered_content).not_to have_selector("li.sm\\:border-r")
+    end
+  end
+
+  context "with a horizontal list of link items" do
+    it "lays out the links in a row and rounds the outer corners" do
+      render_inline(described_class.new(orientation: :horizontal)) do |list_group|
+        list_group.with_item_link("Profile", href: "/profile")
+        list_group.with_item_link("Settings", href: "/settings")
+      end
+
+      expect(rendered_content).to have_selector("div.items-center.sm\\:flex")
+      expect(rendered_content).to have_selector("div > a.sm\\:border-r.sm\\:rounded-bl-lg[href='/profile']", text: "Profile")
+      expect(rendered_content).to have_selector("div > a.rounded-b-lg.sm\\:rounded-tr-lg[href='/settings']", text: "Settings")
+      expect(rendered_content).not_to have_selector("a.rounded-b-lg.border-b", text: "Settings")
+    end
+  end
+
   context "with text from the block" do
     it "renders the block as the item content" do
       render_inline(described_class.new) do |list_group|

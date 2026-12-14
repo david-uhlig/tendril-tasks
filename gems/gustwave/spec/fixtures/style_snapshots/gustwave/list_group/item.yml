@@ -42,6 +42,24 @@ position list_position=:middle:
 - 'li: border-b border-gray-200 dark:border-gray-600 px-4 py-2 w-full'
 position list_position=:last:
 - 'li: px-4 py-2 rounded-b-lg w-full'
+orientation orientation=:vertical list_position=:only:
+- 'li: px-4 py-2 rounded-lg w-full'
+orientation orientation=:vertical list_position=:first:
+- 'li: border-b border-gray-200 dark:border-gray-600 px-4 py-2 rounded-t-lg w-full'
+orientation orientation=:vertical list_position=:middle:
+- 'li: border-b border-gray-200 dark:border-gray-600 px-4 py-2 w-full'
+orientation orientation=:vertical list_position=:last:
+- 'li: px-4 py-2 rounded-b-lg w-full'
+orientation orientation=:horizontal list_position=:only:
+- 'li: px-4 py-2 rounded-lg w-full'
+orientation orientation=:horizontal list_position=:first:
+- 'li: border-b border-gray-200 dark:border-gray-600 px-4 py-2 rounded-t-lg sm:border-b-0
+  sm:border-r sm:rounded-bl-lg sm:rounded-tr-none w-full'
+orientation orientation=:horizontal list_position=:middle:
+- 'li: border-b border-gray-200 dark:border-gray-600 px-4 py-2 sm:border-b-0 sm:border-r
+  w-full'
+orientation orientation=:horizontal list_position=:last:
+- 'li: px-4 py-2 rounded-b-lg sm:rounded-bl-none sm:rounded-tr-lg w-full'
 icon tag=:a:
 - 'a: align-bottom cursor-pointer dark:focus:ring-gray-500 dark:focus:text-white dark:hover:bg-gray-600
   dark:hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-700 focus:text-blue-700

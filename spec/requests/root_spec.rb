@@ -2,19 +2,19 @@ require 'rails_helper'
 
 RSpec.describe "Root path", type: :request do
   # Visible: a published initiative with an old and a new published task
-  let!(:visible_project) { create(:project, :published) }
-  let!(:old_task) do
+  let_it_be(:visible_project) { create(:project, :published) }
+  let_it_be(:old_task) do
     create(:task, :published, project: visible_project,
                               created_at: (Task::NEW_TASK_THRESHOLD + 1.day).ago,
                               published_at: 1.week.ago)
   end
-  let!(:new_task) { create(:task, :published, project: visible_project) }
+  let_it_be(:new_task) { create(:task, :published, project: visible_project) }
 
   # Hidden: a published task in a draft initiative, an unpublished task in a
   # published initiative, and a published initiative without published tasks
-  let!(:task_in_draft_project) { create(:task, :published, :with_unpublished_project) }
-  let!(:unpublished_task) { create(:task, :not_published, project: visible_project) }
-  let!(:project_without_tasks) { create(:project, :published) }
+  let_it_be(:task_in_draft_project) { create(:task, :published, :with_unpublished_project) }
+  let_it_be(:unpublished_task) { create(:task, :not_published, project: visible_project) }
+  let_it_be(:project_without_tasks) { create(:project, :published) }
 
   def page
     Nokogiri::HTML(response.body)

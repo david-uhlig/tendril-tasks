@@ -1,0 +1,141 @@
+---
+status: alpha
+constructor:
+- attribute (optional)
+- 'form: (optional)'
+- 'size: (optional)'
+- 'validation: (optional)'
+- 'autohide: (optional)'
+- 'buttons: (optional)'
+- 'autoselect_today: (optional)'
+- 'format: (optional)'
+- 'min_date: (optional)'
+- 'max_date: (optional)'
+- 'orientation: (optional)'
+- 'title: (optional)'
+- 'icon: (optional)'
+- 'trailing_icon: (optional)'
+- "**options"
+options:
+  orientation:
+    default: bottom
+    values:
+    - auto
+    - top
+    - bottom
+    - left
+    - right
+    - top_left
+    - top_right
+    - bottom_left
+    - bottom_right
+  size:
+    default: md
+    values:
+    - sm
+    - md
+    - lg
+    - none
+  validation:
+    default: none
+    values:
+    - none
+    - success
+    - error
+derived:
+  action_button_size:
+    from: size
+  helper:
+    from: type
+parts:
+- action_button
+- icon_container
+- input
+- trailing_icon_container
+- visual
+- wrapper
+slots:
+  leading_visuals:
+    many: true
+    types:
+    - icon
+    - image
+    - indicator
+    - renderable
+    - svg
+  trailing_action:
+    many: false
+    types:
+    - button
+    - generic
+    - renderable
+  trailing_visuals:
+    many: true
+    types:
+    - icon
+    - image
+    - indicator
+    - renderable
+    - svg
+methods:
+- apply_slot_context
+- disabled?
+- html_id
+- leading_visuals
+- leading_visuals?
+- trailing_action
+- trailing_action?
+- trailing_visuals
+- trailing_visuals?
+- with_leading_visual
+- with_leading_visual_content
+- with_leading_visual_icon
+- with_leading_visual_icon_content
+- with_leading_visual_image
+- with_leading_visual_image_content
+- with_leading_visual_indicator
+- with_leading_visual_indicator_content
+- with_leading_visual_renderable
+- with_leading_visual_renderable_content
+- with_leading_visual_svg
+- with_leading_visual_svg_content
+- with_leading_visuals
+- with_trailing_action
+- with_trailing_action_button
+- with_trailing_action_button_content
+- with_trailing_action_content
+- with_trailing_action_generic
+- with_trailing_action_generic_content
+- with_trailing_action_renderable
+- with_trailing_action_renderable_content
+- with_trailing_visual
+- with_trailing_visual_content
+- with_trailing_visual_icon
+- with_trailing_visual_icon_content
+- with_trailing_visual_image
+- with_trailing_visual_image_content
+- with_trailing_visual_indicator
+- with_trailing_visual_indicator_content
+- with_trailing_visual_renderable
+- with_trailing_visual_renderable_content
+- with_trailing_visual_svg
+- with_trailing_visual_svg_content
+- with_trailing_visuals
+class_methods:
+- renders_visuals
+- visual_icon_theme
+- visual_icon_theme=
+slot_builders:
+- build_slot_leading_visual_icon
+- build_slot_leading_visual_image
+- build_slot_leading_visual_indicator
+- build_slot_leading_visual_renderable
+- build_slot_leading_visual_svg
+- build_slot_trailing_action_button
+- build_slot_trailing_action_generic
+- build_slot_trailing_action_renderable
+- build_slot_trailing_visual_icon
+- build_slot_trailing_visual_image
+- build_slot_trailing_visual_indicator
+- build_slot_trailing_visual_renderable
+- build_slot_trailing_visual_svg

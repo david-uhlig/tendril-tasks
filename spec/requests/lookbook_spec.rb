@@ -71,20 +71,25 @@ RSpec.describe "Lookbook", type: :request do
       expect(missing).to be_empty
     end
 
-    it "renders every choice of every param" do
-      failures = previews.flat_map(&:scenarios).flat_map do |scenario|
-        scenario.tags(:param).flat_map do |tag|
-          param = Lookbook::Param.from_tag(tag)
-          values = param.input == "toggle" ? %w[true false] : Array(param.input_options[:choices])
+    # One example per preview, so that parallel_tests can spread the requests.
+    Lookbook::Engine.previews.each do |preview|
+      next if preview.scenarios.none? { |scenario| scenario.tags(:param).any? }
 
-          values.filter_map do |value|
-            get "/lookbook/preview/#{scenario.lookup_path}", params: { param.name => value }
-            "#{scenario.lookup_path}?#{param.name}=#{value} returned #{response.status}" unless response.ok?
+      it "renders every choice of every param of #{preview.lookup_path}" do
+        failures = preview.scenarios.flat_map do |scenario|
+          scenario.tags(:param).flat_map do |tag|
+            param = Lookbook::Param.from_tag(tag)
+            values = param.input == "toggle" ? %w[true false] : Array(param.input_options[:choices])
+
+            values.filter_map do |value|
+              get "/lookbook/preview/#{scenario.lookup_path}", params: { param.name => value }
+              "#{scenario.lookup_path}?#{param.name}=#{value} returned #{response.status}" unless response.ok?
+            end
           end
         end
-      end
 
-      expect(failures).to be_empty
+        expect(failures).to be_empty
+      end
     end
 
     it "treats a blank button color as the theme's default" do

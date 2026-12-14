@@ -65,31 +65,40 @@ module Gustwave
       # The control of the field.
       #
       # * +input+: a Gustwave::Form::Input, built with the given arguments.
+      # * +datepicker+: a Gustwave::Form::Datepicker, built with the given arguments.
+      # * +inline_datepicker+: a Gustwave::Form::InlineDatepicker, built with the given arguments.
       # * +textarea+: a Gustwave::Form::Textarea, built with the given arguments.
       # * +select+: a Gustwave::Form::Select, built with the given arguments.
       # * +input_group+: a Gustwave::Form::InputGroup, built with the given arguments. It passes the context to its own control.
       # * +rich_textarea+: a Gustwave::Form::RichTextarea, built with the given arguments.
       # * +file_input+: a Gustwave::Form::FileInput, built with the given arguments.
+      # * +dropzone+: a Gustwave::Form::Dropzone, built with the given arguments.
       # * +range+: a Gustwave::Form::Range, built with the given arguments.
       # * +renderable+: any component. One that implements +apply_slot_context+
       #   receives +attribute+, +form+, +id+ (without a form), +validation+ and
       #   +described_by+, as Gustwave::Form::Input does.
       #
       #   <% field.with_control_input(type: :email, icon: :envelope) %>
+      #   <% field.with_control_datepicker(autohide: true) %>
+      #   <% field.with_control_inline_datepicker(buttons: true) %>
       #   <% field.with_control_textarea(rows: 4) %>
       #   <% field.with_control_select(choices: @countries, prompt: "Choose a country") %>
       #   <% field.with_control_input_group { |group| group.with_leading_addon_text("@"); group.with_control_input } %>
       #   <% field.with_control_rich_textarea %>
       #   <% field.with_control_file_input(accept: "image/*") %>
+      #   <% field.with_control_dropzone(multiple: true) %>
       #   <% field.with_control_range(min: 0, max: 100, step: 5) %>
       #   <% field.with_control_renderable(MyRating.new) %>
       renders_one_extensible :control, types: {
         input: ->(*args, **options) { Gustwave::Form::Input.new(*args, **options) },
+        datepicker: ->(*args, **options) { Gustwave::Form::Datepicker.new(*args, **options) },
+        inline_datepicker: ->(*args, **options) { Gustwave::Form::InlineDatepicker.new(*args, **options) },
         textarea: ->(*args, **options) { Gustwave::Form::Textarea.new(*args, **options) },
         select: ->(*args, **options) { Gustwave::Form::Select.new(*args, **options) },
         input_group: ->(*args, **options) { Gustwave::Form::InputGroup.new(*args, **options) },
         rich_textarea: ->(*args, **options) { Gustwave::Form::RichTextarea.new(*args, **options) },
         file_input: ->(*args, **options) { Gustwave::Form::FileInput.new(*args, **options) },
+        dropzone: ->(*args, **options) { Gustwave::Form::Dropzone.new(*args, **options) },
         range: ->(*args, **options) { Gustwave::Form::Range.new(*args, **options) }
       }, renderable: :control_context
 

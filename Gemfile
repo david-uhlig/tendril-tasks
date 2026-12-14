@@ -131,4 +131,7 @@ group :test do
   gem "rspec-ai-formatter", require: false
   # Stub HTTP requests, e.g. avatar downloads [https://github.com/bblimke/webmock]
   gem "webmock", require: false
+  # Profile the suite: slow factories, events, let_it_be [https://test-prof.evilmartians.io]
+  gem "test-prof", require: false
+  gem "stackprof", require: false
 end

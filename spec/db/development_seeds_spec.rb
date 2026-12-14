@@ -3,10 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "Development seeds" do
-  subject(:load_seeds) { load Rails.root.join("db/seeds/development.rb") }
+  # A method, not a memoized subject, so that every call loads the seeds again.
+  def load_seeds
+    load Rails.root.join("db/seeds/development.rb")
+  end
 
-  # Loading the seeds is slow, so one example checks everything they create.
-  it "creates the users, projects, tasks, applications, site, footer and legal pages",
+  # Loading the seeds is slow, so one example checks everything they create
+  # and that loading them again changes nothing.
+  it "creates the users, projects, tasks, applications, site, footer and legal pages, and is idempotent",
      :aggregate_failures do
     load_seeds
 
@@ -29,6 +33,12 @@ RSpec.describe "Development seeds" do
     expect(Footer.instance.copyright).to include("Campus Bike Collective")
     expect(Footer::Sitemap.load).to be_valid
     expect(Page.pluck(:slug)).to match_array(Page::LEGAL_SLUGS)
+
+    # Loading them again
+    expect { load_seeds }.not_to change {
+      [ User.count, Project.count, Task.count, TaskApplication.count, ActiveStorage::Blob.count,
+        Site.count, Footer.count, Page.count ]
+    }
   end
 
   it "keeps the site changed in the admin" do
@@ -45,14 +55,5 @@ RSpec.describe "Development seeds" do
     load_seeds
 
     expect(Footer.find_or_create_instance.copyright).to eq("© Changed")
-  end
-
-  it "is idempotent" do
-    load_seeds
-
-    expect { load_seeds }.not_to change {
-      [ User.count, Project.count, Task.count, TaskApplication.count, ActiveStorage::Blob.count,
-        Site.count, Footer.count, Page.count ]
-    }
   end
 end

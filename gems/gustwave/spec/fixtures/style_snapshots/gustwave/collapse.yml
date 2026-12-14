@@ -1,0 +1,9 @@
+---
+look open=true:
+- button aria-controls="details" aria-expanded="true" data-collapse-toggle="details"
+  type="button"
+- div id="details"
+look open=false:
+- button aria-controls="details" aria-expanded="false" data-collapse-toggle="details"
+  type="button"
+- 'div id="details": hidden'

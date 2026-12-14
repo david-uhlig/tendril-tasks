@@ -221,9 +221,12 @@ Gustwave has the following controls built in:
 | Component | Renders |
 |---|---|
 | `Gustwave::Form::Input` | A single-line input field, e.g. for text, an email address or a date |
+| `Gustwave::Form::Datepicker` | A text input that opens a calendar to pick a date, through Flowbite's JavaScript |
+| `Gustwave::Form::InlineDatepicker` | A calendar that's always shown, which picks a date into a hidden field, through Flowbite's JavaScript |
 | `Gustwave::Form::Textarea` | A multi-line text field |
 | `Gustwave::Form::RichTextarea` | A rich text editor, Lexxy or Trix, in a frame with its toolbar |
 | `Gustwave::Form::FileInput` | A file input that picks files to upload |
+| `Gustwave::Form::Dropzone` | A box that picks files to upload, by click or by dropping them on it |
 | `Gustwave::Form::Select` | A drop-down list, or with `multiple` a list box |
 | `Gustwave::Form::Toggle` | A checkbox shown as a switch, for a yes or no answer |
 | `Gustwave::Form::Checkbox` | A checkbox, for a yes or no answer or one of several options |
@@ -233,6 +236,21 @@ Gustwave has the following controls built in:
 
 > [!NOTE] 
 > A control has no visible label, so make sure to give it an accessible name, e.g. with `aria: { label: … }`.
+
+#### Inline datepicker
+
+`Gustwave::Form::InlineDatepicker` shows Flowbite's calendar, always open, and writes the picked date into a hidden field as yyyy-mm-dd, which Rails reads unambiguously; the days can't be picked with the keyboard yet, so only the buttons and the month switch are focusable.
+
+```erb
+<%= form_with model: @task, builder: Gustwave::FormBuilder do |f| %>
+  <%= f.inline_datepicker :starts_on, buttons: true, min_date: Date.current %>
+<% end %>
+
+<%= form_with model: @task do |f| %>
+  <%# `calendar_options:` styles the calendar, and `aria:` names it, as it has no visible label %>
+  <%= render Gustwave::Form::InlineDatepicker.new(:starts_on, form: f, buttons: true, calendar_options: { class: "[&>div>div]:shadow-none", aria: { label: "Start date" } }) %>
+<% end %>
+```
 
 ### Fields
 
@@ -369,7 +387,7 @@ The specs run against a minimal Rails application in `spec/dummy`. Run `bundle e
 
 ### Designing components
 
-Read [docs/design.md](docs/design.md) before you add a component or change a component's API. It decides how a Flowbite pattern is split into components, options, slots and block content, which conventions recurring parts follow, and how components move from alpha to stable. Lookbook shows it under "Component design". [AGENTS.md](AGENTS.md) sums it up for coding agents, and the [extract-flowbite-component skill](.claude/skills/extract-flowbite-component/SKILL.md) walks them through turning a Flowbite pattern into a component.
+Read [docs/design.md](docs/design.md) before you add a component or change a component's API. It decides how a Flowbite pattern is split into components, options, slots and block content, which conventions recurring parts follow, and how components move from alpha to stable. [docs/decisions.md](docs/decisions.md) records why its rules are as they are and which alternatives were ruled out. Lookbook shows both, under "Component design" and "Design decisions". [AGENTS.md](AGENTS.md) sums it up for coding agents, and the [extract-flowbite-component skill](.claude/skills/extract-flowbite-component/SKILL.md) walks them through turning a Flowbite pattern into a component.
 
 `Gustwave::Test::StyleSnapshots` records the markup a component renders for every combination of its style options and compares it to a YAML fixture. It helps when building a component or changing one's styles; see its documentation for usage.
 

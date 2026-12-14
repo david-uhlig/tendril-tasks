@@ -1,6 +1,10 @@
 require "rails_helper"
 
 RSpec.describe TendrilTasks::AvatarGroup, type: :component do
+  # Rendering the avatars needs persisted blobs, so the users are created once.
+  let_it_be(:five_users) { create_list(:user, 5, :with_avatar) }
+  let(:two_users) { five_users.first(2) }
+
   # Visible avatars and the badge are the group's direct children.
   def group_items
     page.find("body > *").all(:xpath, "./*")
@@ -14,16 +18,14 @@ RSpec.describe TendrilTasks::AvatarGroup, type: :component do
     end
 
     it "renders an avatar for each user" do
-      users = create_list(:user, 2, :with_avatar)
-
-      render_inline(described_class.new(users))
+      render_inline(described_class.new(two_users))
 
       expect(page).to have_css("img", count: 2)
     end
   end
 
   context "when there are more users than the visible count" do
-    let(:users) { create_list(:user, 5, :with_avatar) }
+    let(:users) { five_users }
 
     it "renders one avatar fewer than the visible count" do
       render_inline(described_class.new(users, visible_count: 3))
@@ -60,7 +62,7 @@ RSpec.describe TendrilTasks::AvatarGroup, type: :component do
   end
 
   context "when there are fewer users than the visible count" do
-    let(:users) { create_list(:user, 2, :with_avatar) }
+    let(:users) { two_users }
 
     it "renders every avatar" do
       render_inline(described_class.new(users, visible_count: 3))
@@ -76,7 +78,7 @@ RSpec.describe TendrilTasks::AvatarGroup, type: :component do
   end
 
   context "without a visible count" do
-    let(:users) { create_list(:user, 5, :with_avatar) }
+    let(:users) { five_users }
 
     it "renders every avatar" do
       render_inline(described_class.new(users))

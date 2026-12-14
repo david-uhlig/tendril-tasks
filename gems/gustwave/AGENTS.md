@@ -1,6 +1,6 @@
 # Gustwave
 
-Gustwave implements Flowbite's open source UI components as ViewComponents for Rails. `README.md` documents how to use it. `docs/design.md` documents how components are designed.
+Gustwave implements Flowbite's open source UI components as ViewComponents for Rails. `README.md` documents how to use it. `docs/design.md` documents how components are designed, and `docs/decisions.md` why.
 
 Gustwave is built against Flowbite 3.x. `lookbook/flowbite.yml` pins the exact docs version, currently 3.1.2. Take markup, classes and `data-*` attributes from Flowbite's docs at that version, not from memory or another version.
 
@@ -27,7 +27,7 @@ The short version:
 
 To turn a Flowbite pattern into a component, or to cover more of a Flowbite page with an existing one, follow the `extract-flowbite-component` skill in `.claude/skills/`.
 
-If a rule doesn't fit your case, stop and ask rather than working around it. A change to a rule belongs in `docs/design.md`, and a settled question gets a new entry under its Decisions.
+If a rule doesn't fit your case, stop and ask rather than working around it. Check `docs/decisions.md` first: it may already have ruled out what you have in mind. A change to a rule belongs in `docs/design.md`, and a settled question gets a new entry in `docs/decisions.md`.
 
 ## Layout
 
@@ -46,7 +46,7 @@ Run from this directory:
 - `bundle exec rspec` for all specs, or `bundle exec rspec spec/components/gustwave/card_spec.rb` for one file.
 - `bundle exec rubocop` for lint.
 
-In Claude Code, hooks in `.claude/hooks/` at the repository root enforce part of this section: RuboCop runs on every Ruby file you edit, the gem's specs run before you finish and block it while they fail, and snapshot updates, edits to `spec/components/conventions_spec.rb` and changes to a `@status` wait for the user's approval. The rules below still apply in full.
+In Claude Code, hooks in `.claude/hooks/` at the repository root enforce part of this section: RuboCop runs on every Ruby file you edit, the gem's specs run before you finish and block it while they fail, and `gustwave-guard.py` refuses a snapshot update while no component source changed, hand edits of snapshot fixtures, edits to `spec/components/conventions_spec.rb` that do more than remove known violations or exceptions, and a changed `@status` the user didn't ask for. When it refuses something you think is needed, carry on with the rest and ask the user in your final message. The rules below still apply in full.
 
 When a change to a component's classes is intended, update its style snapshot as described in `Gustwave::Test::StyleSnapshots`.
 

@@ -16,6 +16,8 @@ module Gustwave
     # +file_field+ would mark only the copy of the builder that renders the
     # element.
     #
+    # +direct_upload: true+ adds Active Storage's direct upload URL, as Rails' +file_field+ does, bound or not.
+    #
     # @status alpha
     class FileInput < Gustwave::Component
       include Gustwave::Form::BoundControl
@@ -46,7 +48,7 @@ module Gustwave
       # @param form [ActionView::Helpers::FormBuilder, nil] a Rails form builder, or any subclass. Without it the file input is a plain +<input type="file">+.
       # @param size [Symbol] the size of the file input. Defaults to +:md+. Valid values are +:sm+, +:md+ and +:lg+. The HTML attribute +size+ goes in +html:+.
       # @param validation [Symbol] the look of the file input. Defaults to +:error+ while a bound attribute has errors, otherwise +:none+. Valid values are +:none+, +:success+ and +:error+. +:error+ also sets +aria-invalid+, unless the caller's +aria+ options say otherwise.
-      # @param options [Hash] the HTML attributes of the +<input>+, e.g. +name+, +id+, +multiple+, +accept+, +required+, +disabled+. +html:+ takes them as a hash, see Gustwave::Component.new.
+      # @param options [Hash] the HTML attributes of the +<input>+, e.g. +name+, +id+, +multiple+, +accept+, +required+, +disabled+, +direct_upload+. +html:+ takes them as a hash, see Gustwave::Component.new.
       # @raise [ArgumentError] for an +attribute+ without +form+.
       def initialize(attribute = nil, form: nil, size: DEFAULT, validation: DEFAULT, **options)
         require_form_for_attribute(attribute, form)
@@ -68,7 +70,7 @@ module Gustwave
           bound_form.multipart = true
           render_bound_element(:file_field, bound_form, bound_attribute, @input_options)
         else
-          tag.input(**@input_options, type: :file)
+          tag.input(**direct_upload_options(@input_options), type: :file)
         end
       end
 

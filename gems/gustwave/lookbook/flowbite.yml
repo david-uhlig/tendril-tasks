@@ -8,28 +8,33 @@ pages:
   components/accordion:
   - id: default-accordion-example
     title: Default accordion
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/default
+    note: Titles that wrap align with text-start, where Flowbite's rtl:text-right leaves them centered in left-to-right pages. The first panel has no dark:bg-gray-900, which only Flowbite's first panel has, and the last panel always drops its top border. The open state is rendered on the server, so nothing changes when the script loads.
   - id: accordion-always-open-example
     title: Always open
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/always_open
   - id: accordion-color-options-example
     title: Color options
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/color
+    note: The hover background and focus ring colors are classes on each item.
   - id: accordion-flush-example
     title: Flush accordion
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/divided
+    note: 'Flowbite calls this look flush; it is style: :divided.'
   - id: accordion-arrow-style-example
     title: Arrow style
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/arrow_style
+    note: 'Flowbite titles its third item "without arrow rotation", but its arrow rotates, so the preview titles it after what it does.'
   - id: accordion-nesting-example
     title: Nesting accordions
-    status: blocked
-    needs: accordion
+    status: previewed
+    preview: gustwave/accordion/nesting
+    note: The nested accordion uses h3 headings, where Flowbite repeats h2.
   components/alerts:
   - id: default-alert-example
     title: Default alert
@@ -344,8 +349,8 @@ pages:
     title: Card full width tabs
     status: partial
     preview: gustwave/card/full_width_tabs
-    needs: accordion
-    note: The FAQ tab lists its answers without an accordion, and phones keep the tabs instead of Flowbite's select, which needs form.
+    needs: tabs-select
+    note: Phones keep the tabs instead of Flowbite's select, which isn't wired to the tabs in Flowbite either; a select that switches tabs would be a Tabs feature.
   - id: card-list-example
     title: Card with list
     status: previewed
@@ -497,44 +502,48 @@ pages:
   components/datepicker:
   - id: default-datepicker-example
     title: Datepicker example
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/default
+    note: The default format is yyyy-mm-dd instead of Flowbite's mm/dd/yyyy, because Rails reads mm/dd/yyyy as day first. The other datepicker previews keep this default.
   - id: datepicker-inline-example
     title: Inline datepicker
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/inline_datepicker/default
+    note: The data-date is written as yyyy-mm-dd instead of Flowbite's mm/dd/yyyy, because Rails reads mm/dd/yyyy as day first. The calendar is a role="group" named by an aria-label, which Flowbite leaves out.
   - id: datepicker-range-example
     title: Date range picker
     status: blocked
-    needs: datepicker
+    needs: date-range-picker
   - id: datepicker-autohide-example
     title: Options > Autohide
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/autohide
   - id: datepicker-action-example
     title: Options > Action buttons
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/action_buttons
   - id: datepicker-date-format-example
     title: Options > Date format
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/date_format
   - id: datepicker-max-min-example
     title: Options > Max and min dates
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/min_max_dates
+    note: The limits are relative to today, from today until three months from now, instead of Flowbite's fixed past dates, so the example stays selectable. They are written as yyyy-mm-dd.
   - id: datepicker-orientation-example
     title: Options > Orientation
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/orientation
   - id: datepicker-title-example
     title: Options > Title
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/title
   - id: timepicker-default-example
     title: Timepicker
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/input/time
+    note: The time input's leading-none is passed as a class. The clock is drawn in Form::Input's 20px visual box, so it is larger than Flowbite's 16px one, with the same centre. In Firefox the time input shows its own clock as well, as in Flowbite.
   components/device-mockups:
   - id: default-mockup
     title: Default mockup
@@ -582,8 +591,9 @@ pages:
     preview: gustwave/drawer/contact_form
   - id: drawer-form-example
     title: Form elements
-    status: partial
-    needs: datepicker
+    status: previewed
+    preview: gustwave/drawer/event_form
+    note: The heading's mb-6 and uppercase are passed as classes, and its calendar icon is 16px where Flowbite's is 14px.
   - id: drawer-placement-left-example
     title: Placement > Left drawer
     status: previewed
@@ -712,7 +722,7 @@ pages:
   - id: dropdown-datepicker-example
     title: Dropdown datepicker
     status: blocked
-    needs: datepicker
+    needs: date-range-picker
   - id: dropdown-sizes-example
     title: Sizes
     status: previewed
@@ -1663,9 +1673,9 @@ pages:
     note: The items are a ListGroup's, without their padding, so the label fills the row. The checkboxes' darker dark mode classes for the list's background are passed as classes.
   - id: checkbox-horizontal-list-example
     title: Horizontal list group
-    status: feature_gap
-    needs: list-group
-    note: ListGroup has no horizontal layout. The checkboxes in the items are covered by the vertical list group.
+    status: previewed
+    preview: gustwave/form/checkbox/horizontal_list_group
+    note: The items are a horizontal ListGroup's, without their padding, so the label fills the row. The checkboxes' darker dark mode classes for the list's background are passed as classes.
   - id: checkbox-dropdown-example
     title: Checkbox dropdown
     status: previewed
@@ -1703,9 +1713,9 @@ pages:
     preview: gustwave/form/file_input/sizes
   - id: file-upload-dropzone-example
     title: Dropzone
-    status: blocked
-    needs: dropzone
-    note: A styled label around a hidden file input, a pattern of its own that waits for a dropzone component.
+    status: previewed
+    preview: gustwave/form/dropzone/default
+    note: The box is a <div> with the file input laid transparently over it, where Flowbite has a <label> around a hidden input, so the input keeps keyboard focus, takes dropped files without JavaScript and isn't a second label inside a field. The outer flex wrapper is left out, since the box is w-full.
   forms/floating-label:
   - id: default-floating-label-example
     title: Floating label example
@@ -1798,8 +1808,8 @@ pages:
     note: The menu items are buttons. The dropdown's start border and the input's 2px light end divider are classes.
   - id: zip-code-number-input-7
     title: Credit card input
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/datepicker/card_expiration
   - id: zip-code-number-input-8
     title: Pin code input
     status: blocked
@@ -1887,9 +1897,9 @@ pages:
     note: The items are a ListGroup's, without their padding, so the label fills the row. The radios' darker dark mode classes for the list's background are passed as classes.
   - id: radio-horizontal-list-example
     title: Horizontal list group
-    status: feature_gap
-    needs: list-group
-    note: ListGroup has no horizontal layout. The radios in the items are covered by the vertical list group.
+    status: previewed
+    preview: gustwave/form/radio/horizontal_list_group
+    note: The items are a horizontal ListGroup's, without their padding, so the label fills the row. The radios' darker dark mode classes for the list's background are passed as classes.
   - id: radio-dropdown-example
     title: Radio in dropdown
     status: previewed
@@ -2039,17 +2049,19 @@ pages:
     note: The menu's w-auto and p-3, and divide-y-0 against the generic menu's divider, are passed as classes, and so are the time inputs' leading-none and darker dark mode colors. Save time doesn't close the menu, which Flowbite does with a script of the example's own. The clocks are larger than Flowbite's, and Firefox doubles them, as in the default timepicker.
   - id: timepicker-range-selector-dropdown-example-6
     title: Timerange picker with toggle
-    status: blocked
-    needs: collapse
-    note: Waits for a collapse that shows the time fields.
+    status: previewed
+    preview: gustwave/collapse/time_range
+    note: The grid of the time fields is on an element inside the collapse, since a display class on it would replace its hidden. The toggle gets aria-controls and aria-expanded, which Flowbite leaves out. The clocks are larger than Flowbite's, and Firefox doubles them, as in the default timepicker.
   - id: timepicker-inline-example
     title: Inline timepicker buttons
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/form/inline_datepicker/time_slots
+    note: The toggle gets aria-controls and aria-expanded, which Flowbite leaves out, and it is Gustwave::Buttons::Default in its alternative color rather than Flowbite's button classes. The id is on the collapse's div and the grid is on a ul inside it, since a display class on the collapse would replace its hidden. The date heading is static text, as in Flowbite, so it doesn't follow the calendar. The sr-only label beside the toggle is left out, since it labels no control. The +4 is a button rather than a link to #, and the icons and profile photos are Gustwave's, with a volunteer orientation as the event instead of Flowbite's placeholder.
   - id: timepicker-modal-example
     title: Modal with timepicker
-    status: blocked
-    needs: datepicker
+    status: previewed
+    preview: gustwave/modal/timepicker
+    note: The modal is Gustwave's :sm size, max-w-md, where Flowbite uses max-w-[23rem]. Flowbite's datepicker-autoselect-today is left out, since it only acts on a Today button and this calendar shows none. The times' heading is a div with Flowbite's classes rather than a label, since a label that points at nothing is an accessibility problem. The time radios carry Form::Radio's classes, which the hidden class hides, and the buttons are Gustwave::Buttons::Default, with Discard closing the modal.
   - id: timepicker-drawer-example
     title: Drawer with timepicker
     status: previewed

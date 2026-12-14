@@ -6,16 +6,16 @@ RSpec.describe TendrilTasks::Elements::ActionBar, type: :component do
   let(:add_task_label) { "Aufgabe" }
   let(:add_project_label) { "Thema" }
 
-  let(:editor) { create(:user, :editor) }
-  let(:coordinator) { create(:user) }
-  let(:other_coordinator) { create(:user) }
-  let(:stranger) { create(:user) }
+  let(:editor) { build_stubbed(:user, :editor) }
+  let(:coordinator) { build_stubbed(:user) }
+  let(:other_coordinator) { build_stubbed(:user) }
+  let(:stranger) { build_stubbed(:user) }
 
   let(:project) do
-    create(:project, :published, coordinators: [ coordinator, other_coordinator ])
+    build_stubbed(:project, :published, coordinators: [ coordinator, other_coordinator ])
   end
   let(:task) do
-    create(:task, :published, project: project, coordinators: [ coordinator ])
+    build_stubbed(:task, :published, project: project, coordinators: [ coordinator ])
   end
 
   context "with a task" do
