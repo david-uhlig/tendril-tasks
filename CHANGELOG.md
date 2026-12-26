@@ -16,8 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Green buttons are darker, disabled buttons are paler, and bordered buttons are slightly taller, matching Flowbite.
 - Icons in buttons are smaller, matching Flowbite, so buttons with an icon are slightly narrower.
 - Made smaller headings bold to match the rest of the heading scale.
-- Upgrade dependencies: ViewComponent 4.22.0, and other gems and npm packages.
 - The admin role page picks a user's role from a select instead of buttons, and saves as soon as you choose one.
+- Upgrade Ruby to 4.1, ViewComponent 4.25.0, and other gems and npm packages. 
 
 ## [0.8.4] - 2026-12-06
 
