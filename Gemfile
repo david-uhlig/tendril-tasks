@@ -32,7 +32,7 @@ gem "solid_cable"
 gem "bootsnap", require: false
 
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
-gem "kamal", "~> 2.8", require: false
+gem "kamal", "~> 2.13", require: false
 
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
@@ -70,7 +70,7 @@ gem "ruby-vips", "~> 2.0"
 gem "active_storage_validations", "~> 4.1"
 
 # Notifications
-gem "noticed", "~> 3.0"
+gem "noticed", "~> 3.3"
 
 # ActiveJob Dashboard [https://github.com/rails/mission_control-jobs]
 gem "mission_control-jobs"
